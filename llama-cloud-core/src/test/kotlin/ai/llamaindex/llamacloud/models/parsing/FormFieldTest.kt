@@ -71,6 +71,10 @@ internal class FormFieldTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormField.Grounding.Id.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormField.Grounding.Id.Line.Word.Char.builder()
                                                         .bbox(
@@ -153,6 +157,10 @@ internal class FormFieldTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormField.Grounding.Label.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormField.Grounding.Label.Line.Word.Char
                                                         .builder()
@@ -236,6 +244,10 @@ internal class FormFieldTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormField.Grounding.Value.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormField.Grounding.Value.Line.Word.Char
                                                         .builder()
@@ -367,6 +379,11 @@ internal class FormFieldTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Id.Line.Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormTable.Grounding.Id.Line.Word
                                                                         .Char
@@ -471,6 +488,12 @@ internal class FormFieldTest {
                                                                     JsonValue.from(
                                                                         mapOf<String, Any>()
                                                                     )
+                                                                )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Column.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
                                                                 )
                                                                 .addChar(
                                                                     FormTable.Grounding.Column.Line
@@ -577,6 +600,12 @@ internal class FormFieldTest {
                                                                     JsonValue.from(
                                                                         mapOf<String, Any>()
                                                                     )
+                                                                )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Label.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
                                                                 )
                                                                 .addChar(
                                                                     FormTable.Grounding.Label.Line
@@ -688,6 +717,14 @@ internal class FormFieldTest {
                                                                         JsonValue.from(
                                                                             mapOf<String, Any>()
                                                                         )
+                                                                    )
+                                                                    .charGeometry(
+                                                                        FormTable.Grounding
+                                                                            .FormTextGrounding
+                                                                            .Line
+                                                                            .Word
+                                                                            .CharGeometry
+                                                                            .GLYPH_ADVANCES
                                                                     )
                                                                     .addChar(
                                                                         FormTable.Grounding
@@ -805,6 +842,11 @@ internal class FormFieldTest {
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
                                                         )
+                                                        .charGeometry(
+                                                            FormSection.Grounding.Id.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
+                                                        )
                                                         .addChar(
                                                             FormSection.Grounding.Id.Line.Word.Char
                                                                 .builder()
@@ -897,6 +939,11 @@ internal class FormFieldTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormSection.Grounding.Label.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormSection.Grounding.Label.Line.Word
@@ -1018,6 +1065,10 @@ internal class FormFieldTest {
                                             )
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                            .charGeometry(
+                                                FormField.Grounding.Id.Line.Word.CharGeometry
+                                                    .GLYPH_ADVANCES
+                                            )
                                             .addChar(
                                                 FormField.Grounding.Id.Line.Word.Char.builder()
                                                     .bbox(
@@ -1096,6 +1147,10 @@ internal class FormFieldTest {
                                             )
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                            .charGeometry(
+                                                FormField.Grounding.Label.Line.Word.CharGeometry
+                                                    .GLYPH_ADVANCES
+                                            )
                                             .addChar(
                                                 FormField.Grounding.Label.Line.Word.Char.builder()
                                                     .bbox(
@@ -1174,6 +1229,10 @@ internal class FormFieldTest {
                                             )
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                            .charGeometry(
+                                                FormField.Grounding.Value.Line.Word.CharGeometry
+                                                    .GLYPH_ADVANCES
+                                            )
                                             .addChar(
                                                 FormField.Grounding.Value.Line.Word.Char.builder()
                                                     .bbox(
@@ -1308,6 +1367,11 @@ internal class FormFieldTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Id.Line.Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormTable.Grounding.Id.Line.Word
                                                                         .Char
@@ -1412,6 +1476,12 @@ internal class FormFieldTest {
                                                                     JsonValue.from(
                                                                         mapOf<String, Any>()
                                                                     )
+                                                                )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Column.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
                                                                 )
                                                                 .addChar(
                                                                     FormTable.Grounding.Column.Line
@@ -1518,6 +1588,12 @@ internal class FormFieldTest {
                                                                     JsonValue.from(
                                                                         mapOf<String, Any>()
                                                                     )
+                                                                )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Label.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
                                                                 )
                                                                 .addChar(
                                                                     FormTable.Grounding.Label.Line
@@ -1629,6 +1705,14 @@ internal class FormFieldTest {
                                                                         JsonValue.from(
                                                                             mapOf<String, Any>()
                                                                         )
+                                                                    )
+                                                                    .charGeometry(
+                                                                        FormTable.Grounding
+                                                                            .FormTextGrounding
+                                                                            .Line
+                                                                            .Word
+                                                                            .CharGeometry
+                                                                            .GLYPH_ADVANCES
                                                                     )
                                                                     .addChar(
                                                                         FormTable.Grounding
@@ -1746,6 +1830,11 @@ internal class FormFieldTest {
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
                                                         )
+                                                        .charGeometry(
+                                                            FormSection.Grounding.Id.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
+                                                        )
                                                         .addChar(
                                                             FormSection.Grounding.Id.Line.Word.Char
                                                                 .builder()
@@ -1838,6 +1927,11 @@ internal class FormFieldTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormSection.Grounding.Label.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormSection.Grounding.Label.Line.Word
@@ -1963,6 +2057,10 @@ internal class FormFieldTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormField.Grounding.Id.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormField.Grounding.Id.Line.Word.Char.builder()
                                                         .bbox(
@@ -2045,6 +2143,10 @@ internal class FormFieldTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormField.Grounding.Label.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormField.Grounding.Label.Line.Word.Char
                                                         .builder()
@@ -2128,6 +2230,10 @@ internal class FormFieldTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormField.Grounding.Value.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormField.Grounding.Value.Line.Word.Char
                                                         .builder()
@@ -2259,6 +2365,11 @@ internal class FormFieldTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Id.Line.Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormTable.Grounding.Id.Line.Word
                                                                         .Char
@@ -2363,6 +2474,12 @@ internal class FormFieldTest {
                                                                     JsonValue.from(
                                                                         mapOf<String, Any>()
                                                                     )
+                                                                )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Column.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
                                                                 )
                                                                 .addChar(
                                                                     FormTable.Grounding.Column.Line
@@ -2469,6 +2586,12 @@ internal class FormFieldTest {
                                                                     JsonValue.from(
                                                                         mapOf<String, Any>()
                                                                     )
+                                                                )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Label.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
                                                                 )
                                                                 .addChar(
                                                                     FormTable.Grounding.Label.Line
@@ -2580,6 +2703,14 @@ internal class FormFieldTest {
                                                                         JsonValue.from(
                                                                             mapOf<String, Any>()
                                                                         )
+                                                                    )
+                                                                    .charGeometry(
+                                                                        FormTable.Grounding
+                                                                            .FormTextGrounding
+                                                                            .Line
+                                                                            .Word
+                                                                            .CharGeometry
+                                                                            .GLYPH_ADVANCES
                                                                     )
                                                                     .addChar(
                                                                         FormTable.Grounding
@@ -2697,6 +2828,11 @@ internal class FormFieldTest {
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
                                                         )
+                                                        .charGeometry(
+                                                            FormSection.Grounding.Id.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
+                                                        )
                                                         .addChar(
                                                             FormSection.Grounding.Id.Line.Word.Char
                                                                 .builder()
@@ -2789,6 +2925,11 @@ internal class FormFieldTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormSection.Grounding.Label.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormSection.Grounding.Label.Line.Word

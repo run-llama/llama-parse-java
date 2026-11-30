@@ -136,6 +136,15 @@ internal class ParsingGetResponseTest {
                                                                                         >()
                                                                                     )
                                                                                 )
+                                                                                .charGeometry(
+                                                                                    FormField
+                                                                                        .Grounding
+                                                                                        .Id
+                                                                                        .Line
+                                                                                        .Word
+                                                                                        .CharGeometry
+                                                                                        .GLYPH_ADVANCES
+                                                                                )
                                                                                 .addChar(
                                                                                     FormField
                                                                                         .Grounding
@@ -298,6 +307,15 @@ internal class ParsingGetResponseTest {
                                                                                         >()
                                                                                     )
                                                                                 )
+                                                                                .charGeometry(
+                                                                                    FormField
+                                                                                        .Grounding
+                                                                                        .Label
+                                                                                        .Line
+                                                                                        .Word
+                                                                                        .CharGeometry
+                                                                                        .GLYPH_ADVANCES
+                                                                                )
                                                                                 .addChar(
                                                                                     FormField
                                                                                         .Grounding
@@ -459,6 +477,15 @@ internal class ParsingGetResponseTest {
                                                                                             Any,
                                                                                         >()
                                                                                     )
+                                                                                )
+                                                                                .charGeometry(
+                                                                                    FormField
+                                                                                        .Grounding
+                                                                                        .Value
+                                                                                        .Line
+                                                                                        .Word
+                                                                                        .CharGeometry
+                                                                                        .GLYPH_ADVANCES
                                                                                 )
                                                                                 .addChar(
                                                                                     FormField
@@ -716,6 +743,15 @@ internal class ParsingGetResponseTest {
                                                                                                             >()
                                                                                                         )
                                                                                                 )
+                                                                                                .charGeometry(
+                                                                                                    FormTable
+                                                                                                        .Grounding
+                                                                                                        .Id
+                                                                                                        .Line
+                                                                                                        .Word
+                                                                                                        .CharGeometry
+                                                                                                        .GLYPH_ADVANCES
+                                                                                                )
                                                                                                 .addChar(
                                                                                                     FormTable
                                                                                                         .Grounding
@@ -931,6 +967,15 @@ internal class ParsingGetResponseTest {
                                                                                                                 Any,
                                                                                                             >()
                                                                                                         )
+                                                                                                )
+                                                                                                .charGeometry(
+                                                                                                    FormTable
+                                                                                                        .Grounding
+                                                                                                        .Column
+                                                                                                        .Line
+                                                                                                        .Word
+                                                                                                        .CharGeometry
+                                                                                                        .GLYPH_ADVANCES
                                                                                                 )
                                                                                                 .addChar(
                                                                                                     FormTable
@@ -1148,6 +1193,15 @@ internal class ParsingGetResponseTest {
                                                                                                             >()
                                                                                                         )
                                                                                                 )
+                                                                                                .charGeometry(
+                                                                                                    FormTable
+                                                                                                        .Grounding
+                                                                                                        .Label
+                                                                                                        .Line
+                                                                                                        .Word
+                                                                                                        .CharGeometry
+                                                                                                        .GLYPH_ADVANCES
+                                                                                                )
                                                                                                 .addChar(
                                                                                                     FormTable
                                                                                                         .Grounding
@@ -1364,6 +1418,15 @@ internal class ParsingGetResponseTest {
                                                                                                                     Any,
                                                                                                                 >()
                                                                                                             )
+                                                                                                    )
+                                                                                                    .charGeometry(
+                                                                                                        FormTable
+                                                                                                            .Grounding
+                                                                                                            .FormTextGrounding
+                                                                                                            .Line
+                                                                                                            .Word
+                                                                                                            .CharGeometry
+                                                                                                            .GLYPH_ADVANCES
                                                                                                     )
                                                                                                     .addChar(
                                                                                                         FormTable
@@ -1587,6 +1650,15 @@ internal class ParsingGetResponseTest {
                                                                                                     >()
                                                                                                 )
                                                                                         )
+                                                                                        .charGeometry(
+                                                                                            FormSection
+                                                                                                .Grounding
+                                                                                                .Id
+                                                                                                .Line
+                                                                                                .Word
+                                                                                                .CharGeometry
+                                                                                                .GLYPH_ADVANCES
+                                                                                        )
                                                                                         .addChar(
                                                                                             FormSection
                                                                                                 .Grounding
@@ -1779,6 +1851,15 @@ internal class ParsingGetResponseTest {
                                                                                                         Any,
                                                                                                     >()
                                                                                                 )
+                                                                                        )
+                                                                                        .charGeometry(
+                                                                                            FormSection
+                                                                                                .Grounding
+                                                                                                .Label
+                                                                                                .Line
+                                                                                                .Word
+                                                                                                .CharGeometry
+                                                                                                .GLYPH_ADVANCES
                                                                                         )
                                                                                         .addChar(
                                                                                             FormSection
@@ -2226,6 +2307,14 @@ internal class ParsingGetResponseTest {
                                                                                     >()
                                                                                 )
                                                                             )
+                                                                            .charGeometry(
+                                                                                FormField.Grounding
+                                                                                    .Id
+                                                                                    .Line
+                                                                                    .Word
+                                                                                    .CharGeometry
+                                                                                    .GLYPH_ADVANCES
+                                                                            )
                                                                             .addChar(
                                                                                 FormField.Grounding
                                                                                     .Id
@@ -2366,6 +2455,14 @@ internal class ParsingGetResponseTest {
                                                                                     >()
                                                                                 )
                                                                             )
+                                                                            .charGeometry(
+                                                                                FormField.Grounding
+                                                                                    .Label
+                                                                                    .Line
+                                                                                    .Word
+                                                                                    .CharGeometry
+                                                                                    .GLYPH_ADVANCES
+                                                                            )
                                                                             .addChar(
                                                                                 FormField.Grounding
                                                                                     .Label
@@ -2505,6 +2602,14 @@ internal class ParsingGetResponseTest {
                                                                                         Any,
                                                                                     >()
                                                                                 )
+                                                                            )
+                                                                            .charGeometry(
+                                                                                FormField.Grounding
+                                                                                    .Value
+                                                                                    .Line
+                                                                                    .Word
+                                                                                    .CharGeometry
+                                                                                    .GLYPH_ADVANCES
                                                                             )
                                                                             .addChar(
                                                                                 FormField.Grounding
@@ -2730,6 +2835,15 @@ internal class ParsingGetResponseTest {
                                                                                                         >()
                                                                                                     )
                                                                                             )
+                                                                                            .charGeometry(
+                                                                                                FormTable
+                                                                                                    .Grounding
+                                                                                                    .Id
+                                                                                                    .Line
+                                                                                                    .Word
+                                                                                                    .CharGeometry
+                                                                                                    .GLYPH_ADVANCES
+                                                                                            )
                                                                                             .addChar(
                                                                                                 FormTable
                                                                                                     .Grounding
@@ -2926,6 +3040,15 @@ internal class ParsingGetResponseTest {
                                                                                                         >()
                                                                                                     )
                                                                                             )
+                                                                                            .charGeometry(
+                                                                                                FormTable
+                                                                                                    .Grounding
+                                                                                                    .Column
+                                                                                                    .Line
+                                                                                                    .Word
+                                                                                                    .CharGeometry
+                                                                                                    .GLYPH_ADVANCES
+                                                                                            )
                                                                                             .addChar(
                                                                                                 FormTable
                                                                                                     .Grounding
@@ -3121,6 +3244,15 @@ internal class ParsingGetResponseTest {
                                                                                                             Any,
                                                                                                         >()
                                                                                                     )
+                                                                                            )
+                                                                                            .charGeometry(
+                                                                                                FormTable
+                                                                                                    .Grounding
+                                                                                                    .Label
+                                                                                                    .Line
+                                                                                                    .Word
+                                                                                                    .CharGeometry
+                                                                                                    .GLYPH_ADVANCES
                                                                                             )
                                                                                             .addChar(
                                                                                                 FormTable
@@ -3331,6 +3463,15 @@ internal class ParsingGetResponseTest {
                                                                                                             >()
                                                                                                         )
                                                                                                 )
+                                                                                                .charGeometry(
+                                                                                                    FormTable
+                                                                                                        .Grounding
+                                                                                                        .FormTextGrounding
+                                                                                                        .Line
+                                                                                                        .Word
+                                                                                                        .CharGeometry
+                                                                                                        .GLYPH_ADVANCES
+                                                                                                )
                                                                                                 .addChar(
                                                                                                     FormTable
                                                                                                         .Grounding
@@ -3529,6 +3670,15 @@ internal class ParsingGetResponseTest {
                                                                                                 >()
                                                                                             )
                                                                                     )
+                                                                                    .charGeometry(
+                                                                                        FormSection
+                                                                                            .Grounding
+                                                                                            .Id
+                                                                                            .Line
+                                                                                            .Word
+                                                                                            .CharGeometry
+                                                                                            .GLYPH_ADVANCES
+                                                                                    )
                                                                                     .addChar(
                                                                                         FormSection
                                                                                             .Grounding
@@ -3702,6 +3852,15 @@ internal class ParsingGetResponseTest {
                                                                                                     Any,
                                                                                                 >()
                                                                                             )
+                                                                                    )
+                                                                                    .charGeometry(
+                                                                                        FormSection
+                                                                                            .Grounding
+                                                                                            .Label
+                                                                                            .Line
+                                                                                            .Word
+                                                                                            .CharGeometry
+                                                                                            .GLYPH_ADVANCES
                                                                                     )
                                                                                     .addChar(
                                                                                         FormSection
@@ -4160,6 +4319,15 @@ internal class ParsingGetResponseTest {
                                                                                         >()
                                                                                     )
                                                                                 )
+                                                                                .charGeometry(
+                                                                                    FormField
+                                                                                        .Grounding
+                                                                                        .Id
+                                                                                        .Line
+                                                                                        .Word
+                                                                                        .CharGeometry
+                                                                                        .GLYPH_ADVANCES
+                                                                                )
                                                                                 .addChar(
                                                                                     FormField
                                                                                         .Grounding
@@ -4322,6 +4490,15 @@ internal class ParsingGetResponseTest {
                                                                                         >()
                                                                                     )
                                                                                 )
+                                                                                .charGeometry(
+                                                                                    FormField
+                                                                                        .Grounding
+                                                                                        .Label
+                                                                                        .Line
+                                                                                        .Word
+                                                                                        .CharGeometry
+                                                                                        .GLYPH_ADVANCES
+                                                                                )
                                                                                 .addChar(
                                                                                     FormField
                                                                                         .Grounding
@@ -4483,6 +4660,15 @@ internal class ParsingGetResponseTest {
                                                                                             Any,
                                                                                         >()
                                                                                     )
+                                                                                )
+                                                                                .charGeometry(
+                                                                                    FormField
+                                                                                        .Grounding
+                                                                                        .Value
+                                                                                        .Line
+                                                                                        .Word
+                                                                                        .CharGeometry
+                                                                                        .GLYPH_ADVANCES
                                                                                 )
                                                                                 .addChar(
                                                                                     FormField
@@ -4740,6 +4926,15 @@ internal class ParsingGetResponseTest {
                                                                                                             >()
                                                                                                         )
                                                                                                 )
+                                                                                                .charGeometry(
+                                                                                                    FormTable
+                                                                                                        .Grounding
+                                                                                                        .Id
+                                                                                                        .Line
+                                                                                                        .Word
+                                                                                                        .CharGeometry
+                                                                                                        .GLYPH_ADVANCES
+                                                                                                )
                                                                                                 .addChar(
                                                                                                     FormTable
                                                                                                         .Grounding
@@ -4955,6 +5150,15 @@ internal class ParsingGetResponseTest {
                                                                                                                 Any,
                                                                                                             >()
                                                                                                         )
+                                                                                                )
+                                                                                                .charGeometry(
+                                                                                                    FormTable
+                                                                                                        .Grounding
+                                                                                                        .Column
+                                                                                                        .Line
+                                                                                                        .Word
+                                                                                                        .CharGeometry
+                                                                                                        .GLYPH_ADVANCES
                                                                                                 )
                                                                                                 .addChar(
                                                                                                     FormTable
@@ -5172,6 +5376,15 @@ internal class ParsingGetResponseTest {
                                                                                                             >()
                                                                                                         )
                                                                                                 )
+                                                                                                .charGeometry(
+                                                                                                    FormTable
+                                                                                                        .Grounding
+                                                                                                        .Label
+                                                                                                        .Line
+                                                                                                        .Word
+                                                                                                        .CharGeometry
+                                                                                                        .GLYPH_ADVANCES
+                                                                                                )
                                                                                                 .addChar(
                                                                                                     FormTable
                                                                                                         .Grounding
@@ -5388,6 +5601,15 @@ internal class ParsingGetResponseTest {
                                                                                                                     Any,
                                                                                                                 >()
                                                                                                             )
+                                                                                                    )
+                                                                                                    .charGeometry(
+                                                                                                        FormTable
+                                                                                                            .Grounding
+                                                                                                            .FormTextGrounding
+                                                                                                            .Line
+                                                                                                            .Word
+                                                                                                            .CharGeometry
+                                                                                                            .GLYPH_ADVANCES
                                                                                                     )
                                                                                                     .addChar(
                                                                                                         FormTable
@@ -5611,6 +5833,15 @@ internal class ParsingGetResponseTest {
                                                                                                     >()
                                                                                                 )
                                                                                         )
+                                                                                        .charGeometry(
+                                                                                            FormSection
+                                                                                                .Grounding
+                                                                                                .Id
+                                                                                                .Line
+                                                                                                .Word
+                                                                                                .CharGeometry
+                                                                                                .GLYPH_ADVANCES
+                                                                                        )
                                                                                         .addChar(
                                                                                             FormSection
                                                                                                 .Grounding
@@ -5803,6 +6034,15 @@ internal class ParsingGetResponseTest {
                                                                                                         Any,
                                                                                                     >()
                                                                                                 )
+                                                                                        )
+                                                                                        .charGeometry(
+                                                                                            FormSection
+                                                                                                .Grounding
+                                                                                                .Label
+                                                                                                .Line
+                                                                                                .Word
+                                                                                                .CharGeometry
+                                                                                                .GLYPH_ADVANCES
                                                                                         )
                                                                                         .addChar(
                                                                                             FormSection
