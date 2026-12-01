@@ -34,6 +34,7 @@ class ProjectServiceAsyncImpl internal constructor(private val clientOptions: Cl
     override fun withOptions(modifier: Consumer<ClientOptions.Builder>): ProjectServiceAsync =
         ProjectServiceAsyncImpl(clientOptions.toBuilder().apply(modifier::accept).build())
 
+    @Deprecated("deprecated")
     override fun list(
         params: ProjectListParams,
         requestOptions: RequestOptions,
@@ -64,6 +65,7 @@ class ProjectServiceAsyncImpl internal constructor(private val clientOptions: Cl
         private val listHandler: Handler<List<Project>> =
             jsonHandler<List<Project>>(clientOptions.jsonMapper)
 
+        @Deprecated("deprecated")
         override fun list(
             params: ProjectListParams,
             requestOptions: RequestOptions,

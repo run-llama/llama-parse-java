@@ -25,21 +25,25 @@ interface ProjectServiceAsync {
      */
     fun withOptions(modifier: Consumer<ClientOptions.Builder>): ProjectServiceAsync
 
-    /** List projects or get one by name */
+    /** List projects or get one by name. Deprecated: use `GET /api/v2/projects`. */
+    @Deprecated("deprecated")
     fun list(): CompletableFuture<List<Project>> = list(ProjectListParams.none())
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(
         params: ProjectListParams = ProjectListParams.none(),
         requestOptions: RequestOptions = RequestOptions.none(),
     ): CompletableFuture<List<Project>>
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(
         params: ProjectListParams = ProjectListParams.none()
     ): CompletableFuture<List<Project>> = list(params, RequestOptions.none())
 
     /** @see list */
+    @Deprecated("deprecated")
     fun list(requestOptions: RequestOptions): CompletableFuture<List<Project>> =
         list(ProjectListParams.none(), requestOptions)
 
@@ -92,21 +96,25 @@ interface ProjectServiceAsync {
          * Returns a raw HTTP response for `get /api/v1/projects`, but is otherwise the same as
          * [ProjectServiceAsync.list].
          */
+        @Deprecated("deprecated")
         fun list(): CompletableFuture<HttpResponseFor<List<Project>>> =
             list(ProjectListParams.none())
 
         /** @see list */
+        @Deprecated("deprecated")
         fun list(
             params: ProjectListParams = ProjectListParams.none(),
             requestOptions: RequestOptions = RequestOptions.none(),
         ): CompletableFuture<HttpResponseFor<List<Project>>>
 
         /** @see list */
+        @Deprecated("deprecated")
         fun list(
             params: ProjectListParams = ProjectListParams.none()
         ): CompletableFuture<HttpResponseFor<List<Project>>> = list(params, RequestOptions.none())
 
         /** @see list */
+        @Deprecated("deprecated")
         fun list(
             requestOptions: RequestOptions
         ): CompletableFuture<HttpResponseFor<List<Project>>> =

@@ -33,6 +33,7 @@ class ProjectServiceImpl internal constructor(private val clientOptions: ClientO
     override fun withOptions(modifier: Consumer<ClientOptions.Builder>): ProjectService =
         ProjectServiceImpl(clientOptions.toBuilder().apply(modifier::accept).build())
 
+    @Deprecated("deprecated")
     override fun list(params: ProjectListParams, requestOptions: RequestOptions): List<Project> =
         // get /api/v1/projects
         withRawResponse().list(params, requestOptions).parse()
@@ -57,6 +58,7 @@ class ProjectServiceImpl internal constructor(private val clientOptions: ClientO
         private val listHandler: Handler<List<Project>> =
             jsonHandler<List<Project>>(clientOptions.jsonMapper)
 
+        @Deprecated("deprecated")
         override fun list(
             params: ProjectListParams,
             requestOptions: RequestOptions,
