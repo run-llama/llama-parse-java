@@ -73,6 +73,7 @@ internal class ParsingServiceAsyncTest {
                                     .detectSubTablesInSheets(true)
                                     .forceFormulaComputationInSheets(true)
                                     .includeHiddenSheets(true)
+                                    .maxRowsPerTable(50L)
                                     .build()
                             )
                             .build()

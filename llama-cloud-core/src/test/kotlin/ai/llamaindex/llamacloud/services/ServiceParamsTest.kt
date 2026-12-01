@@ -118,6 +118,7 @@ internal class ServiceParamsTest {
                                 .detectSubTablesInSheets(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
+                                .maxRowsPerTable(50L)
                                 .build()
                         )
                         .build()
