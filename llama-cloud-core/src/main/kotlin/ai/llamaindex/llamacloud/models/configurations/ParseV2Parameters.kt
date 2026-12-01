@@ -2771,7 +2771,6 @@ private constructor(
             private val detectSubTablesInSheets: JsonField<Boolean>,
             private val forceFormulaComputationInSheets: JsonField<Boolean>,
             private val includeHiddenSheets: JsonField<Boolean>,
-            private val maxRowsPerTable: JsonField<Long>,
             private val additionalProperties: MutableMap<String, JsonValue>,
         ) {
 
@@ -2786,14 +2785,10 @@ private constructor(
                 @JsonProperty("include_hidden_sheets")
                 @ExcludeMissing
                 includeHiddenSheets: JsonField<Boolean> = JsonMissing.of(),
-                @JsonProperty("max_rows_per_table")
-                @ExcludeMissing
-                maxRowsPerTable: JsonField<Long> = JsonMissing.of(),
             ) : this(
                 detectSubTablesInSheets,
                 forceFormulaComputationInSheets,
                 includeHiddenSheets,
-                maxRowsPerTable,
                 mutableMapOf(),
             )
 
@@ -2828,19 +2823,6 @@ private constructor(
                 includeHiddenSheets.getOptional("include_hidden_sheets")
 
             /**
-             * Split the table of a sheet that has more rows than this number. The sheet then comes
-             * back as several consecutive result pages, in row order. Each page holds a table of at
-             * most this many rows, and each page after the first starts with the sheet's first row
-             * again as its header, which counts as one of the rows. Unset leaves a sheet on one
-             * page unless it is very long
-             *
-             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
-             *   if the server responded with an unexpected value).
-             */
-            fun maxRowsPerTable(): Optional<Long> =
-                maxRowsPerTable.getOptional("max_rows_per_table")
-
-            /**
              * Returns the raw JSON value of [detectSubTablesInSheets].
              *
              * Unlike [detectSubTablesInSheets], this method doesn't throw if the JSON field has an
@@ -2871,16 +2853,6 @@ private constructor(
             @ExcludeMissing
             fun _includeHiddenSheets(): JsonField<Boolean> = includeHiddenSheets
 
-            /**
-             * Returns the raw JSON value of [maxRowsPerTable].
-             *
-             * Unlike [maxRowsPerTable], this method doesn't throw if the JSON field has an
-             * unexpected type.
-             */
-            @JsonProperty("max_rows_per_table")
-            @ExcludeMissing
-            fun _maxRowsPerTable(): JsonField<Long> = maxRowsPerTable
-
             @JsonAnySetter
             private fun putAdditionalProperty(key: String, value: JsonValue) {
                 additionalProperties.put(key, value)
@@ -2905,7 +2877,6 @@ private constructor(
                 private var detectSubTablesInSheets: JsonField<Boolean> = JsonMissing.of()
                 private var forceFormulaComputationInSheets: JsonField<Boolean> = JsonMissing.of()
                 private var includeHiddenSheets: JsonField<Boolean> = JsonMissing.of()
-                private var maxRowsPerTable: JsonField<Long> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
                 @JvmSynthetic
@@ -2913,7 +2884,6 @@ private constructor(
                     detectSubTablesInSheets = spreadsheet.detectSubTablesInSheets
                     forceFormulaComputationInSheets = spreadsheet.forceFormulaComputationInSheets
                     includeHiddenSheets = spreadsheet.includeHiddenSheets
-                    maxRowsPerTable = spreadsheet.maxRowsPerTable
                     additionalProperties = spreadsheet.additionalProperties.toMutableMap()
                 }
 
@@ -3019,41 +2989,6 @@ private constructor(
                     this.includeHiddenSheets = includeHiddenSheets
                 }
 
-                /**
-                 * Split the table of a sheet that has more rows than this number. The sheet then
-                 * comes back as several consecutive result pages, in row order. Each page holds a
-                 * table of at most this many rows, and each page after the first starts with the
-                 * sheet's first row again as its header, which counts as one of the rows. Unset
-                 * leaves a sheet on one page unless it is very long
-                 */
-                fun maxRowsPerTable(maxRowsPerTable: Long?) =
-                    maxRowsPerTable(JsonField.ofNullable(maxRowsPerTable))
-
-                /**
-                 * Alias for [Builder.maxRowsPerTable].
-                 *
-                 * This unboxed primitive overload exists for backwards compatibility.
-                 */
-                fun maxRowsPerTable(maxRowsPerTable: Long) =
-                    maxRowsPerTable(maxRowsPerTable as Long?)
-
-                /**
-                 * Alias for calling [Builder.maxRowsPerTable] with `maxRowsPerTable.orElse(null)`.
-                 */
-                fun maxRowsPerTable(maxRowsPerTable: Optional<Long>) =
-                    maxRowsPerTable(maxRowsPerTable.getOrNull())
-
-                /**
-                 * Sets [Builder.maxRowsPerTable] to an arbitrary JSON value.
-                 *
-                 * You should usually call [Builder.maxRowsPerTable] with a well-typed [Long] value
-                 * instead. This method is primarily for setting the field to an undocumented or not
-                 * yet supported value.
-                 */
-                fun maxRowsPerTable(maxRowsPerTable: JsonField<Long>) = apply {
-                    this.maxRowsPerTable = maxRowsPerTable
-                }
-
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
                     putAllAdditionalProperties(additionalProperties)
@@ -3086,7 +3021,6 @@ private constructor(
                         detectSubTablesInSheets,
                         forceFormulaComputationInSheets,
                         includeHiddenSheets,
-                        maxRowsPerTable,
                         additionalProperties.toMutableMap(),
                     )
             }
@@ -3111,7 +3045,6 @@ private constructor(
                 detectSubTablesInSheets()
                 forceFormulaComputationInSheets()
                 includeHiddenSheets()
-                maxRowsPerTable()
                 validated = true
             }
 
@@ -3133,8 +3066,7 @@ private constructor(
             internal fun validity(): Int =
                 (if (detectSubTablesInSheets.asKnown().isPresent) 1 else 0) +
                     (if (forceFormulaComputationInSheets.asKnown().isPresent) 1 else 0) +
-                    (if (includeHiddenSheets.asKnown().isPresent) 1 else 0) +
-                    (if (maxRowsPerTable.asKnown().isPresent) 1 else 0)
+                    (if (includeHiddenSheets.asKnown().isPresent) 1 else 0)
 
             override fun equals(other: Any?): Boolean {
                 if (this === other) {
@@ -3145,7 +3077,6 @@ private constructor(
                     detectSubTablesInSheets == other.detectSubTablesInSheets &&
                     forceFormulaComputationInSheets == other.forceFormulaComputationInSheets &&
                     includeHiddenSheets == other.includeHiddenSheets &&
-                    maxRowsPerTable == other.maxRowsPerTable &&
                     additionalProperties == other.additionalProperties
             }
 
@@ -3154,7 +3085,6 @@ private constructor(
                     detectSubTablesInSheets,
                     forceFormulaComputationInSheets,
                     includeHiddenSheets,
-                    maxRowsPerTable,
                     additionalProperties,
                 )
             }
@@ -3162,7 +3092,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "Spreadsheet{detectSubTablesInSheets=$detectSubTablesInSheets, forceFormulaComputationInSheets=$forceFormulaComputationInSheets, includeHiddenSheets=$includeHiddenSheets, maxRowsPerTable=$maxRowsPerTable, additionalProperties=$additionalProperties}"
+                "Spreadsheet{detectSubTablesInSheets=$detectSubTablesInSheets, forceFormulaComputationInSheets=$forceFormulaComputationInSheets, includeHiddenSheets=$includeHiddenSheets, additionalProperties=$additionalProperties}"
         }
 
         override fun equals(other: Any?): Boolean {
@@ -3198,6 +3128,7 @@ private constructor(
         private val granularBboxes: JsonField<List<GranularBbox>>,
         private val imagesToSave: JsonField<List<ImagesToSave>>,
         private val markdown: JsonField<Markdown>,
+        private val maxRowsPerTable: JsonField<Long>,
         private val saveOutputPdf: JsonField<Boolean>,
         private val spatialText: JsonField<SpatialText>,
         private val tablesAsSpreadsheet: JsonField<TablesAsSpreadsheet>,
@@ -3222,6 +3153,9 @@ private constructor(
             @JsonProperty("markdown")
             @ExcludeMissing
             markdown: JsonField<Markdown> = JsonMissing.of(),
+            @JsonProperty("max_rows_per_table")
+            @ExcludeMissing
+            maxRowsPerTable: JsonField<Long> = JsonMissing.of(),
             @JsonProperty("save_output_pdf")
             @ExcludeMissing
             saveOutputPdf: JsonField<Boolean> = JsonMissing.of(),
@@ -3240,6 +3174,7 @@ private constructor(
             granularBboxes,
             imagesToSave,
             markdown,
+            maxRowsPerTable,
             saveOutputPdf,
             spatialText,
             tablesAsSpreadsheet,
@@ -3312,6 +3247,16 @@ private constructor(
          *   the server responded with an unexpected value).
          */
         fun markdown(): Optional<Markdown> = markdown.getOptional("markdown")
+
+        /**
+         * Most rows in one table of a sheet, its repeated header row included. A longer sheet comes
+         * back split across consecutive pages, each starting with the sheet's first row as its
+         * header. Applies to spreadsheet inputs (CSV, TSV, XLSX)
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun maxRowsPerTable(): Optional<Long> = maxRowsPerTable.getOptional("max_rows_per_table")
 
         /**
          * Save a PDF copy of the parsed document, retrievable via
@@ -3403,6 +3348,16 @@ private constructor(
         @JsonProperty("markdown") @ExcludeMissing fun _markdown(): JsonField<Markdown> = markdown
 
         /**
+         * Returns the raw JSON value of [maxRowsPerTable].
+         *
+         * Unlike [maxRowsPerTable], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("max_rows_per_table")
+        @ExcludeMissing
+        fun _maxRowsPerTable(): JsonField<Long> = maxRowsPerTable
+
+        /**
          * Returns the raw JSON value of [saveOutputPdf].
          *
          * Unlike [saveOutputPdf], this method doesn't throw if the JSON field has an unexpected
@@ -3467,6 +3422,7 @@ private constructor(
             private var granularBboxes: JsonField<MutableList<GranularBbox>>? = null
             private var imagesToSave: JsonField<MutableList<ImagesToSave>>? = null
             private var markdown: JsonField<Markdown> = JsonMissing.of()
+            private var maxRowsPerTable: JsonField<Long> = JsonMissing.of()
             private var saveOutputPdf: JsonField<Boolean> = JsonMissing.of()
             private var spatialText: JsonField<SpatialText> = JsonMissing.of()
             private var tablesAsSpreadsheet: JsonField<TablesAsSpreadsheet> = JsonMissing.of()
@@ -3480,6 +3436,7 @@ private constructor(
                 granularBboxes = outputOptions.granularBboxes.map { it.toMutableList() }
                 imagesToSave = outputOptions.imagesToSave.map { it.toMutableList() }
                 markdown = outputOptions.markdown
+                maxRowsPerTable = outputOptions.maxRowsPerTable
                 saveOutputPdf = outputOptions.saveOutputPdf
                 spatialText = outputOptions.spatialText
                 tablesAsSpreadsheet = outputOptions.tablesAsSpreadsheet
@@ -3646,6 +3603,36 @@ private constructor(
             fun markdown(markdown: JsonField<Markdown>) = apply { this.markdown = markdown }
 
             /**
+             * Most rows in one table of a sheet, its repeated header row included. A longer sheet
+             * comes back split across consecutive pages, each starting with the sheet's first row
+             * as its header. Applies to spreadsheet inputs (CSV, TSV, XLSX)
+             */
+            fun maxRowsPerTable(maxRowsPerTable: Long?) =
+                maxRowsPerTable(JsonField.ofNullable(maxRowsPerTable))
+
+            /**
+             * Alias for [Builder.maxRowsPerTable].
+             *
+             * This unboxed primitive overload exists for backwards compatibility.
+             */
+            fun maxRowsPerTable(maxRowsPerTable: Long) = maxRowsPerTable(maxRowsPerTable as Long?)
+
+            /** Alias for calling [Builder.maxRowsPerTable] with `maxRowsPerTable.orElse(null)`. */
+            fun maxRowsPerTable(maxRowsPerTable: Optional<Long>) =
+                maxRowsPerTable(maxRowsPerTable.getOrNull())
+
+            /**
+             * Sets [Builder.maxRowsPerTable] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.maxRowsPerTable] with a well-typed [Long] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun maxRowsPerTable(maxRowsPerTable: JsonField<Long>) = apply {
+                this.maxRowsPerTable = maxRowsPerTable
+            }
+
+            /**
              * Save a PDF copy of the parsed document, retrievable via
              * `expand=output_pdf_content_metadata`. Not produced for spreadsheet, plain-text, or
              * audio inputs
@@ -3764,6 +3751,7 @@ private constructor(
                     (granularBboxes ?: JsonMissing.of()).map { it.toImmutable() },
                     (imagesToSave ?: JsonMissing.of()).map { it.toImmutable() },
                     markdown,
+                    maxRowsPerTable,
                     saveOutputPdf,
                     spatialText,
                     tablesAsSpreadsheet,
@@ -3793,6 +3781,7 @@ private constructor(
             granularBboxes().ifPresent { it.forEach { it.validate() } }
             imagesToSave().ifPresent { it.forEach { it.validate() } }
             markdown().ifPresent { it.validate() }
+            maxRowsPerTable()
             saveOutputPdf()
             spatialText().ifPresent { it.validate() }
             tablesAsSpreadsheet().ifPresent { it.validate() }
@@ -3821,6 +3810,7 @@ private constructor(
                 (granularBboxes.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
                 (imagesToSave.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
                 (markdown.asKnown().getOrNull()?.validity() ?: 0) +
+                (if (maxRowsPerTable.asKnown().isPresent) 1 else 0) +
                 (if (saveOutputPdf.asKnown().isPresent) 1 else 0) +
                 (spatialText.asKnown().getOrNull()?.validity() ?: 0) +
                 (tablesAsSpreadsheet.asKnown().getOrNull()?.validity() ?: 0) +
@@ -5670,6 +5660,7 @@ private constructor(
                 granularBboxes == other.granularBboxes &&
                 imagesToSave == other.imagesToSave &&
                 markdown == other.markdown &&
+                maxRowsPerTable == other.maxRowsPerTable &&
                 saveOutputPdf == other.saveOutputPdf &&
                 spatialText == other.spatialText &&
                 tablesAsSpreadsheet == other.tablesAsSpreadsheet &&
@@ -5684,6 +5675,7 @@ private constructor(
                 granularBboxes,
                 imagesToSave,
                 markdown,
+                maxRowsPerTable,
                 saveOutputPdf,
                 spatialText,
                 tablesAsSpreadsheet,
@@ -5695,7 +5687,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "OutputOptions{additionalOutputs=$additionalOutputs, extractPrintedPageNumber=$extractPrintedPageNumber, granularBboxes=$granularBboxes, imagesToSave=$imagesToSave, markdown=$markdown, saveOutputPdf=$saveOutputPdf, spatialText=$spatialText, tablesAsSpreadsheet=$tablesAsSpreadsheet, watermarkHandling=$watermarkHandling, additionalProperties=$additionalProperties}"
+            "OutputOptions{additionalOutputs=$additionalOutputs, extractPrintedPageNumber=$extractPrintedPageNumber, granularBboxes=$granularBboxes, imagesToSave=$imagesToSave, markdown=$markdown, maxRowsPerTable=$maxRowsPerTable, saveOutputPdf=$saveOutputPdf, spatialText=$spatialText, tablesAsSpreadsheet=$tablesAsSpreadsheet, watermarkHandling=$watermarkHandling, additionalProperties=$additionalProperties}"
     }
 
     /** Page selection: limit total pages or specify exact pages to process */

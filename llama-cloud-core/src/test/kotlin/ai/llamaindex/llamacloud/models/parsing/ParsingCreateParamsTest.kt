@@ -61,7 +61,6 @@ internal class ParsingCreateParamsTest {
                             .detectSubTablesInSheets(true)
                             .forceFormulaComputationInSheets(true)
                             .includeHiddenSheets(true)
-                            .maxRowsPerTable(50L)
                             .build()
                     )
                     .build()
@@ -98,6 +97,7 @@ internal class ParsingCreateParamsTest {
                             )
                             .build()
                     )
+                    .maxRowsPerTable(50L)
                     .saveOutputPdf(true)
                     .spatialText(
                         ParsingCreateParams.OutputOptions.SpatialText.builder()
@@ -368,7 +368,6 @@ internal class ParsingCreateParamsTest {
                                 .detectSubTablesInSheets(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
-                                .maxRowsPerTable(50L)
                                 .build()
                         )
                         .build()
@@ -405,6 +404,7 @@ internal class ParsingCreateParamsTest {
                                 )
                                 .build()
                         )
+                        .maxRowsPerTable(50L)
                         .saveOutputPdf(true)
                         .spatialText(
                             ParsingCreateParams.OutputOptions.SpatialText.builder()
@@ -707,7 +707,6 @@ internal class ParsingCreateParamsTest {
                                 .detectSubTablesInSheets(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
-                                .maxRowsPerTable(50L)
                                 .build()
                         )
                         .build()
@@ -744,6 +743,7 @@ internal class ParsingCreateParamsTest {
                                 )
                                 .build()
                         )
+                        .maxRowsPerTable(50L)
                         .saveOutputPdf(true)
                         .spatialText(
                             ParsingCreateParams.OutputOptions.SpatialText.builder()
@@ -1019,7 +1019,6 @@ internal class ParsingCreateParamsTest {
                             .detectSubTablesInSheets(true)
                             .forceFormulaComputationInSheets(true)
                             .includeHiddenSheets(true)
-                            .maxRowsPerTable(50L)
                             .build()
                     )
                     .build()
@@ -1057,6 +1056,7 @@ internal class ParsingCreateParamsTest {
                             )
                             .build()
                     )
+                    .maxRowsPerTable(50L)
                     .saveOutputPdf(true)
                     .spatialText(
                         ParsingCreateParams.OutputOptions.SpatialText.builder()

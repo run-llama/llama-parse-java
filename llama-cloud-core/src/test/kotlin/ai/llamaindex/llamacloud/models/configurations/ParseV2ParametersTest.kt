@@ -59,7 +59,6 @@ internal class ParseV2ParametersTest {
                                 .detectSubTablesInSheets(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
-                                .maxRowsPerTable(50L)
                                 .build()
                         )
                         .build()
@@ -96,6 +95,7 @@ internal class ParseV2ParametersTest {
                                 )
                                 .build()
                         )
+                        .maxRowsPerTable(50L)
                         .saveOutputPdf(true)
                         .spatialText(
                             ParseV2Parameters.OutputOptions.SpatialText.builder()
@@ -358,7 +358,6 @@ internal class ParseV2ParametersTest {
                             .detectSubTablesInSheets(true)
                             .forceFormulaComputationInSheets(true)
                             .includeHiddenSheets(true)
-                            .maxRowsPerTable(50L)
                             .build()
                     )
                     .build()
@@ -396,6 +395,7 @@ internal class ParseV2ParametersTest {
                             )
                             .build()
                     )
+                    .maxRowsPerTable(50L)
                     .saveOutputPdf(true)
                     .spatialText(
                         ParseV2Parameters.OutputOptions.SpatialText.builder()
@@ -657,7 +657,6 @@ internal class ParseV2ParametersTest {
                                 .detectSubTablesInSheets(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
-                                .maxRowsPerTable(50L)
                                 .build()
                         )
                         .build()
@@ -694,6 +693,7 @@ internal class ParseV2ParametersTest {
                                 )
                                 .build()
                         )
+                        .maxRowsPerTable(50L)
                         .saveOutputPdf(true)
                         .spatialText(
                             ParseV2Parameters.OutputOptions.SpatialText.builder()

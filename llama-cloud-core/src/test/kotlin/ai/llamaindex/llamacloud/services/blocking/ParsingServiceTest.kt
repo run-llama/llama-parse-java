@@ -73,7 +73,6 @@ internal class ParsingServiceTest {
                                     .detectSubTablesInSheets(true)
                                     .forceFormulaComputationInSheets(true)
                                     .includeHiddenSheets(true)
-                                    .maxRowsPerTable(50L)
                                     .build()
                             )
                             .build()
@@ -112,6 +111,7 @@ internal class ParsingServiceTest {
                                     )
                                     .build()
                             )
+                            .maxRowsPerTable(50L)
                             .saveOutputPdf(true)
                             .spatialText(
                                 ParsingCreateParams.OutputOptions.SpatialText.builder()

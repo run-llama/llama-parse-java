@@ -118,7 +118,6 @@ internal class ServiceParamsTest {
                                 .detectSubTablesInSheets(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
-                                .maxRowsPerTable(50L)
                                 .build()
                         )
                         .build()
@@ -155,6 +154,7 @@ internal class ServiceParamsTest {
                                 )
                                 .build()
                         )
+                        .maxRowsPerTable(50L)
                         .saveOutputPdf(true)
                         .spatialText(
                             ParsingCreateParams.OutputOptions.SpatialText.builder()
