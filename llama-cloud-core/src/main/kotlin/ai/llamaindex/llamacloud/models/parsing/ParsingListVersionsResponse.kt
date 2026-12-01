@@ -393,6 +393,8 @@ private constructor(
 
         companion object {
 
+            @JvmField val _2026_12_01 = of("2026-12-01")
+
             @JvmField val _2026_11_30 = of("2026-11-30")
 
             @JvmField val _2026_11_22 = of("2026-11-22")
@@ -510,6 +512,7 @@ private constructor(
 
         /** An enum containing [Agentic]'s known values. */
         enum class Known {
+            _2026_12_01,
             _2026_11_30,
             _2026_11_22,
             _2026_11_09,
@@ -578,6 +581,7 @@ private constructor(
          * - It was constructed with an arbitrary value using the [of] method.
          */
         enum class Value {
+            _2026_12_01,
             _2026_11_30,
             _2026_11_22,
             _2026_11_09,
@@ -647,6 +651,7 @@ private constructor(
          */
         fun value(): Value =
             when (this) {
+                _2026_12_01 -> Value._2026_12_01
                 _2026_11_30 -> Value._2026_11_30
                 _2026_11_22 -> Value._2026_11_22
                 _2026_11_09 -> Value._2026_11_09
@@ -717,6 +722,7 @@ private constructor(
          */
         fun known(): Known =
             when (this) {
+                _2026_12_01 -> Known._2026_12_01
                 _2026_11_30 -> Known._2026_11_30
                 _2026_11_22 -> Known._2026_11_22
                 _2026_11_09 -> Known._2026_11_09
@@ -1323,6 +1329,8 @@ private constructor(
 
         companion object {
 
+            @JvmField val _2026_12_01 = of("2026-12-01")
+
             @JvmField val _2026_11_30 = of("2026-11-30")
 
             @JvmField val _2026_11_24 = of("2026-11-24")
@@ -1372,6 +1380,7 @@ private constructor(
 
         /** An enum containing [CostEffective]'s known values. */
         enum class Known {
+            _2026_12_01,
             _2026_11_30,
             _2026_11_24,
             _2026_11_22,
@@ -1406,6 +1415,7 @@ private constructor(
          * - It was constructed with an arbitrary value using the [of] method.
          */
         enum class Value {
+            _2026_12_01,
             _2026_11_30,
             _2026_11_24,
             _2026_11_22,
@@ -1444,6 +1454,7 @@ private constructor(
          */
         fun value(): Value =
             when (this) {
+                _2026_12_01 -> Value._2026_12_01
                 _2026_11_30 -> Value._2026_11_30
                 _2026_11_24 -> Value._2026_11_24
                 _2026_11_22 -> Value._2026_11_22
@@ -1480,6 +1491,7 @@ private constructor(
          */
         fun known(): Known =
             when (this) {
+                _2026_12_01 -> Known._2026_12_01
                 _2026_11_30 -> Known._2026_11_30
                 _2026_11_24 -> Known._2026_11_24
                 _2026_11_22 -> Known._2026_11_22
