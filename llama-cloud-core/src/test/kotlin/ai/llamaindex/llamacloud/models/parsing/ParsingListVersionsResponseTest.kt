@@ -16,7 +16,7 @@ internal class ParsingListVersionsResponseTest {
                 .addAgentic(ParsingListVersionsResponse.Agentic._2026_11_30)
                 .addAgenticPlus(ParsingListVersionsResponse.AgenticPlus._2026_11_30)
                 .addCostEffective(ParsingListVersionsResponse.CostEffective._2026_11_30)
-                .addFast(ParsingListVersionsResponse.Fast._2026_11_12)
+                .addFast(ParsingListVersionsResponse.Fast._2026_11_30)
                 .latest(
                     ParsingListVersionsResponse.Latest.builder()
                         .agentic("agentic")
@@ -34,7 +34,7 @@ internal class ParsingListVersionsResponseTest {
         assertThat(parsingListVersionsResponse.costEffective())
             .containsExactly(ParsingListVersionsResponse.CostEffective._2026_11_30)
         assertThat(parsingListVersionsResponse.fast())
-            .containsExactly(ParsingListVersionsResponse.Fast._2026_11_12)
+            .containsExactly(ParsingListVersionsResponse.Fast._2026_11_30)
         assertThat(parsingListVersionsResponse.latest())
             .isEqualTo(
                 ParsingListVersionsResponse.Latest.builder()
@@ -54,7 +54,7 @@ internal class ParsingListVersionsResponseTest {
                 .addAgentic(ParsingListVersionsResponse.Agentic._2026_11_30)
                 .addAgenticPlus(ParsingListVersionsResponse.AgenticPlus._2026_11_30)
                 .addCostEffective(ParsingListVersionsResponse.CostEffective._2026_11_30)
-                .addFast(ParsingListVersionsResponse.Fast._2026_11_12)
+                .addFast(ParsingListVersionsResponse.Fast._2026_11_30)
                 .latest(
                     ParsingListVersionsResponse.Latest.builder()
                         .agentic("agentic")

@@ -1582,6 +1582,8 @@ private constructor(
 
         companion object {
 
+            @JvmField val _2026_11_30 = of("2026-11-30")
+
             @JvmField val _2026_11_12 = of("2026-11-12")
 
             @JvmField val _2026_06_15 = of("2026-06-15")
@@ -1593,6 +1595,7 @@ private constructor(
 
         /** An enum containing [Fast]'s known values. */
         enum class Known {
+            _2026_11_30,
             _2026_11_12,
             _2026_06_15,
             _2025_12_11,
@@ -1608,6 +1611,7 @@ private constructor(
          * - It was constructed with an arbitrary value using the [of] method.
          */
         enum class Value {
+            _2026_11_30,
             _2026_11_12,
             _2026_06_15,
             _2025_12_11,
@@ -1624,6 +1628,7 @@ private constructor(
          */
         fun value(): Value =
             when (this) {
+                _2026_11_30 -> Value._2026_11_30
                 _2026_11_12 -> Value._2026_11_12
                 _2026_06_15 -> Value._2026_06_15
                 _2025_12_11 -> Value._2025_12_11
@@ -1641,6 +1646,7 @@ private constructor(
          */
         fun known(): Known =
             when (this) {
+                _2026_11_30 -> Known._2026_11_30
                 _2026_11_12 -> Known._2026_11_12
                 _2026_06_15 -> Known._2026_06_15
                 _2025_12_11 -> Known._2025_12_11

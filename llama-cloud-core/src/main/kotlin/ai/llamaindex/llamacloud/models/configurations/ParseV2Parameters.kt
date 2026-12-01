@@ -141,7 +141,7 @@ private constructor(
      * Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.
      *
      * Current `latest` by tier:
-     * - `fast`: `2026-11-12`
+     * - `fast`: `2026-11-30`
      * - `cost_effective`: `2026-11-30`
      * - `agentic`: `2026-11-30`
      * - `agentic_plus`: `2026-11-30`
@@ -479,7 +479,7 @@ private constructor(
          * Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.
          *
          * Current `latest` by tier:
-         * - `fast`: `2026-11-12`
+         * - `fast`: `2026-11-30`
          * - `cost_effective`: `2026-11-30`
          * - `agentic`: `2026-11-30`
          * - `agentic_plus`: `2026-11-30`
@@ -1010,7 +1010,7 @@ private constructor(
      * Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.
      *
      * Current `latest` by tier:
-     * - `fast`: `2026-11-12`
+     * - `fast`: `2026-11-30`
      * - `cost_effective`: `2026-11-30`
      * - `agentic`: `2026-11-30`
      * - `agentic_plus`: `2026-11-30`
@@ -1035,8 +1035,6 @@ private constructor(
 
             @JvmField val _2026_11_30 = of("2026-11-30")
 
-            @JvmField val _2026_11_12 = of("2026-11-12")
-
             @JvmStatic fun of(value: String) = Version(JsonField.of(value))
         }
 
@@ -1044,7 +1042,6 @@ private constructor(
         enum class Known {
             LATEST,
             _2026_11_30,
-            _2026_11_12,
         }
 
         /**
@@ -1059,7 +1056,6 @@ private constructor(
         enum class Value {
             LATEST,
             _2026_11_30,
-            _2026_11_12,
             /** An enum member indicating that [Version] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -1075,7 +1071,6 @@ private constructor(
             when (this) {
                 LATEST -> Value.LATEST
                 _2026_11_30 -> Value._2026_11_30
-                _2026_11_12 -> Value._2026_11_12
                 else -> Value._UNKNOWN
             }
 
@@ -1092,7 +1087,6 @@ private constructor(
             when (this) {
                 LATEST -> Known.LATEST
                 _2026_11_30 -> Known._2026_11_30
-                _2026_11_12 -> Known._2026_11_12
                 else -> throw LlamaCloudInvalidDataException("Unknown Version: $value")
             }
 
@@ -10212,7 +10206,7 @@ private constructor(
                  * one of that tier's dated versions.
                  *
                  * Current `latest` by tier:
-                 * - `fast`: `2026-11-12`
+                 * - `fast`: `2026-11-30`
                  * - `cost_effective`: `2026-11-30`
                  * - `agentic`: `2026-11-30`
                  * - `agentic_plus`: `2026-11-30`
@@ -10716,7 +10710,7 @@ private constructor(
                      * pin one of that tier's dated versions.
                      *
                      * Current `latest` by tier:
-                     * - `fast`: `2026-11-12`
+                     * - `fast`: `2026-11-30`
                      * - `cost_effective`: `2026-11-30`
                      * - `agentic`: `2026-11-30`
                      * - `agentic_plus`: `2026-11-30`
@@ -12330,7 +12324,7 @@ private constructor(
                  * one of that tier's dated versions.
                  *
                  * Current `latest` by tier:
-                 * - `fast`: `2026-11-12`
+                 * - `fast`: `2026-11-30`
                  * - `cost_effective`: `2026-11-30`
                  * - `agentic`: `2026-11-30`
                  * - `agentic_plus`: `2026-11-30`
@@ -12358,8 +12352,6 @@ private constructor(
 
                         @JvmField val _2026_11_30 = of("2026-11-30")
 
-                        @JvmField val _2026_11_12 = of("2026-11-12")
-
                         @JvmStatic fun of(value: String) = Version(JsonField.of(value))
                     }
 
@@ -12367,7 +12359,6 @@ private constructor(
                     enum class Known {
                         LATEST,
                         _2026_11_30,
-                        _2026_11_12,
                     }
 
                     /**
@@ -12382,7 +12373,6 @@ private constructor(
                     enum class Value {
                         LATEST,
                         _2026_11_30,
-                        _2026_11_12,
                         /**
                          * An enum member indicating that [Version] was instantiated with an unknown
                          * value.
@@ -12401,7 +12391,6 @@ private constructor(
                         when (this) {
                             LATEST -> Value.LATEST
                             _2026_11_30 -> Value._2026_11_30
-                            _2026_11_12 -> Value._2026_11_12
                             else -> Value._UNKNOWN
                         }
 
@@ -12418,7 +12407,6 @@ private constructor(
                         when (this) {
                             LATEST -> Known.LATEST
                             _2026_11_30 -> Known._2026_11_30
-                            _2026_11_12 -> Known._2026_11_12
                             else -> throw LlamaCloudInvalidDataException("Unknown Version: $value")
                         }
 
