@@ -4473,6 +4473,7 @@ private constructor(
                 private val pageNumber: JsonField<Long>,
                 private val pageWidth: JsonField<Double>,
                 private val success: JsonValue,
+                private val parseConcerns: JsonField<List<ParseConcern>>,
                 private val revisions: JsonField<List<Revision>>,
                 private val additionalProperties: MutableMap<String, JsonValue>,
             ) {
@@ -4492,6 +4493,9 @@ private constructor(
                     @ExcludeMissing
                     pageWidth: JsonField<Double> = JsonMissing.of(),
                     @JsonProperty("success") @ExcludeMissing success: JsonValue = JsonMissing.of(),
+                    @JsonProperty("parse_concerns")
+                    @ExcludeMissing
+                    parseConcerns: JsonField<List<ParseConcern>> = JsonMissing.of(),
                     @JsonProperty("revisions")
                     @ExcludeMissing
                     revisions: JsonField<List<Revision>> = JsonMissing.of(),
@@ -4501,6 +4505,7 @@ private constructor(
                     pageNumber,
                     pageWidth,
                     success,
+                    parseConcerns,
                     revisions,
                     mutableMapOf(),
                 )
@@ -4555,6 +4560,16 @@ private constructor(
                 @JsonProperty("success") @ExcludeMissing fun _success(): JsonValue = success
 
                 /**
+                 * Quality concerns about page content outside any table (e.g.
+                 * struck_text_not_marked, page_rows_not_in_output); absent when none were found
+                 *
+                 * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type
+                 *   (e.g. if the server responded with an unexpected value).
+                 */
+                fun parseConcerns(): Optional<List<ParseConcern>> =
+                    parseConcerns.getOptional("parse_concerns")
+
+                /**
                  * Extracted revisions and comments on the page
                  *
                  * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type
@@ -4599,6 +4614,16 @@ private constructor(
                 @JsonProperty("page_width")
                 @ExcludeMissing
                 fun _pageWidth(): JsonField<Double> = pageWidth
+
+                /**
+                 * Returns the raw JSON value of [parseConcerns].
+                 *
+                 * Unlike [parseConcerns], this method doesn't throw if the JSON field has an
+                 * unexpected type.
+                 */
+                @JsonProperty("parse_concerns")
+                @ExcludeMissing
+                fun _parseConcerns(): JsonField<List<ParseConcern>> = parseConcerns
 
                 /**
                  * Returns the raw JSON value of [revisions].
@@ -4647,6 +4672,7 @@ private constructor(
                     private var pageNumber: JsonField<Long>? = null
                     private var pageWidth: JsonField<Double>? = null
                     private var success: JsonValue = JsonValue.from(true)
+                    private var parseConcerns: JsonField<MutableList<ParseConcern>>? = null
                     private var revisions: JsonField<MutableList<Revision>>? = null
                     private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
@@ -4657,6 +4683,8 @@ private constructor(
                         pageNumber = structuredResultPage.pageNumber
                         pageWidth = structuredResultPage.pageWidth
                         success = structuredResultPage.success
+                        parseConcerns =
+                            structuredResultPage.parseConcerns.map { it.toMutableList() }
                         revisions = structuredResultPage.revisions.map { it.toMutableList() }
                         additionalProperties =
                             structuredResultPage.additionalProperties.toMutableMap()
@@ -4771,6 +4799,42 @@ private constructor(
                      */
                     fun success(success: JsonValue) = apply { this.success = success }
 
+                    /**
+                     * Quality concerns about page content outside any table (e.g.
+                     * struck_text_not_marked, page_rows_not_in_output); absent when none were found
+                     */
+                    fun parseConcerns(parseConcerns: List<ParseConcern>?) =
+                        parseConcerns(JsonField.ofNullable(parseConcerns))
+
+                    /**
+                     * Alias for calling [Builder.parseConcerns] with `parseConcerns.orElse(null)`.
+                     */
+                    fun parseConcerns(parseConcerns: Optional<List<ParseConcern>>) =
+                        parseConcerns(parseConcerns.getOrNull())
+
+                    /**
+                     * Sets [Builder.parseConcerns] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.parseConcerns] with a well-typed
+                     * `List<ParseConcern>` value instead. This method is primarily for setting the
+                     * field to an undocumented or not yet supported value.
+                     */
+                    fun parseConcerns(parseConcerns: JsonField<List<ParseConcern>>) = apply {
+                        this.parseConcerns = parseConcerns.map { it.toMutableList() }
+                    }
+
+                    /**
+                     * Adds a single [ParseConcern] to [parseConcerns].
+                     *
+                     * @throws IllegalStateException if the field was previously set to a non-list.
+                     */
+                    fun addParseConcern(parseConcern: ParseConcern) = apply {
+                        parseConcerns =
+                            (parseConcerns ?: JsonField.of(mutableListOf())).also {
+                                checkKnown("parseConcerns", it).add(parseConcern)
+                            }
+                    }
+
                     /** Extracted revisions and comments on the page */
                     fun revisions(revisions: List<Revision>?) =
                         revisions(JsonField.ofNullable(revisions))
@@ -4846,6 +4910,7 @@ private constructor(
                             checkRequired("pageNumber", pageNumber),
                             checkRequired("pageWidth", pageWidth),
                             success,
+                            (parseConcerns ?: JsonMissing.of()).map { it.toImmutable() },
                             (revisions ?: JsonMissing.of()).map { it.toImmutable() },
                             additionalProperties.toMutableMap(),
                         )
@@ -4879,6 +4944,7 @@ private constructor(
                             )
                         }
                     }
+                    parseConcerns().ifPresent { it.forEach { it.validate() } }
                     revisions().ifPresent { it.forEach { it.validate() } }
                     validated = true
                 }
@@ -4904,6 +4970,8 @@ private constructor(
                         (if (pageNumber.asKnown().isPresent) 1 else 0) +
                         (if (pageWidth.asKnown().isPresent) 1 else 0) +
                         success.let { if (it == JsonValue.from(true)) 1 else 0 } +
+                        (parseConcerns.asKnown().getOrNull()?.sumOf { it.validity().toInt() }
+                            ?: 0) +
                         (revisions.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
 
                 @JsonDeserialize(using = Item.Deserializer::class)
@@ -5298,6 +5366,234 @@ private constructor(
                             }
                         }
                     }
+                }
+
+                class ParseConcern
+                @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                private constructor(
+                    private val details: JsonField<String>,
+                    private val type: JsonField<String>,
+                    private val additionalProperties: MutableMap<String, JsonValue>,
+                ) {
+
+                    @JsonCreator
+                    private constructor(
+                        @JsonProperty("details")
+                        @ExcludeMissing
+                        details: JsonField<String> = JsonMissing.of(),
+                        @JsonProperty("type")
+                        @ExcludeMissing
+                        type: JsonField<String> = JsonMissing.of(),
+                    ) : this(details, type, mutableMapOf())
+
+                    /**
+                     * Human-readable details about the concern
+                     *
+                     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected
+                     *   type or is unexpectedly missing or null (e.g. if the server responded with
+                     *   an unexpected value).
+                     */
+                    fun details(): String = details.getRequired("details")
+
+                    /**
+                     * Type of parse concern (e.g. header_value_type_mismatch,
+                     * inconsistent_row_cell_count)
+                     *
+                     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected
+                     *   type or is unexpectedly missing or null (e.g. if the server responded with
+                     *   an unexpected value).
+                     */
+                    fun type(): String = type.getRequired("type")
+
+                    /**
+                     * Returns the raw JSON value of [details].
+                     *
+                     * Unlike [details], this method doesn't throw if the JSON field has an
+                     * unexpected type.
+                     */
+                    @JsonProperty("details")
+                    @ExcludeMissing
+                    fun _details(): JsonField<String> = details
+
+                    /**
+                     * Returns the raw JSON value of [type].
+                     *
+                     * Unlike [type], this method doesn't throw if the JSON field has an unexpected
+                     * type.
+                     */
+                    @JsonProperty("type") @ExcludeMissing fun _type(): JsonField<String> = type
+
+                    @JsonAnySetter
+                    private fun putAdditionalProperty(key: String, value: JsonValue) {
+                        additionalProperties.put(key, value)
+                    }
+
+                    @JsonAnyGetter
+                    @ExcludeMissing
+                    fun _additionalProperties(): Map<String, JsonValue> =
+                        Collections.unmodifiableMap(additionalProperties)
+
+                    fun toBuilder() = Builder().from(this)
+
+                    companion object {
+
+                        /**
+                         * Returns a mutable builder for constructing an instance of [ParseConcern].
+                         *
+                         * The following fields are required:
+                         * ```java
+                         * .details()
+                         * .type()
+                         * ```
+                         */
+                        @JvmStatic fun builder() = Builder()
+                    }
+
+                    /** A builder for [ParseConcern]. */
+                    class Builder internal constructor() {
+
+                        private var details: JsonField<String>? = null
+                        private var type: JsonField<String>? = null
+                        private var additionalProperties: MutableMap<String, JsonValue> =
+                            mutableMapOf()
+
+                        @JvmSynthetic
+                        internal fun from(parseConcern: ParseConcern) = apply {
+                            details = parseConcern.details
+                            type = parseConcern.type
+                            additionalProperties = parseConcern.additionalProperties.toMutableMap()
+                        }
+
+                        /** Human-readable details about the concern */
+                        fun details(details: String) = details(JsonField.of(details))
+
+                        /**
+                         * Sets [Builder.details] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.details] with a well-typed [String]
+                         * value instead. This method is primarily for setting the field to an
+                         * undocumented or not yet supported value.
+                         */
+                        fun details(details: JsonField<String>) = apply { this.details = details }
+
+                        /**
+                         * Type of parse concern (e.g. header_value_type_mismatch,
+                         * inconsistent_row_cell_count)
+                         */
+                        fun type(type: String) = type(JsonField.of(type))
+
+                        /**
+                         * Sets [Builder.type] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.type] with a well-typed [String] value
+                         * instead. This method is primarily for setting the field to an
+                         * undocumented or not yet supported value.
+                         */
+                        fun type(type: JsonField<String>) = apply { this.type = type }
+
+                        fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                            apply {
+                                this.additionalProperties.clear()
+                                putAllAdditionalProperties(additionalProperties)
+                            }
+
+                        fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                            additionalProperties.put(key, value)
+                        }
+
+                        fun putAllAdditionalProperties(
+                            additionalProperties: Map<String, JsonValue>
+                        ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                        fun removeAdditionalProperty(key: String) = apply {
+                            additionalProperties.remove(key)
+                        }
+
+                        fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                            keys.forEach(::removeAdditionalProperty)
+                        }
+
+                        /**
+                         * Returns an immutable instance of [ParseConcern].
+                         *
+                         * Further updates to this [Builder] will not mutate the returned instance.
+                         *
+                         * The following fields are required:
+                         * ```java
+                         * .details()
+                         * .type()
+                         * ```
+                         *
+                         * @throws IllegalStateException if any required field is unset.
+                         */
+                        fun build(): ParseConcern =
+                            ParseConcern(
+                                checkRequired("details", details),
+                                checkRequired("type", type),
+                                additionalProperties.toMutableMap(),
+                            )
+                    }
+
+                    private var validated: Boolean = false
+
+                    /**
+                     * Validates that the types of all values in this object match their expected
+                     * types recursively.
+                     *
+                     * This method is _not_ forwards compatible with new types from the API for
+                     * existing fields.
+                     *
+                     * @throws LlamaCloudInvalidDataException if any value type in this object
+                     *   doesn't match its expected type.
+                     */
+                    fun validate(): ParseConcern = apply {
+                        if (validated) {
+                            return@apply
+                        }
+
+                        details()
+                        type()
+                        validated = true
+                    }
+
+                    fun isValid(): Boolean =
+                        try {
+                            validate()
+                            true
+                        } catch (e: LlamaCloudInvalidDataException) {
+                            false
+                        }
+
+                    /**
+                     * Returns a score indicating how many valid values are contained in this object
+                     * recursively.
+                     *
+                     * Used for best match union deserialization.
+                     */
+                    @JvmSynthetic
+                    internal fun validity(): Int =
+                        (if (details.asKnown().isPresent) 1 else 0) +
+                            (if (type.asKnown().isPresent) 1 else 0)
+
+                    override fun equals(other: Any?): Boolean {
+                        if (this === other) {
+                            return true
+                        }
+
+                        return other is ParseConcern &&
+                            details == other.details &&
+                            type == other.type &&
+                            additionalProperties == other.additionalProperties
+                    }
+
+                    private val hashCode: Int by lazy {
+                        Objects.hash(details, type, additionalProperties)
+                    }
+
+                    override fun hashCode(): Int = hashCode
+
+                    override fun toString() =
+                        "ParseConcern{details=$details, type=$type, additionalProperties=$additionalProperties}"
                 }
 
                 /** One extracted document revision linked to page content. */
@@ -7353,6 +7649,7 @@ private constructor(
                         pageNumber == other.pageNumber &&
                         pageWidth == other.pageWidth &&
                         success == other.success &&
+                        parseConcerns == other.parseConcerns &&
                         revisions == other.revisions &&
                         additionalProperties == other.additionalProperties
                 }
@@ -7364,6 +7661,7 @@ private constructor(
                         pageNumber,
                         pageWidth,
                         success,
+                        parseConcerns,
                         revisions,
                         additionalProperties,
                     )
@@ -7372,7 +7670,7 @@ private constructor(
                 override fun hashCode(): Int = hashCode
 
                 override fun toString() =
-                    "StructuredResultPage{items=$items, pageHeight=$pageHeight, pageNumber=$pageNumber, pageWidth=$pageWidth, success=$success, revisions=$revisions, additionalProperties=$additionalProperties}"
+                    "StructuredResultPage{items=$items, pageHeight=$pageHeight, pageNumber=$pageNumber, pageWidth=$pageWidth, success=$success, parseConcerns=$parseConcerns, revisions=$revisions, additionalProperties=$additionalProperties}"
             }
 
             class FailedStructuredPage

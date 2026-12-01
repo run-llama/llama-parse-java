@@ -2040,6 +2040,13 @@ internal class ParsingGetResponseTest {
                                 .pageHeight(0.0)
                                 .pageNumber(0L)
                                 .pageWidth(0.0)
+                                .addParseConcern(
+                                    ParsingGetResponse.Items.Page.StructuredResultPage.ParseConcern
+                                        .builder()
+                                        .details("details")
+                                        .type("type")
+                                        .build()
+                                )
                                 .addRevision(
                                     ParsingGetResponse.Items.Page.StructuredResultPage.Revision
                                         .builder()
@@ -4043,6 +4050,13 @@ internal class ParsingGetResponseTest {
                             .pageHeight(0.0)
                             .pageNumber(0L)
                             .pageWidth(0.0)
+                            .addParseConcern(
+                                ParsingGetResponse.Items.Page.StructuredResultPage.ParseConcern
+                                    .builder()
+                                    .details("details")
+                                    .type("type")
+                                    .build()
+                            )
                             .addRevision(
                                 ParsingGetResponse.Items.Page.StructuredResultPage.Revision
                                     .builder()
@@ -6223,6 +6237,13 @@ internal class ParsingGetResponseTest {
                                 .pageHeight(0.0)
                                 .pageNumber(0L)
                                 .pageWidth(0.0)
+                                .addParseConcern(
+                                    ParsingGetResponse.Items.Page.StructuredResultPage.ParseConcern
+                                        .builder()
+                                        .details("details")
+                                        .type("type")
+                                        .build()
+                                )
                                 .addRevision(
                                     ParsingGetResponse.Items.Page.StructuredResultPage.Revision
                                         .builder()
