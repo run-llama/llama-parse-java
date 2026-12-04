@@ -24,6 +24,7 @@ internal class FormTextTest {
                         .y(0.0)
                         .confidence(0.0)
                         .endIndex(0L)
+                        .imageFilename("image_filename")
                         .label("label")
                         .r(0.0)
                         .startIndex(0L)
@@ -43,6 +44,7 @@ internal class FormTextTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -60,6 +62,7 @@ internal class FormTextTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -67,6 +70,10 @@ internal class FormTextTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormText.Grounding.Id.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormText.Grounding.Id.Line.Word.Char.builder()
                                                         .bbox(
@@ -77,6 +84,7 @@ internal class FormTextTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -102,6 +110,7 @@ internal class FormTextTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)
@@ -121,6 +130,7 @@ internal class FormTextTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -138,6 +148,7 @@ internal class FormTextTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -145,6 +156,10 @@ internal class FormTextTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormText.Grounding.Label.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormText.Grounding.Label.Line.Word.Char
                                                         .builder()
@@ -156,6 +171,7 @@ internal class FormTextTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -181,6 +197,7 @@ internal class FormTextTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)
@@ -200,6 +217,7 @@ internal class FormTextTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -217,6 +235,7 @@ internal class FormTextTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -224,6 +243,10 @@ internal class FormTextTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormText.Grounding.Value.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormText.Grounding.Value.Line.Word.Char
                                                         .builder()
@@ -235,6 +258,7 @@ internal class FormTextTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -260,6 +284,7 @@ internal class FormTextTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)
@@ -282,6 +307,7 @@ internal class FormTextTest {
                     .y(0.0)
                     .confidence(0.0)
                     .endIndex(0L)
+                    .imageFilename("image_filename")
                     .label("label")
                     .r(0.0)
                     .startIndex(0L)
@@ -302,6 +328,7 @@ internal class FormTextTest {
                                             .y(0.0)
                                             .confidence(0.0)
                                             .endIndex(0L)
+                                            .imageFilename("image_filename")
                                             .label("label")
                                             .r(0.0)
                                             .startIndex(0L)
@@ -319,6 +346,7 @@ internal class FormTextTest {
                                                     .y(0.0)
                                                     .confidence(0.0)
                                                     .endIndex(0L)
+                                                    .imageFilename("image_filename")
                                                     .label("label")
                                                     .r(0.0)
                                                     .startIndex(0L)
@@ -326,6 +354,10 @@ internal class FormTextTest {
                                             )
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                            .charGeometry(
+                                                FormText.Grounding.Id.Line.Word.CharGeometry
+                                                    .GLYPH_ADVANCES
+                                            )
                                             .addChar(
                                                 FormText.Grounding.Id.Line.Word.Char.builder()
                                                     .bbox(
@@ -336,6 +368,7 @@ internal class FormTextTest {
                                                             .y(0.0)
                                                             .confidence(0.0)
                                                             .endIndex(0L)
+                                                            .imageFilename("image_filename")
                                                             .label("label")
                                                             .r(0.0)
                                                             .startIndex(0L)
@@ -357,6 +390,7 @@ internal class FormTextTest {
                                     .y(0.0)
                                     .confidence(0.0)
                                     .endIndex(0L)
+                                    .imageFilename("image_filename")
                                     .label("label")
                                     .r(0.0)
                                     .startIndex(0L)
@@ -376,6 +410,7 @@ internal class FormTextTest {
                                             .y(0.0)
                                             .confidence(0.0)
                                             .endIndex(0L)
+                                            .imageFilename("image_filename")
                                             .label("label")
                                             .r(0.0)
                                             .startIndex(0L)
@@ -393,6 +428,7 @@ internal class FormTextTest {
                                                     .y(0.0)
                                                     .confidence(0.0)
                                                     .endIndex(0L)
+                                                    .imageFilename("image_filename")
                                                     .label("label")
                                                     .r(0.0)
                                                     .startIndex(0L)
@@ -400,6 +436,10 @@ internal class FormTextTest {
                                             )
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                            .charGeometry(
+                                                FormText.Grounding.Label.Line.Word.CharGeometry
+                                                    .GLYPH_ADVANCES
+                                            )
                                             .addChar(
                                                 FormText.Grounding.Label.Line.Word.Char.builder()
                                                     .bbox(
@@ -410,6 +450,7 @@ internal class FormTextTest {
                                                             .y(0.0)
                                                             .confidence(0.0)
                                                             .endIndex(0L)
+                                                            .imageFilename("image_filename")
                                                             .label("label")
                                                             .r(0.0)
                                                             .startIndex(0L)
@@ -431,6 +472,7 @@ internal class FormTextTest {
                                     .y(0.0)
                                     .confidence(0.0)
                                     .endIndex(0L)
+                                    .imageFilename("image_filename")
                                     .label("label")
                                     .r(0.0)
                                     .startIndex(0L)
@@ -450,6 +492,7 @@ internal class FormTextTest {
                                             .y(0.0)
                                             .confidence(0.0)
                                             .endIndex(0L)
+                                            .imageFilename("image_filename")
                                             .label("label")
                                             .r(0.0)
                                             .startIndex(0L)
@@ -467,6 +510,7 @@ internal class FormTextTest {
                                                     .y(0.0)
                                                     .confidence(0.0)
                                                     .endIndex(0L)
+                                                    .imageFilename("image_filename")
                                                     .label("label")
                                                     .r(0.0)
                                                     .startIndex(0L)
@@ -474,6 +518,10 @@ internal class FormTextTest {
                                             )
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                            .charGeometry(
+                                                FormText.Grounding.Value.Line.Word.CharGeometry
+                                                    .GLYPH_ADVANCES
+                                            )
                                             .addChar(
                                                 FormText.Grounding.Value.Line.Word.Char.builder()
                                                     .bbox(
@@ -484,6 +532,7 @@ internal class FormTextTest {
                                                             .y(0.0)
                                                             .confidence(0.0)
                                                             .endIndex(0L)
+                                                            .imageFilename("image_filename")
                                                             .label("label")
                                                             .r(0.0)
                                                             .startIndex(0L)
@@ -505,6 +554,7 @@ internal class FormTextTest {
                                     .y(0.0)
                                     .confidence(0.0)
                                     .endIndex(0L)
+                                    .imageFilename("image_filename")
                                     .label("label")
                                     .r(0.0)
                                     .startIndex(0L)
@@ -531,6 +581,7 @@ internal class FormTextTest {
                         .y(0.0)
                         .confidence(0.0)
                         .endIndex(0L)
+                        .imageFilename("image_filename")
                         .label("label")
                         .r(0.0)
                         .startIndex(0L)
@@ -550,6 +601,7 @@ internal class FormTextTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -567,6 +619,7 @@ internal class FormTextTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -574,6 +627,10 @@ internal class FormTextTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormText.Grounding.Id.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormText.Grounding.Id.Line.Word.Char.builder()
                                                         .bbox(
@@ -584,6 +641,7 @@ internal class FormTextTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -609,6 +667,7 @@ internal class FormTextTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)
@@ -628,6 +687,7 @@ internal class FormTextTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -645,6 +705,7 @@ internal class FormTextTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -652,6 +713,10 @@ internal class FormTextTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormText.Grounding.Label.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormText.Grounding.Label.Line.Word.Char
                                                         .builder()
@@ -663,6 +728,7 @@ internal class FormTextTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -688,6 +754,7 @@ internal class FormTextTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)
@@ -707,6 +774,7 @@ internal class FormTextTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -724,6 +792,7 @@ internal class FormTextTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -731,6 +800,10 @@ internal class FormTextTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormText.Grounding.Value.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormText.Grounding.Value.Line.Word.Char
                                                         .builder()
@@ -742,6 +815,7 @@ internal class FormTextTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -767,6 +841,7 @@ internal class FormTextTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)

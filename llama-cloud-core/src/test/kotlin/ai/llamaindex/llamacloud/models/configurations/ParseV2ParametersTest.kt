@@ -95,6 +95,7 @@ internal class ParseV2ParametersTest {
                                 )
                                 .build()
                         )
+                        .maxRowsPerTable(50L)
                         .saveOutputPdf(true)
                         .spatialText(
                             ParseV2Parameters.OutputOptions.SpatialText.builder()
@@ -394,6 +395,7 @@ internal class ParseV2ParametersTest {
                             )
                             .build()
                     )
+                    .maxRowsPerTable(50L)
                     .saveOutputPdf(true)
                     .spatialText(
                         ParseV2Parameters.OutputOptions.SpatialText.builder()
@@ -691,6 +693,7 @@ internal class ParseV2ParametersTest {
                                 )
                                 .build()
                         )
+                        .maxRowsPerTable(50L)
                         .saveOutputPdf(true)
                         .spatialText(
                             ParseV2Parameters.OutputOptions.SpatialText.builder()

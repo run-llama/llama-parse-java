@@ -13,10 +13,10 @@ internal class ParsingListVersionsResponseTest {
     fun create() {
         val parsingListVersionsResponse =
             ParsingListVersionsResponse.builder()
-                .addAgentic(ParsingListVersionsResponse.Agentic._2026_11_09)
-                .addAgenticPlus(ParsingListVersionsResponse.AgenticPlus._2026_11_19)
-                .addCostEffective(ParsingListVersionsResponse.CostEffective._2026_11_09)
-                .addFast(ParsingListVersionsResponse.Fast._2026_11_12)
+                .addAgentic(ParsingListVersionsResponse.Agentic._2026_12_01)
+                .addAgenticPlus(ParsingListVersionsResponse.AgenticPlus._2026_11_30)
+                .addCostEffective(ParsingListVersionsResponse.CostEffective._2026_12_01)
+                .addFast(ParsingListVersionsResponse.Fast._2026_11_30)
                 .latest(
                     ParsingListVersionsResponse.Latest.builder()
                         .agentic("agentic")
@@ -28,13 +28,13 @@ internal class ParsingListVersionsResponseTest {
                 .build()
 
         assertThat(parsingListVersionsResponse.agentic())
-            .containsExactly(ParsingListVersionsResponse.Agentic._2026_11_09)
+            .containsExactly(ParsingListVersionsResponse.Agentic._2026_12_01)
         assertThat(parsingListVersionsResponse.agenticPlus())
-            .containsExactly(ParsingListVersionsResponse.AgenticPlus._2026_11_19)
+            .containsExactly(ParsingListVersionsResponse.AgenticPlus._2026_11_30)
         assertThat(parsingListVersionsResponse.costEffective())
-            .containsExactly(ParsingListVersionsResponse.CostEffective._2026_11_09)
+            .containsExactly(ParsingListVersionsResponse.CostEffective._2026_12_01)
         assertThat(parsingListVersionsResponse.fast())
-            .containsExactly(ParsingListVersionsResponse.Fast._2026_11_12)
+            .containsExactly(ParsingListVersionsResponse.Fast._2026_11_30)
         assertThat(parsingListVersionsResponse.latest())
             .isEqualTo(
                 ParsingListVersionsResponse.Latest.builder()
@@ -51,10 +51,10 @@ internal class ParsingListVersionsResponseTest {
         val jsonMapper = jsonMapper()
         val parsingListVersionsResponse =
             ParsingListVersionsResponse.builder()
-                .addAgentic(ParsingListVersionsResponse.Agentic._2026_11_09)
-                .addAgenticPlus(ParsingListVersionsResponse.AgenticPlus._2026_11_19)
-                .addCostEffective(ParsingListVersionsResponse.CostEffective._2026_11_09)
-                .addFast(ParsingListVersionsResponse.Fast._2026_11_12)
+                .addAgentic(ParsingListVersionsResponse.Agentic._2026_12_01)
+                .addAgenticPlus(ParsingListVersionsResponse.AgenticPlus._2026_11_30)
+                .addCostEffective(ParsingListVersionsResponse.CostEffective._2026_12_01)
+                .addFast(ParsingListVersionsResponse.Fast._2026_11_30)
                 .latest(
                     ParsingListVersionsResponse.Latest.builder()
                         .agentic("agentic")

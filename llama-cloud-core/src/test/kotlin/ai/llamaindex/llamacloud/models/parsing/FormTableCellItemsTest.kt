@@ -26,6 +26,7 @@ internal class FormTableCellItemsTest {
                                 .y(0.0)
                                 .confidence(0.0)
                                 .endIndex(0L)
+                                .imageFilename("image_filename")
                                 .label("label")
                                 .r(0.0)
                                 .startIndex(0L)
@@ -45,6 +46,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -62,6 +64,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -72,6 +75,11 @@ internal class FormTableCellItemsTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Id.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Id.Line.Word.Char
@@ -84,6 +92,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -113,6 +124,7 @@ internal class FormTableCellItemsTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -132,6 +144,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -149,6 +162,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -159,6 +173,11 @@ internal class FormTableCellItemsTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Label.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Label.Line.Word.Char
@@ -171,6 +190,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -200,6 +222,7 @@ internal class FormTableCellItemsTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -219,6 +242,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -236,6 +260,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -246,6 +271,11 @@ internal class FormTableCellItemsTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Value.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Value.Line.Word.Char
@@ -258,6 +288,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -287,6 +320,7 @@ internal class FormTableCellItemsTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -318,6 +352,7 @@ internal class FormTableCellItemsTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -338,6 +373,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -364,6 +402,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -378,6 +419,13 @@ internal class FormTableCellItemsTest {
                                                                             JsonValue.from(
                                                                                 mapOf<String, Any>()
                                                                             )
+                                                                        )
+                                                                        .charGeometry(
+                                                                            FormTable.Grounding.Id
+                                                                                .Line
+                                                                                .Word
+                                                                                .CharGeometry
+                                                                                .GLYPH_ADVANCES
                                                                         )
                                                                         .addChar(
                                                                             FormTable.Grounding.Id
@@ -396,6 +444,9 @@ internal class FormTableCellItemsTest {
                                                                                         )
                                                                                         .endIndex(
                                                                                             0L
+                                                                                        )
+                                                                                        .imageFilename(
+                                                                                            "image_filename"
                                                                                         )
                                                                                         .label(
                                                                                             "label"
@@ -436,6 +487,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -456,6 +508,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -483,6 +538,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -497,6 +555,14 @@ internal class FormTableCellItemsTest {
                                                                             JsonValue.from(
                                                                                 mapOf<String, Any>()
                                                                             )
+                                                                        )
+                                                                        .charGeometry(
+                                                                            FormTable.Grounding
+                                                                                .Column
+                                                                                .Line
+                                                                                .Word
+                                                                                .CharGeometry
+                                                                                .GLYPH_ADVANCES
                                                                         )
                                                                         .addChar(
                                                                             FormTable.Grounding
@@ -516,6 +582,9 @@ internal class FormTableCellItemsTest {
                                                                                         )
                                                                                         .endIndex(
                                                                                             0L
+                                                                                        )
+                                                                                        .imageFilename(
+                                                                                            "image_filename"
                                                                                         )
                                                                                         .label(
                                                                                             "label"
@@ -556,6 +625,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -575,6 +645,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -602,6 +675,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -616,6 +692,14 @@ internal class FormTableCellItemsTest {
                                                                             JsonValue.from(
                                                                                 mapOf<String, Any>()
                                                                             )
+                                                                        )
+                                                                        .charGeometry(
+                                                                            FormTable.Grounding
+                                                                                .Label
+                                                                                .Line
+                                                                                .Word
+                                                                                .CharGeometry
+                                                                                .GLYPH_ADVANCES
                                                                         )
                                                                         .addChar(
                                                                             FormTable.Grounding
@@ -635,6 +719,9 @@ internal class FormTableCellItemsTest {
                                                                                         )
                                                                                         .endIndex(
                                                                                             0L
+                                                                                        )
+                                                                                        .imageFilename(
+                                                                                            "image_filename"
                                                                                         )
                                                                                         .label(
                                                                                             "label"
@@ -675,6 +762,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -699,6 +787,9 @@ internal class FormTableCellItemsTest {
                                                                             .y(0.0)
                                                                             .confidence(0.0)
                                                                             .endIndex(0L)
+                                                                            .imageFilename(
+                                                                                "image_filename"
+                                                                            )
                                                                             .label("label")
                                                                             .r(0.0)
                                                                             .startIndex(0L)
@@ -728,6 +819,9 @@ internal class FormTableCellItemsTest {
                                                                                     .y(0.0)
                                                                                     .confidence(0.0)
                                                                                     .endIndex(0L)
+                                                                                    .imageFilename(
+                                                                                        "image_filename"
+                                                                                    )
                                                                                     .label("label")
                                                                                     .r(0.0)
                                                                                     .startIndex(0L)
@@ -749,6 +843,14 @@ internal class FormTableCellItemsTest {
                                                                                     >()
                                                                                 )
                                                                             )
+                                                                            .charGeometry(
+                                                                                FormTable.Grounding
+                                                                                    .FormTextGrounding
+                                                                                    .Line
+                                                                                    .Word
+                                                                                    .CharGeometry
+                                                                                    .GLYPH_ADVANCES
+                                                                            )
                                                                             .addChar(
                                                                                 FormTable.Grounding
                                                                                     .FormTextGrounding
@@ -768,6 +870,9 @@ internal class FormTableCellItemsTest {
                                                                                             )
                                                                                             .endIndex(
                                                                                                 0L
+                                                                                            )
+                                                                                            .imageFilename(
+                                                                                                "image_filename"
                                                                                             )
                                                                                             .label(
                                                                                                 "label"
@@ -810,6 +915,7 @@ internal class FormTableCellItemsTest {
                                                                     .y(0.0)
                                                                     .confidence(0.0)
                                                                     .endIndex(0L)
+                                                                    .imageFilename("image_filename")
                                                                     .label("label")
                                                                     .r(0.0)
                                                                     .startIndex(0L)
@@ -842,6 +948,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -864,6 +971,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -879,6 +989,12 @@ internal class FormTableCellItemsTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormSection.Grounding.Id.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormSection.Grounding.Id.Line
                                                                         .Word
@@ -892,6 +1008,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -921,6 +1040,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -940,6 +1060,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -962,6 +1083,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -977,6 +1101,12 @@ internal class FormTableCellItemsTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormSection.Grounding.Label.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormSection.Grounding.Label.Line
                                                                         .Word
@@ -990,6 +1120,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -1019,6 +1152,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -1052,6 +1186,7 @@ internal class FormTableCellItemsTest {
                                 .y(0.0)
                                 .confidence(0.0)
                                 .endIndex(0L)
+                                .imageFilename("image_filename")
                                 .label("label")
                                 .r(0.0)
                                 .startIndex(0L)
@@ -1071,6 +1206,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -1088,6 +1224,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1098,6 +1235,11 @@ internal class FormTableCellItemsTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Id.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Id.Line.Word.Char
@@ -1110,6 +1252,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1139,6 +1284,7 @@ internal class FormTableCellItemsTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -1158,6 +1304,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -1175,6 +1322,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1185,6 +1333,11 @@ internal class FormTableCellItemsTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Label.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Label.Line.Word.Char
@@ -1197,6 +1350,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1226,6 +1382,7 @@ internal class FormTableCellItemsTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -1245,6 +1402,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -1262,6 +1420,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1272,6 +1431,11 @@ internal class FormTableCellItemsTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Value.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Value.Line.Word.Char
@@ -1284,6 +1448,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1313,6 +1480,7 @@ internal class FormTableCellItemsTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -1344,6 +1512,7 @@ internal class FormTableCellItemsTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -1364,6 +1533,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1390,6 +1562,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -1404,6 +1579,13 @@ internal class FormTableCellItemsTest {
                                                                             JsonValue.from(
                                                                                 mapOf<String, Any>()
                                                                             )
+                                                                        )
+                                                                        .charGeometry(
+                                                                            FormTable.Grounding.Id
+                                                                                .Line
+                                                                                .Word
+                                                                                .CharGeometry
+                                                                                .GLYPH_ADVANCES
                                                                         )
                                                                         .addChar(
                                                                             FormTable.Grounding.Id
@@ -1422,6 +1604,9 @@ internal class FormTableCellItemsTest {
                                                                                         )
                                                                                         .endIndex(
                                                                                             0L
+                                                                                        )
+                                                                                        .imageFilename(
+                                                                                            "image_filename"
                                                                                         )
                                                                                         .label(
                                                                                             "label"
@@ -1462,6 +1647,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1482,6 +1668,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1509,6 +1698,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -1523,6 +1715,14 @@ internal class FormTableCellItemsTest {
                                                                             JsonValue.from(
                                                                                 mapOf<String, Any>()
                                                                             )
+                                                                        )
+                                                                        .charGeometry(
+                                                                            FormTable.Grounding
+                                                                                .Column
+                                                                                .Line
+                                                                                .Word
+                                                                                .CharGeometry
+                                                                                .GLYPH_ADVANCES
                                                                         )
                                                                         .addChar(
                                                                             FormTable.Grounding
@@ -1542,6 +1742,9 @@ internal class FormTableCellItemsTest {
                                                                                         )
                                                                                         .endIndex(
                                                                                             0L
+                                                                                        )
+                                                                                        .imageFilename(
+                                                                                            "image_filename"
                                                                                         )
                                                                                         .label(
                                                                                             "label"
@@ -1582,6 +1785,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1601,6 +1805,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1628,6 +1835,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -1642,6 +1852,14 @@ internal class FormTableCellItemsTest {
                                                                             JsonValue.from(
                                                                                 mapOf<String, Any>()
                                                                             )
+                                                                        )
+                                                                        .charGeometry(
+                                                                            FormTable.Grounding
+                                                                                .Label
+                                                                                .Line
+                                                                                .Word
+                                                                                .CharGeometry
+                                                                                .GLYPH_ADVANCES
                                                                         )
                                                                         .addChar(
                                                                             FormTable.Grounding
@@ -1661,6 +1879,9 @@ internal class FormTableCellItemsTest {
                                                                                         )
                                                                                         .endIndex(
                                                                                             0L
+                                                                                        )
+                                                                                        .imageFilename(
+                                                                                            "image_filename"
                                                                                         )
                                                                                         .label(
                                                                                             "label"
@@ -1701,6 +1922,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1725,6 +1947,9 @@ internal class FormTableCellItemsTest {
                                                                             .y(0.0)
                                                                             .confidence(0.0)
                                                                             .endIndex(0L)
+                                                                            .imageFilename(
+                                                                                "image_filename"
+                                                                            )
                                                                             .label("label")
                                                                             .r(0.0)
                                                                             .startIndex(0L)
@@ -1754,6 +1979,9 @@ internal class FormTableCellItemsTest {
                                                                                     .y(0.0)
                                                                                     .confidence(0.0)
                                                                                     .endIndex(0L)
+                                                                                    .imageFilename(
+                                                                                        "image_filename"
+                                                                                    )
                                                                                     .label("label")
                                                                                     .r(0.0)
                                                                                     .startIndex(0L)
@@ -1775,6 +2003,14 @@ internal class FormTableCellItemsTest {
                                                                                     >()
                                                                                 )
                                                                             )
+                                                                            .charGeometry(
+                                                                                FormTable.Grounding
+                                                                                    .FormTextGrounding
+                                                                                    .Line
+                                                                                    .Word
+                                                                                    .CharGeometry
+                                                                                    .GLYPH_ADVANCES
+                                                                            )
                                                                             .addChar(
                                                                                 FormTable.Grounding
                                                                                     .FormTextGrounding
@@ -1794,6 +2030,9 @@ internal class FormTableCellItemsTest {
                                                                                             )
                                                                                             .endIndex(
                                                                                                 0L
+                                                                                            )
+                                                                                            .imageFilename(
+                                                                                                "image_filename"
                                                                                             )
                                                                                             .label(
                                                                                                 "label"
@@ -1836,6 +2075,7 @@ internal class FormTableCellItemsTest {
                                                                     .y(0.0)
                                                                     .confidence(0.0)
                                                                     .endIndex(0L)
+                                                                    .imageFilename("image_filename")
                                                                     .label("label")
                                                                     .r(0.0)
                                                                     .startIndex(0L)
@@ -1868,6 +2108,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1890,6 +2131,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1905,6 +2149,12 @@ internal class FormTableCellItemsTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormSection.Grounding.Id.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormSection.Grounding.Id.Line
                                                                         .Word
@@ -1918,6 +2168,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -1947,6 +2200,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -1966,6 +2220,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1988,6 +2243,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -2003,6 +2261,12 @@ internal class FormTableCellItemsTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormSection.Grounding.Label.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormSection.Grounding.Label.Line
                                                                         .Word
@@ -2016,6 +2280,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -2045,6 +2312,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -2082,6 +2350,7 @@ internal class FormTableCellItemsTest {
                                 .y(0.0)
                                 .confidence(0.0)
                                 .endIndex(0L)
+                                .imageFilename("image_filename")
                                 .label("label")
                                 .r(0.0)
                                 .startIndex(0L)
@@ -2101,6 +2370,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -2118,6 +2388,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2128,6 +2399,11 @@ internal class FormTableCellItemsTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Id.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Id.Line.Word.Char
@@ -2140,6 +2416,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -2169,6 +2448,7 @@ internal class FormTableCellItemsTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -2188,6 +2468,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -2205,6 +2486,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2215,6 +2497,11 @@ internal class FormTableCellItemsTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Label.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Label.Line.Word.Char
@@ -2227,6 +2514,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -2256,6 +2546,7 @@ internal class FormTableCellItemsTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -2275,6 +2566,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -2292,6 +2584,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2302,6 +2595,11 @@ internal class FormTableCellItemsTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Value.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Value.Line.Word.Char
@@ -2314,6 +2612,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -2343,6 +2644,7 @@ internal class FormTableCellItemsTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -2374,6 +2676,7 @@ internal class FormTableCellItemsTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -2394,6 +2697,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -2420,6 +2726,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -2434,6 +2743,13 @@ internal class FormTableCellItemsTest {
                                                                             JsonValue.from(
                                                                                 mapOf<String, Any>()
                                                                             )
+                                                                        )
+                                                                        .charGeometry(
+                                                                            FormTable.Grounding.Id
+                                                                                .Line
+                                                                                .Word
+                                                                                .CharGeometry
+                                                                                .GLYPH_ADVANCES
                                                                         )
                                                                         .addChar(
                                                                             FormTable.Grounding.Id
@@ -2452,6 +2768,9 @@ internal class FormTableCellItemsTest {
                                                                                         )
                                                                                         .endIndex(
                                                                                             0L
+                                                                                        )
+                                                                                        .imageFilename(
+                                                                                            "image_filename"
                                                                                         )
                                                                                         .label(
                                                                                             "label"
@@ -2492,6 +2811,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2512,6 +2832,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -2539,6 +2862,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -2553,6 +2879,14 @@ internal class FormTableCellItemsTest {
                                                                             JsonValue.from(
                                                                                 mapOf<String, Any>()
                                                                             )
+                                                                        )
+                                                                        .charGeometry(
+                                                                            FormTable.Grounding
+                                                                                .Column
+                                                                                .Line
+                                                                                .Word
+                                                                                .CharGeometry
+                                                                                .GLYPH_ADVANCES
                                                                         )
                                                                         .addChar(
                                                                             FormTable.Grounding
@@ -2572,6 +2906,9 @@ internal class FormTableCellItemsTest {
                                                                                         )
                                                                                         .endIndex(
                                                                                             0L
+                                                                                        )
+                                                                                        .imageFilename(
+                                                                                            "image_filename"
                                                                                         )
                                                                                         .label(
                                                                                             "label"
@@ -2612,6 +2949,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2631,6 +2969,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -2658,6 +2999,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -2672,6 +3016,14 @@ internal class FormTableCellItemsTest {
                                                                             JsonValue.from(
                                                                                 mapOf<String, Any>()
                                                                             )
+                                                                        )
+                                                                        .charGeometry(
+                                                                            FormTable.Grounding
+                                                                                .Label
+                                                                                .Line
+                                                                                .Word
+                                                                                .CharGeometry
+                                                                                .GLYPH_ADVANCES
                                                                         )
                                                                         .addChar(
                                                                             FormTable.Grounding
@@ -2691,6 +3043,9 @@ internal class FormTableCellItemsTest {
                                                                                         )
                                                                                         .endIndex(
                                                                                             0L
+                                                                                        )
+                                                                                        .imageFilename(
+                                                                                            "image_filename"
                                                                                         )
                                                                                         .label(
                                                                                             "label"
@@ -2731,6 +3086,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2755,6 +3111,9 @@ internal class FormTableCellItemsTest {
                                                                             .y(0.0)
                                                                             .confidence(0.0)
                                                                             .endIndex(0L)
+                                                                            .imageFilename(
+                                                                                "image_filename"
+                                                                            )
                                                                             .label("label")
                                                                             .r(0.0)
                                                                             .startIndex(0L)
@@ -2784,6 +3143,9 @@ internal class FormTableCellItemsTest {
                                                                                     .y(0.0)
                                                                                     .confidence(0.0)
                                                                                     .endIndex(0L)
+                                                                                    .imageFilename(
+                                                                                        "image_filename"
+                                                                                    )
                                                                                     .label("label")
                                                                                     .r(0.0)
                                                                                     .startIndex(0L)
@@ -2805,6 +3167,14 @@ internal class FormTableCellItemsTest {
                                                                                     >()
                                                                                 )
                                                                             )
+                                                                            .charGeometry(
+                                                                                FormTable.Grounding
+                                                                                    .FormTextGrounding
+                                                                                    .Line
+                                                                                    .Word
+                                                                                    .CharGeometry
+                                                                                    .GLYPH_ADVANCES
+                                                                            )
                                                                             .addChar(
                                                                                 FormTable.Grounding
                                                                                     .FormTextGrounding
@@ -2824,6 +3194,9 @@ internal class FormTableCellItemsTest {
                                                                                             )
                                                                                             .endIndex(
                                                                                                 0L
+                                                                                            )
+                                                                                            .imageFilename(
+                                                                                                "image_filename"
                                                                                             )
                                                                                             .label(
                                                                                                 "label"
@@ -2866,6 +3239,7 @@ internal class FormTableCellItemsTest {
                                                                     .y(0.0)
                                                                     .confidence(0.0)
                                                                     .endIndex(0L)
+                                                                    .imageFilename("image_filename")
                                                                     .label("label")
                                                                     .r(0.0)
                                                                     .startIndex(0L)
@@ -2898,6 +3272,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2920,6 +3295,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -2935,6 +3313,12 @@ internal class FormTableCellItemsTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormSection.Grounding.Id.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormSection.Grounding.Id.Line
                                                                         .Word
@@ -2948,6 +3332,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -2977,6 +3364,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -2996,6 +3384,7 @@ internal class FormTableCellItemsTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -3018,6 +3407,9 @@ internal class FormTableCellItemsTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -3033,6 +3425,12 @@ internal class FormTableCellItemsTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormSection.Grounding.Label.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormSection.Grounding.Label.Line
                                                                         .Word
@@ -3046,6 +3444,9 @@ internal class FormTableCellItemsTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -3075,6 +3476,7 @@ internal class FormTableCellItemsTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)

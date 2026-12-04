@@ -111,6 +111,7 @@ internal class ParsingServiceTest {
                                     )
                                     .build()
                             )
+                            .maxRowsPerTable(50L)
                             .saveOutputPdf(true)
                             .spatialText(
                                 ParsingCreateParams.OutputOptions.SpatialText.builder()

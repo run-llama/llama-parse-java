@@ -16,7 +16,7 @@ internal class HuggingFaceInferenceApiEmbeddingConfigTest {
             HuggingFaceInferenceApiEmbeddingConfig.builder()
                 .component(
                     HuggingFaceInferenceApiEmbedding.builder()
-                        .token("string")
+                        .token(true)
                         .className("class_name")
                         .cookies(
                             HuggingFaceInferenceApiEmbedding.Cookies.builder()
@@ -44,7 +44,7 @@ internal class HuggingFaceInferenceApiEmbeddingConfigTest {
         assertThat(huggingFaceInferenceApiEmbeddingConfig.component())
             .contains(
                 HuggingFaceInferenceApiEmbedding.builder()
-                    .token("string")
+                    .token(true)
                     .className("class_name")
                     .cookies(
                         HuggingFaceInferenceApiEmbedding.Cookies.builder()
@@ -77,7 +77,7 @@ internal class HuggingFaceInferenceApiEmbeddingConfigTest {
             HuggingFaceInferenceApiEmbeddingConfig.builder()
                 .component(
                     HuggingFaceInferenceApiEmbedding.builder()
-                        .token("string")
+                        .token(true)
                         .className("class_name")
                         .cookies(
                             HuggingFaceInferenceApiEmbedding.Cookies.builder()

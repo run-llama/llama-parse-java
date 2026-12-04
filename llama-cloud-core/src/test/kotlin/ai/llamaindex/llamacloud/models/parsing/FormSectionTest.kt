@@ -27,6 +27,7 @@ internal class FormSectionTest {
                                 .y(0.0)
                                 .confidence(0.0)
                                 .endIndex(0L)
+                                .imageFilename("image_filename")
                                 .label("label")
                                 .r(0.0)
                                 .startIndex(0L)
@@ -46,6 +47,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -63,6 +65,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -73,6 +76,11 @@ internal class FormSectionTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Id.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Id.Line.Word.Char
@@ -85,6 +93,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -114,6 +125,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -133,6 +145,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -150,6 +163,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -160,6 +174,11 @@ internal class FormSectionTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Label.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Label.Line.Word.Char
@@ -172,6 +191,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -201,6 +223,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -220,6 +243,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -237,6 +261,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -247,6 +272,11 @@ internal class FormSectionTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Value.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Value.Line.Word.Char
@@ -259,6 +289,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -288,6 +321,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -317,6 +351,7 @@ internal class FormSectionTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)
@@ -337,6 +372,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -359,6 +395,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -374,6 +413,11 @@ internal class FormSectionTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Id.Line.Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormTable.Grounding.Id.Line.Word
                                                                         .Char
@@ -386,6 +430,9 @@ internal class FormSectionTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -415,6 +462,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -434,6 +482,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -456,6 +505,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -471,6 +523,12 @@ internal class FormSectionTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Column.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormTable.Grounding.Column.Line
                                                                         .Word
@@ -484,6 +542,9 @@ internal class FormSectionTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -513,6 +574,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -532,6 +594,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -554,6 +617,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -569,6 +635,12 @@ internal class FormSectionTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Label.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormTable.Grounding.Label.Line
                                                                         .Word
@@ -582,6 +654,9 @@ internal class FormSectionTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -611,6 +686,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -632,6 +708,7 @@ internal class FormSectionTest {
                                                                     .y(0.0)
                                                                     .confidence(0.0)
                                                                     .endIndex(0L)
+                                                                    .imageFilename("image_filename")
                                                                     .label("label")
                                                                     .r(0.0)
                                                                     .startIndex(0L)
@@ -657,6 +734,9 @@ internal class FormSectionTest {
                                                                             .y(0.0)
                                                                             .confidence(0.0)
                                                                             .endIndex(0L)
+                                                                            .imageFilename(
+                                                                                "image_filename"
+                                                                            )
                                                                             .label("label")
                                                                             .r(0.0)
                                                                             .startIndex(0L)
@@ -671,6 +751,14 @@ internal class FormSectionTest {
                                                                         JsonValue.from(
                                                                             mapOf<String, Any>()
                                                                         )
+                                                                    )
+                                                                    .charGeometry(
+                                                                        FormTable.Grounding
+                                                                            .FormTextGrounding
+                                                                            .Line
+                                                                            .Word
+                                                                            .CharGeometry
+                                                                            .GLYPH_ADVANCES
                                                                     )
                                                                     .addChar(
                                                                         FormTable.Grounding
@@ -687,6 +775,9 @@ internal class FormSectionTest {
                                                                                     .y(0.0)
                                                                                     .confidence(0.0)
                                                                                     .endIndex(0L)
+                                                                                    .imageFilename(
+                                                                                        "image_filename"
+                                                                                    )
                                                                                     .label("label")
                                                                                     .r(0.0)
                                                                                     .startIndex(0L)
@@ -722,6 +813,7 @@ internal class FormSectionTest {
                                                             .y(0.0)
                                                             .confidence(0.0)
                                                             .endIndex(0L)
+                                                            .imageFilename("image_filename")
                                                             .label("label")
                                                             .r(0.0)
                                                             .startIndex(0L)
@@ -756,6 +848,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -773,6 +866,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -780,6 +874,10 @@ internal class FormSectionTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormSection.Grounding.Id.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormSection.Grounding.Id.Line.Word.Char
                                                         .builder()
@@ -791,6 +889,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -816,6 +915,7 @@ internal class FormSectionTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)
@@ -835,6 +935,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -852,6 +953,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -859,6 +961,11 @@ internal class FormSectionTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormSection.Grounding.Label.Line.Word
+                                                        .CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormSection.Grounding.Label.Line.Word.Char
                                                         .builder()
@@ -870,6 +977,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -895,6 +1003,7 @@ internal class FormSectionTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)
@@ -924,6 +1033,7 @@ internal class FormSectionTest {
                                 .y(0.0)
                                 .confidence(0.0)
                                 .endIndex(0L)
+                                .imageFilename("image_filename")
                                 .label("label")
                                 .r(0.0)
                                 .startIndex(0L)
@@ -943,6 +1053,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -960,6 +1071,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -970,6 +1082,11 @@ internal class FormSectionTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Id.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Id.Line.Word.Char
@@ -982,6 +1099,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1011,6 +1131,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -1030,6 +1151,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -1047,6 +1169,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1057,6 +1180,11 @@ internal class FormSectionTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Label.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Label.Line.Word.Char
@@ -1069,6 +1197,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1098,6 +1229,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -1117,6 +1249,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -1134,6 +1267,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1144,6 +1278,11 @@ internal class FormSectionTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Value.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Value.Line.Word.Char
@@ -1156,6 +1295,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1185,6 +1327,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -1214,6 +1357,7 @@ internal class FormSectionTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)
@@ -1234,6 +1378,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1256,6 +1401,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1271,6 +1419,11 @@ internal class FormSectionTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Id.Line.Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormTable.Grounding.Id.Line.Word
                                                                         .Char
@@ -1283,6 +1436,9 @@ internal class FormSectionTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -1312,6 +1468,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -1331,6 +1488,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1353,6 +1511,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1368,6 +1529,12 @@ internal class FormSectionTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Column.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormTable.Grounding.Column.Line
                                                                         .Word
@@ -1381,6 +1548,9 @@ internal class FormSectionTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -1410,6 +1580,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -1429,6 +1600,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1451,6 +1623,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1466,6 +1641,12 @@ internal class FormSectionTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Label.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormTable.Grounding.Label.Line
                                                                         .Word
@@ -1479,6 +1660,9 @@ internal class FormSectionTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -1508,6 +1692,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -1529,6 +1714,7 @@ internal class FormSectionTest {
                                                                     .y(0.0)
                                                                     .confidence(0.0)
                                                                     .endIndex(0L)
+                                                                    .imageFilename("image_filename")
                                                                     .label("label")
                                                                     .r(0.0)
                                                                     .startIndex(0L)
@@ -1554,6 +1740,9 @@ internal class FormSectionTest {
                                                                             .y(0.0)
                                                                             .confidence(0.0)
                                                                             .endIndex(0L)
+                                                                            .imageFilename(
+                                                                                "image_filename"
+                                                                            )
                                                                             .label("label")
                                                                             .r(0.0)
                                                                             .startIndex(0L)
@@ -1568,6 +1757,14 @@ internal class FormSectionTest {
                                                                         JsonValue.from(
                                                                             mapOf<String, Any>()
                                                                         )
+                                                                    )
+                                                                    .charGeometry(
+                                                                        FormTable.Grounding
+                                                                            .FormTextGrounding
+                                                                            .Line
+                                                                            .Word
+                                                                            .CharGeometry
+                                                                            .GLYPH_ADVANCES
                                                                     )
                                                                     .addChar(
                                                                         FormTable.Grounding
@@ -1584,6 +1781,9 @@ internal class FormSectionTest {
                                                                                     .y(0.0)
                                                                                     .confidence(0.0)
                                                                                     .endIndex(0L)
+                                                                                    .imageFilename(
+                                                                                        "image_filename"
+                                                                                    )
                                                                                     .label("label")
                                                                                     .r(0.0)
                                                                                     .startIndex(0L)
@@ -1619,6 +1819,7 @@ internal class FormSectionTest {
                                                             .y(0.0)
                                                             .confidence(0.0)
                                                             .endIndex(0L)
+                                                            .imageFilename("image_filename")
                                                             .label("label")
                                                             .r(0.0)
                                                             .startIndex(0L)
@@ -1655,6 +1856,7 @@ internal class FormSectionTest {
                                             .y(0.0)
                                             .confidence(0.0)
                                             .endIndex(0L)
+                                            .imageFilename("image_filename")
                                             .label("label")
                                             .r(0.0)
                                             .startIndex(0L)
@@ -1672,6 +1874,7 @@ internal class FormSectionTest {
                                                     .y(0.0)
                                                     .confidence(0.0)
                                                     .endIndex(0L)
+                                                    .imageFilename("image_filename")
                                                     .label("label")
                                                     .r(0.0)
                                                     .startIndex(0L)
@@ -1679,6 +1882,10 @@ internal class FormSectionTest {
                                             )
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                            .charGeometry(
+                                                FormSection.Grounding.Id.Line.Word.CharGeometry
+                                                    .GLYPH_ADVANCES
+                                            )
                                             .addChar(
                                                 FormSection.Grounding.Id.Line.Word.Char.builder()
                                                     .bbox(
@@ -1689,6 +1896,7 @@ internal class FormSectionTest {
                                                             .y(0.0)
                                                             .confidence(0.0)
                                                             .endIndex(0L)
+                                                            .imageFilename("image_filename")
                                                             .label("label")
                                                             .r(0.0)
                                                             .startIndex(0L)
@@ -1710,6 +1918,7 @@ internal class FormSectionTest {
                                     .y(0.0)
                                     .confidence(0.0)
                                     .endIndex(0L)
+                                    .imageFilename("image_filename")
                                     .label("label")
                                     .r(0.0)
                                     .startIndex(0L)
@@ -1729,6 +1938,7 @@ internal class FormSectionTest {
                                             .y(0.0)
                                             .confidence(0.0)
                                             .endIndex(0L)
+                                            .imageFilename("image_filename")
                                             .label("label")
                                             .r(0.0)
                                             .startIndex(0L)
@@ -1746,6 +1956,7 @@ internal class FormSectionTest {
                                                     .y(0.0)
                                                     .confidence(0.0)
                                                     .endIndex(0L)
+                                                    .imageFilename("image_filename")
                                                     .label("label")
                                                     .r(0.0)
                                                     .startIndex(0L)
@@ -1753,6 +1964,10 @@ internal class FormSectionTest {
                                             )
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
                                             .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                            .charGeometry(
+                                                FormSection.Grounding.Label.Line.Word.CharGeometry
+                                                    .GLYPH_ADVANCES
+                                            )
                                             .addChar(
                                                 FormSection.Grounding.Label.Line.Word.Char.builder()
                                                     .bbox(
@@ -1763,6 +1978,7 @@ internal class FormSectionTest {
                                                             .y(0.0)
                                                             .confidence(0.0)
                                                             .endIndex(0L)
+                                                            .imageFilename("image_filename")
                                                             .label("label")
                                                             .r(0.0)
                                                             .startIndex(0L)
@@ -1784,6 +2000,7 @@ internal class FormSectionTest {
                                     .y(0.0)
                                     .confidence(0.0)
                                     .endIndex(0L)
+                                    .imageFilename("image_filename")
                                     .label("label")
                                     .r(0.0)
                                     .startIndex(0L)
@@ -1819,6 +2036,7 @@ internal class FormSectionTest {
                                 .y(0.0)
                                 .confidence(0.0)
                                 .endIndex(0L)
+                                .imageFilename("image_filename")
                                 .label("label")
                                 .r(0.0)
                                 .startIndex(0L)
@@ -1838,6 +2056,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -1855,6 +2074,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1865,6 +2085,11 @@ internal class FormSectionTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Id.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Id.Line.Word.Char
@@ -1877,6 +2102,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1906,6 +2134,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -1925,6 +2154,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -1942,6 +2172,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -1952,6 +2183,11 @@ internal class FormSectionTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Label.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Label.Line.Word.Char
@@ -1964,6 +2200,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -1993,6 +2232,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -2012,6 +2252,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -2029,6 +2270,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2039,6 +2281,11 @@ internal class FormSectionTest {
                                                         )
                                                         .addSpan(
                                                             JsonValue.from(mapOf<String, Any>())
+                                                        )
+                                                        .charGeometry(
+                                                            FormField.Grounding.Value.Line.Word
+                                                                .CharGeometry
+                                                                .GLYPH_ADVANCES
                                                         )
                                                         .addChar(
                                                             FormField.Grounding.Value.Line.Word.Char
@@ -2051,6 +2298,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -2080,6 +2330,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -2109,6 +2360,7 @@ internal class FormSectionTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)
@@ -2129,6 +2381,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2151,6 +2404,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -2166,6 +2422,11 @@ internal class FormSectionTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Id.Line.Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormTable.Grounding.Id.Line.Word
                                                                         .Char
@@ -2178,6 +2439,9 @@ internal class FormSectionTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -2207,6 +2471,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -2226,6 +2491,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2248,6 +2514,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -2263,6 +2532,12 @@ internal class FormSectionTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Column.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormTable.Grounding.Column.Line
                                                                         .Word
@@ -2276,6 +2551,9 @@ internal class FormSectionTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -2305,6 +2583,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -2324,6 +2603,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2346,6 +2626,9 @@ internal class FormSectionTest {
                                                                         .y(0.0)
                                                                         .confidence(0.0)
                                                                         .endIndex(0L)
+                                                                        .imageFilename(
+                                                                            "image_filename"
+                                                                        )
                                                                         .label("label")
                                                                         .r(0.0)
                                                                         .startIndex(0L)
@@ -2361,6 +2644,12 @@ internal class FormSectionTest {
                                                                         mapOf<String, Any>()
                                                                     )
                                                                 )
+                                                                .charGeometry(
+                                                                    FormTable.Grounding.Label.Line
+                                                                        .Word
+                                                                        .CharGeometry
+                                                                        .GLYPH_ADVANCES
+                                                                )
                                                                 .addChar(
                                                                     FormTable.Grounding.Label.Line
                                                                         .Word
@@ -2374,6 +2663,9 @@ internal class FormSectionTest {
                                                                                 .y(0.0)
                                                                                 .confidence(0.0)
                                                                                 .endIndex(0L)
+                                                                                .imageFilename(
+                                                                                    "image_filename"
+                                                                                )
                                                                                 .label("label")
                                                                                 .r(0.0)
                                                                                 .startIndex(0L)
@@ -2403,6 +2695,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -2424,6 +2717,7 @@ internal class FormSectionTest {
                                                                     .y(0.0)
                                                                     .confidence(0.0)
                                                                     .endIndex(0L)
+                                                                    .imageFilename("image_filename")
                                                                     .label("label")
                                                                     .r(0.0)
                                                                     .startIndex(0L)
@@ -2449,6 +2743,9 @@ internal class FormSectionTest {
                                                                             .y(0.0)
                                                                             .confidence(0.0)
                                                                             .endIndex(0L)
+                                                                            .imageFilename(
+                                                                                "image_filename"
+                                                                            )
                                                                             .label("label")
                                                                             .r(0.0)
                                                                             .startIndex(0L)
@@ -2463,6 +2760,14 @@ internal class FormSectionTest {
                                                                         JsonValue.from(
                                                                             mapOf<String, Any>()
                                                                         )
+                                                                    )
+                                                                    .charGeometry(
+                                                                        FormTable.Grounding
+                                                                            .FormTextGrounding
+                                                                            .Line
+                                                                            .Word
+                                                                            .CharGeometry
+                                                                            .GLYPH_ADVANCES
                                                                     )
                                                                     .addChar(
                                                                         FormTable.Grounding
@@ -2479,6 +2784,9 @@ internal class FormSectionTest {
                                                                                     .y(0.0)
                                                                                     .confidence(0.0)
                                                                                     .endIndex(0L)
+                                                                                    .imageFilename(
+                                                                                        "image_filename"
+                                                                                    )
                                                                                     .label("label")
                                                                                     .r(0.0)
                                                                                     .startIndex(0L)
@@ -2514,6 +2822,7 @@ internal class FormSectionTest {
                                                             .y(0.0)
                                                             .confidence(0.0)
                                                             .endIndex(0L)
+                                                            .imageFilename("image_filename")
                                                             .label("label")
                                                             .r(0.0)
                                                             .startIndex(0L)
@@ -2548,6 +2857,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -2565,6 +2875,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -2572,6 +2883,10 @@ internal class FormSectionTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormSection.Grounding.Id.Line.Word.CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormSection.Grounding.Id.Line.Word.Char
                                                         .builder()
@@ -2583,6 +2898,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2608,6 +2924,7 @@ internal class FormSectionTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)
@@ -2627,6 +2944,7 @@ internal class FormSectionTest {
                                                 .y(0.0)
                                                 .confidence(0.0)
                                                 .endIndex(0L)
+                                                .imageFilename("image_filename")
                                                 .label("label")
                                                 .r(0.0)
                                                 .startIndex(0L)
@@ -2644,6 +2962,7 @@ internal class FormSectionTest {
                                                         .y(0.0)
                                                         .confidence(0.0)
                                                         .endIndex(0L)
+                                                        .imageFilename("image_filename")
                                                         .label("label")
                                                         .r(0.0)
                                                         .startIndex(0L)
@@ -2651,6 +2970,11 @@ internal class FormSectionTest {
                                                 )
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
                                                 .addSpan(JsonValue.from(mapOf<String, Any>()))
+                                                .charGeometry(
+                                                    FormSection.Grounding.Label.Line.Word
+                                                        .CharGeometry
+                                                        .GLYPH_ADVANCES
+                                                )
                                                 .addChar(
                                                     FormSection.Grounding.Label.Line.Word.Char
                                                         .builder()
@@ -2662,6 +2986,7 @@ internal class FormSectionTest {
                                                                 .y(0.0)
                                                                 .confidence(0.0)
                                                                 .endIndex(0L)
+                                                                .imageFilename("image_filename")
                                                                 .label("label")
                                                                 .r(0.0)
                                                                 .startIndex(0L)
@@ -2687,6 +3012,7 @@ internal class FormSectionTest {
                                         .y(0.0)
                                         .confidence(0.0)
                                         .endIndex(0L)
+                                        .imageFilename("image_filename")
                                         .label("label")
                                         .r(0.0)
                                         .startIndex(0L)

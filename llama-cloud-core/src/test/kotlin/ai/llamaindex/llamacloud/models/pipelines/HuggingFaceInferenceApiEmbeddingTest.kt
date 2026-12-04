@@ -14,7 +14,7 @@ internal class HuggingFaceInferenceApiEmbeddingTest {
     fun create() {
         val huggingFaceInferenceApiEmbedding =
             HuggingFaceInferenceApiEmbedding.builder()
-                .token("string")
+                .token(true)
                 .className("class_name")
                 .cookies(
                     HuggingFaceInferenceApiEmbedding.Cookies.builder()
@@ -37,7 +37,7 @@ internal class HuggingFaceInferenceApiEmbeddingTest {
                 .build()
 
         assertThat(huggingFaceInferenceApiEmbedding.token())
-            .contains(HuggingFaceInferenceApiEmbedding.Token.ofString("string"))
+            .contains(HuggingFaceInferenceApiEmbedding.Token.ofBool(true))
         assertThat(huggingFaceInferenceApiEmbedding.className()).contains("class_name")
         assertThat(huggingFaceInferenceApiEmbedding.cookies())
             .contains(
@@ -68,7 +68,7 @@ internal class HuggingFaceInferenceApiEmbeddingTest {
         val jsonMapper = jsonMapper()
         val huggingFaceInferenceApiEmbedding =
             HuggingFaceInferenceApiEmbedding.builder()
-                .token("string")
+                .token(true)
                 .className("class_name")
                 .cookies(
                     HuggingFaceInferenceApiEmbedding.Cookies.builder()

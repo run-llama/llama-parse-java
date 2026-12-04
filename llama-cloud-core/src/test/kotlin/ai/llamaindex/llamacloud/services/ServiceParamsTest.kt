@@ -154,6 +154,7 @@ internal class ServiceParamsTest {
                                 )
                                 .build()
                         )
+                        .maxRowsPerTable(50L)
                         .saveOutputPdf(true)
                         .spatialText(
                             ParsingCreateParams.OutputOptions.SpatialText.builder()

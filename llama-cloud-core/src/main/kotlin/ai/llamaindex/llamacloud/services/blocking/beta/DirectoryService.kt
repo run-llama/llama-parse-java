@@ -39,7 +39,8 @@ interface DirectoryService {
      * Create a new directory within the specified project.
      *
      * A connector subscription syncs into at most one directory. Creating a second one for the same
-     * subscription returns `409` with the existing directory's id in `detail.directory_id`.
+     * subscription returns `409` with the existing directory's id in `detail.directory_id`. A
+     * subscription that is not in the project returns `404`.
      */
     fun create(params: DirectoryCreateParams): DirectoryCreateResponse =
         create(params, RequestOptions.none())
