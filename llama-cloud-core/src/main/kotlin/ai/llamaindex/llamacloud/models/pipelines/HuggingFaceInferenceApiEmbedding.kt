@@ -347,11 +347,11 @@ private constructor(
          */
         fun token(token: JsonField<Token>) = apply { this.token = token }
 
-        /** Alias for calling [token] with `Token.ofString(string)`. */
-        fun token(string: String) = token(Token.ofString(string))
-
         /** Alias for calling [token] with `Token.ofBool(bool)`. */
         fun token(bool: Boolean) = token(Token.ofBool(bool))
+
+        /** Alias for calling [token] with `Token.ofString(string)`. */
+        fun token(string: String) = token(Token.ofString(string))
 
         fun className(className: String) = className(JsonField.of(className))
 
@@ -647,22 +647,22 @@ private constructor(
     @JsonSerialize(using = Token.Serializer::class)
     class Token
     private constructor(
-        private val string: String? = null,
         private val bool: Boolean? = null,
+        private val string: String? = null,
         private val _json: JsonValue? = null,
     ) {
 
-        fun string(): Optional<String> = Optional.ofNullable(string)
-
         fun bool(): Optional<Boolean> = Optional.ofNullable(bool)
 
-        fun isString(): Boolean = string != null
+        fun string(): Optional<String> = Optional.ofNullable(string)
 
         fun isBool(): Boolean = bool != null
 
-        fun asString(): String = string.getOrThrow("string")
+        fun isString(): Boolean = string != null
 
         fun asBool(): Boolean = bool.getOrThrow("bool")
+
+        fun asString(): String = string.getOrThrow("string")
 
         fun _json(): Optional<JsonValue> = Optional.ofNullable(_json)
 
@@ -678,8 +678,8 @@ private constructor(
          *
          * Optional<String> result = token.accept(new Token.Visitor<Optional<String>>() {
          *     @Override
-         *     public Optional<String> visitString(String string) {
-         *         return Optional.of(string.toString());
+         *     public Optional<String> visitBool(Boolean bool) {
+         *         return Optional.of(bool.toString());
          *     }
          *
          *     // ...
@@ -697,8 +697,8 @@ private constructor(
          */
         fun <T> accept(visitor: Visitor<T>): T =
             when {
-                string != null -> visitor.visitString(string)
                 bool != null -> visitor.visitBool(bool)
+                string != null -> visitor.visitString(string)
                 else -> visitor.unknown(_json)
             }
 
@@ -720,9 +720,9 @@ private constructor(
 
             accept(
                 object : Visitor<Unit> {
-                    override fun visitString(string: String) {}
-
                     override fun visitBool(bool: Boolean) {}
+
+                    override fun visitString(string: String) {}
                 }
             )
             validated = true
@@ -746,9 +746,9 @@ private constructor(
         internal fun validity(): Int =
             accept(
                 object : Visitor<Int> {
-                    override fun visitString(string: String) = 1
-
                     override fun visitBool(bool: Boolean) = 1
+
+                    override fun visitString(string: String) = 1
 
                     override fun unknown(json: JsonValue?) = 0
                 }
@@ -759,32 +759,32 @@ private constructor(
                 return true
             }
 
-            return other is Token && string == other.string && bool == other.bool
+            return other is Token && bool == other.bool && string == other.string
         }
 
-        override fun hashCode(): Int = Objects.hash(string, bool)
+        override fun hashCode(): Int = Objects.hash(bool, string)
 
         override fun toString(): String =
             when {
-                string != null -> "Token{string=$string}"
                 bool != null -> "Token{bool=$bool}"
+                string != null -> "Token{string=$string}"
                 _json != null -> "Token{_unknown=$_json}"
                 else -> throw IllegalStateException("Invalid Token")
             }
 
         companion object {
 
-            @JvmStatic fun ofString(string: String) = Token(string = string)
-
             @JvmStatic fun ofBool(bool: Boolean) = Token(bool = bool)
+
+            @JvmStatic fun ofString(string: String) = Token(string = string)
         }
 
         /** An interface that defines how to map each variant of [Token] to a value of type [T]. */
         interface Visitor<out T> {
 
-            fun visitString(string: String): T
-
             fun visitBool(bool: Boolean): T
+
+            fun visitString(string: String): T
 
             /**
              * Maps an unknown variant of [Token] to a value of type [T].
@@ -839,8 +839,8 @@ private constructor(
                 provider: SerializerProvider,
             ) {
                 when {
-                    value.string != null -> generator.writeObject(value.string)
                     value.bool != null -> generator.writeObject(value.bool)
+                    value.string != null -> generator.writeObject(value.string)
                     value._json != null -> generator.writeObject(value._json)
                     else -> throw IllegalStateException("Invalid Token")
                 }
