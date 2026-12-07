@@ -22,6 +22,7 @@ import ai.llamaindex.llamacloud.models.extract.ExtractCreateParams
 import ai.llamaindex.llamacloud.models.extract.ExtractDeleteParams
 import ai.llamaindex.llamacloud.models.extract.ExtractDeleteResponse
 import ai.llamaindex.llamacloud.models.extract.ExtractGenerateSchemaParams
+import ai.llamaindex.llamacloud.models.extract.ExtractGetCompletionParams
 import ai.llamaindex.llamacloud.models.extract.ExtractGetParams
 import ai.llamaindex.llamacloud.models.extract.ExtractListPageAsync
 import ai.llamaindex.llamacloud.models.extract.ExtractListParams
@@ -92,6 +93,13 @@ class ExtractServiceAsyncImpl internal constructor(private val clientOptions: Cl
     ): CompletableFuture<ExtractV2Job> =
         // get /api/v2/extract/{job_id}
         withRawResponse().get(params, requestOptions).thenApply { it.parse() }
+
+    override fun getCompletion(
+        params: ExtractGetCompletionParams,
+        requestOptions: RequestOptions,
+    ): CompletableFuture<ExtractV2Job> =
+        // get /api/v2/extract/{job_id}/completion
+        withRawResponse().getCompletion(params, requestOptions).thenApply { it.parse() }
 
     override fun validateSchema(
         params: ExtractValidateSchemaParams,
@@ -311,6 +319,39 @@ class ExtractServiceAsyncImpl internal constructor(private val clientOptions: Cl
                     errorHandler.handle(response).parseable {
                         response
                             .use { getHandler.handle(it) }
+                            .also {
+                                if (requestOptions.responseValidation!!) {
+                                    it.validate()
+                                }
+                            }
+                    }
+                }
+        }
+
+        private val getCompletionHandler: Handler<ExtractV2Job> =
+            jsonHandler<ExtractV2Job>(clientOptions.jsonMapper)
+
+        override fun getCompletion(
+            params: ExtractGetCompletionParams,
+            requestOptions: RequestOptions,
+        ): CompletableFuture<HttpResponseFor<ExtractV2Job>> {
+            // We check here instead of in the params builder because this can be specified
+            // positionally or in the params class.
+            checkRequired("jobId", params.jobId().getOrNull())
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.GET)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments("api", "v2", "extract", params._pathParam(0), "completion")
+                    .build()
+                    .prepareAsync(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            return request
+                .thenComposeAsync { clientOptions.httpClient.executeAsync(it, requestOptions) }
+                .thenApply { response ->
+                    errorHandler.handle(response).parseable {
+                        response
+                            .use { getCompletionHandler.handle(it) }
                             .also {
                                 if (requestOptions.responseValidation!!) {
                                     it.validate()

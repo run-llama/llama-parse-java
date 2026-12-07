@@ -11,6 +11,8 @@ import ai.llamaindex.llamacloud.models.parsing.ParsingCreateParams
 import ai.llamaindex.llamacloud.models.parsing.ParsingCreateResponse
 import ai.llamaindex.llamacloud.models.parsing.ParsingDeleteParams
 import ai.llamaindex.llamacloud.models.parsing.ParsingDeleteResponse
+import ai.llamaindex.llamacloud.models.parsing.ParsingGetCompletionParams
+import ai.llamaindex.llamacloud.models.parsing.ParsingGetCompletionResponse
 import ai.llamaindex.llamacloud.models.parsing.ParsingGetParams
 import ai.llamaindex.llamacloud.models.parsing.ParsingGetResponse
 import ai.llamaindex.llamacloud.models.parsing.ParsingListPageAsync
@@ -207,6 +209,56 @@ interface ParsingServiceAsync {
     fun get(jobId: String, requestOptions: RequestOptions): CompletableFuture<ParsingGetResponse> =
         get(jobId, ParsingGetParams.none(), requestOptions)
 
+    /**
+     * Retrieve a parse job once it reaches a status (long-polling).
+     *
+     * The request stays open until the job reaches `condition` or `timeout_seconds` passes, then
+     * returns the job as `GET /parse/{job_id}` does, `expand` included. `terminal` (the default)
+     * waits for COMPLETED, FAILED or CANCELLED; `running` returns once the job has started or
+     * finished.
+     *
+     * The `X-Wait-Outcome` header says why the request ended: `met` when the job reached the
+     * condition, `timeout` when the wait ended before the job got there (send the request again to
+     * keep waiting), and `skipped` when the server answered without waiting (pause a second or two
+     * before asking again).
+     */
+    fun getCompletion(jobId: String): CompletableFuture<ParsingGetCompletionResponse> =
+        getCompletion(jobId, ParsingGetCompletionParams.none())
+
+    /** @see getCompletion */
+    fun getCompletion(
+        jobId: String,
+        params: ParsingGetCompletionParams = ParsingGetCompletionParams.none(),
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<ParsingGetCompletionResponse> =
+        getCompletion(params.toBuilder().jobId(jobId).build(), requestOptions)
+
+    /** @see getCompletion */
+    fun getCompletion(
+        jobId: String,
+        params: ParsingGetCompletionParams = ParsingGetCompletionParams.none(),
+    ): CompletableFuture<ParsingGetCompletionResponse> =
+        getCompletion(jobId, params, RequestOptions.none())
+
+    /** @see getCompletion */
+    fun getCompletion(
+        params: ParsingGetCompletionParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<ParsingGetCompletionResponse>
+
+    /** @see getCompletion */
+    fun getCompletion(
+        params: ParsingGetCompletionParams
+    ): CompletableFuture<ParsingGetCompletionResponse> =
+        getCompletion(params, RequestOptions.none())
+
+    /** @see getCompletion */
+    fun getCompletion(
+        jobId: String,
+        requestOptions: RequestOptions,
+    ): CompletableFuture<ParsingGetCompletionResponse> =
+        getCompletion(jobId, ParsingGetCompletionParams.none(), requestOptions)
+
     /** List the parse versions accepted by each tier and what `latest` resolves to. */
     fun listVersions(): CompletableFuture<ParsingListVersionsResponse> =
         listVersions(ParsingListVersionsParams.none())
@@ -402,6 +454,49 @@ interface ParsingServiceAsync {
             requestOptions: RequestOptions,
         ): CompletableFuture<HttpResponseFor<ParsingGetResponse>> =
             get(jobId, ParsingGetParams.none(), requestOptions)
+
+        /**
+         * Returns a raw HTTP response for `get /api/v2/parse/{job_id}/completion`, but is otherwise
+         * the same as [ParsingServiceAsync.getCompletion].
+         */
+        fun getCompletion(
+            jobId: String
+        ): CompletableFuture<HttpResponseFor<ParsingGetCompletionResponse>> =
+            getCompletion(jobId, ParsingGetCompletionParams.none())
+
+        /** @see getCompletion */
+        fun getCompletion(
+            jobId: String,
+            params: ParsingGetCompletionParams = ParsingGetCompletionParams.none(),
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<ParsingGetCompletionResponse>> =
+            getCompletion(params.toBuilder().jobId(jobId).build(), requestOptions)
+
+        /** @see getCompletion */
+        fun getCompletion(
+            jobId: String,
+            params: ParsingGetCompletionParams = ParsingGetCompletionParams.none(),
+        ): CompletableFuture<HttpResponseFor<ParsingGetCompletionResponse>> =
+            getCompletion(jobId, params, RequestOptions.none())
+
+        /** @see getCompletion */
+        fun getCompletion(
+            params: ParsingGetCompletionParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<ParsingGetCompletionResponse>>
+
+        /** @see getCompletion */
+        fun getCompletion(
+            params: ParsingGetCompletionParams
+        ): CompletableFuture<HttpResponseFor<ParsingGetCompletionResponse>> =
+            getCompletion(params, RequestOptions.none())
+
+        /** @see getCompletion */
+        fun getCompletion(
+            jobId: String,
+            requestOptions: RequestOptions,
+        ): CompletableFuture<HttpResponseFor<ParsingGetCompletionResponse>> =
+            getCompletion(jobId, ParsingGetCompletionParams.none(), requestOptions)
 
         /**
          * Returns a raw HTTP response for `get /api/v2/parse/versions`, but is otherwise the same

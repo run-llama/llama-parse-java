@@ -7,6 +7,7 @@ import ai.llamaindex.llamacloud.core.JsonValue
 import ai.llamaindex.llamacloud.models.parsing.ParsingCancelParams
 import ai.llamaindex.llamacloud.models.parsing.ParsingCreateParams
 import ai.llamaindex.llamacloud.models.parsing.ParsingDeleteParams
+import ai.llamaindex.llamacloud.models.parsing.ParsingGetCompletionParams
 import ai.llamaindex.llamacloud.models.parsing.ParsingGetParams
 import ai.llamaindex.llamacloud.models.parsing.ParsingLanguages
 import org.junit.jupiter.api.Disabled
@@ -407,6 +408,28 @@ internal class ParsingServiceTest {
             )
 
         parsing.validate()
+    }
+
+    @Disabled("Mock server tests are disabled")
+    @Test
+    fun getCompletion() {
+        val client = LlamaCloudOkHttpClient.builder().apiKey("My API Key").build()
+        val parsingService = client.parsing()
+
+        val response =
+            parsingService.getCompletion(
+                ParsingGetCompletionParams.builder()
+                    .jobId("job_id")
+                    .condition(ParsingGetCompletionParams.Condition.RUNNING)
+                    .addExpand("string")
+                    .imageFilenames("image_filenames")
+                    .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .projectId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .timeoutSeconds(0.0)
+                    .build()
+            )
+
+        response.validate()
     }
 
     @Disabled("Mock server tests are disabled")

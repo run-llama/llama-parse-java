@@ -22,6 +22,7 @@ import ai.llamaindex.llamacloud.models.extract.ExtractCreateParams
 import ai.llamaindex.llamacloud.models.extract.ExtractDeleteParams
 import ai.llamaindex.llamacloud.models.extract.ExtractDeleteResponse
 import ai.llamaindex.llamacloud.models.extract.ExtractGenerateSchemaParams
+import ai.llamaindex.llamacloud.models.extract.ExtractGetCompletionParams
 import ai.llamaindex.llamacloud.models.extract.ExtractGetParams
 import ai.llamaindex.llamacloud.models.extract.ExtractListPage
 import ai.llamaindex.llamacloud.models.extract.ExtractListParams
@@ -79,6 +80,13 @@ class ExtractServiceImpl internal constructor(private val clientOptions: ClientO
     override fun get(params: ExtractGetParams, requestOptions: RequestOptions): ExtractV2Job =
         // get /api/v2/extract/{job_id}
         withRawResponse().get(params, requestOptions).parse()
+
+    override fun getCompletion(
+        params: ExtractGetCompletionParams,
+        requestOptions: RequestOptions,
+    ): ExtractV2Job =
+        // get /api/v2/extract/{job_id}/completion
+        withRawResponse().getCompletion(params, requestOptions).parse()
 
     override fun validateSchema(
         params: ExtractValidateSchemaParams,
@@ -280,6 +288,36 @@ class ExtractServiceImpl internal constructor(private val clientOptions: ClientO
             return errorHandler.handle(response).parseable {
                 response
                     .use { getHandler.handle(it) }
+                    .also {
+                        if (requestOptions.responseValidation!!) {
+                            it.validate()
+                        }
+                    }
+            }
+        }
+
+        private val getCompletionHandler: Handler<ExtractV2Job> =
+            jsonHandler<ExtractV2Job>(clientOptions.jsonMapper)
+
+        override fun getCompletion(
+            params: ExtractGetCompletionParams,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<ExtractV2Job> {
+            // We check here instead of in the params builder because this can be specified
+            // positionally or in the params class.
+            checkRequired("jobId", params.jobId().getOrNull())
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.GET)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments("api", "v2", "extract", params._pathParam(0), "completion")
+                    .build()
+                    .prepare(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            val response = clientOptions.httpClient.execute(request, requestOptions)
+            return errorHandler.handle(response).parseable {
+                response
+                    .use { getCompletionHandler.handle(it) }
                     .also {
                         if (requestOptions.responseValidation!!) {
                             it.validate()

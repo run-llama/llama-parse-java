@@ -9,6 +9,7 @@ import ai.llamaindex.llamacloud.models.classify.ClassifyConfiguration
 import ai.llamaindex.llamacloud.models.classify.ClassifyCreateParams
 import ai.llamaindex.llamacloud.models.classify.ClassifyCreateRequest
 import ai.llamaindex.llamacloud.models.classify.ClassifyDeleteParams
+import ai.llamaindex.llamacloud.models.classify.ClassifyGetCompletionParams
 import ai.llamaindex.llamacloud.models.classify.ClassifyGetParams
 import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
@@ -156,5 +157,27 @@ internal class ClassifyServiceAsyncTest {
 
         val classify = classifyFuture.get()
         classify.validate()
+    }
+
+    @Disabled("Mock server tests are disabled")
+    @Test
+    fun getCompletion() {
+        val client = LlamaCloudOkHttpClientAsync.builder().apiKey("My API Key").build()
+        val classifyServiceAsync = client.classify()
+
+        val responseFuture =
+            classifyServiceAsync.getCompletion(
+                ClassifyGetCompletionParams.builder()
+                    .jobId("job_id")
+                    .condition(ClassifyGetCompletionParams.Condition.RUNNING)
+                    .addExpand("string")
+                    .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .projectId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .timeoutSeconds(0.0)
+                    .build()
+            )
+
+        val response = responseFuture.get()
+        response.validate()
     }
 }

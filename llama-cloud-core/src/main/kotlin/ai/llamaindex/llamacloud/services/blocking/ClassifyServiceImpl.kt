@@ -22,6 +22,8 @@ import ai.llamaindex.llamacloud.models.classify.ClassifyCreateParams
 import ai.llamaindex.llamacloud.models.classify.ClassifyCreateResponse
 import ai.llamaindex.llamacloud.models.classify.ClassifyDeleteParams
 import ai.llamaindex.llamacloud.models.classify.ClassifyDeleteResponse
+import ai.llamaindex.llamacloud.models.classify.ClassifyGetCompletionParams
+import ai.llamaindex.llamacloud.models.classify.ClassifyGetCompletionResponse
 import ai.llamaindex.llamacloud.models.classify.ClassifyGetParams
 import ai.llamaindex.llamacloud.models.classify.ClassifyGetResponse
 import ai.llamaindex.llamacloud.models.classify.ClassifyListPage
@@ -76,6 +78,13 @@ class ClassifyServiceImpl internal constructor(private val clientOptions: Client
     ): ClassifyGetResponse =
         // get /api/v2/classify/{job_id}
         withRawResponse().get(params, requestOptions).parse()
+
+    override fun getCompletion(
+        params: ClassifyGetCompletionParams,
+        requestOptions: RequestOptions,
+    ): ClassifyGetCompletionResponse =
+        // get /api/v2/classify/{job_id}/completion
+        withRawResponse().getCompletion(params, requestOptions).parse()
 
     class WithRawResponseImpl internal constructor(private val clientOptions: ClientOptions) :
         ClassifyService.WithRawResponse {
@@ -236,6 +245,36 @@ class ClassifyServiceImpl internal constructor(private val clientOptions: Client
             return errorHandler.handle(response).parseable {
                 response
                     .use { getHandler.handle(it) }
+                    .also {
+                        if (requestOptions.responseValidation!!) {
+                            it.validate()
+                        }
+                    }
+            }
+        }
+
+        private val getCompletionHandler: Handler<ClassifyGetCompletionResponse> =
+            jsonHandler<ClassifyGetCompletionResponse>(clientOptions.jsonMapper)
+
+        override fun getCompletion(
+            params: ClassifyGetCompletionParams,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<ClassifyGetCompletionResponse> {
+            // We check here instead of in the params builder because this can be specified
+            // positionally or in the params class.
+            checkRequired("jobId", params.jobId().getOrNull())
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.GET)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments("api", "v2", "classify", params._pathParam(0), "completion")
+                    .build()
+                    .prepare(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            val response = clientOptions.httpClient.execute(request, requestOptions)
+            return errorHandler.handle(response).parseable {
+                response
+                    .use { getCompletionHandler.handle(it) }
                     .also {
                         if (requestOptions.responseValidation!!) {
                             it.validate()

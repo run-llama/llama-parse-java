@@ -8,6 +8,7 @@ import ai.llamaindex.llamacloud.models.beta.split.SplitCategory
 import ai.llamaindex.llamacloud.models.split.SplitCancelParams
 import ai.llamaindex.llamacloud.models.split.SplitCreateParams
 import ai.llamaindex.llamacloud.models.split.SplitDeleteParams
+import ai.llamaindex.llamacloud.models.split.SplitGetCompletionParams
 import ai.llamaindex.llamacloud.models.split.SplitGetParams
 import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
@@ -152,5 +153,26 @@ internal class SplitServiceAsyncTest {
 
         val split = splitFuture.get()
         split.validate()
+    }
+
+    @Disabled("Mock server tests are disabled")
+    @Test
+    fun getCompletion() {
+        val client = LlamaCloudOkHttpClientAsync.builder().apiKey("My API Key").build()
+        val splitServiceAsync = client.split()
+
+        val responseFuture =
+            splitServiceAsync.getCompletion(
+                SplitGetCompletionParams.builder()
+                    .splitJobId("split_job_id")
+                    .condition(SplitGetCompletionParams.Condition.PROCESSING)
+                    .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .projectId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .timeoutSeconds(0.0)
+                    .build()
+            )
+
+        val response = responseFuture.get()
+        response.validate()
     }
 }
