@@ -22,6 +22,8 @@ import ai.llamaindex.llamacloud.models.split.SplitCreateParams
 import ai.llamaindex.llamacloud.models.split.SplitCreateResponse
 import ai.llamaindex.llamacloud.models.split.SplitDeleteParams
 import ai.llamaindex.llamacloud.models.split.SplitDeleteResponse
+import ai.llamaindex.llamacloud.models.split.SplitGetCompletionParams
+import ai.llamaindex.llamacloud.models.split.SplitGetCompletionResponse
 import ai.llamaindex.llamacloud.models.split.SplitGetParams
 import ai.llamaindex.llamacloud.models.split.SplitGetResponse
 import ai.llamaindex.llamacloud.models.split.SplitListPageAsync
@@ -77,6 +79,13 @@ class SplitServiceAsyncImpl internal constructor(private val clientOptions: Clie
     ): CompletableFuture<SplitGetResponse> =
         // get /api/v1/split/jobs/{split_job_id}
         withRawResponse().get(params, requestOptions).thenApply { it.parse() }
+
+    override fun getCompletion(
+        params: SplitGetCompletionParams,
+        requestOptions: RequestOptions,
+    ): CompletableFuture<SplitGetCompletionResponse> =
+        // get /api/v1/split/jobs/{split_job_id}/completion
+        withRawResponse().getCompletion(params, requestOptions).thenApply { it.parse() }
 
     class WithRawResponseImpl internal constructor(private val clientOptions: ClientOptions) :
         SplitServiceAsync.WithRawResponse {
@@ -252,6 +261,46 @@ class SplitServiceAsyncImpl internal constructor(private val clientOptions: Clie
                     errorHandler.handle(response).parseable {
                         response
                             .use { getHandler.handle(it) }
+                            .also {
+                                if (requestOptions.responseValidation!!) {
+                                    it.validate()
+                                }
+                            }
+                    }
+                }
+        }
+
+        private val getCompletionHandler: Handler<SplitGetCompletionResponse> =
+            jsonHandler<SplitGetCompletionResponse>(clientOptions.jsonMapper)
+
+        override fun getCompletion(
+            params: SplitGetCompletionParams,
+            requestOptions: RequestOptions,
+        ): CompletableFuture<HttpResponseFor<SplitGetCompletionResponse>> {
+            // We check here instead of in the params builder because this can be specified
+            // positionally or in the params class.
+            checkRequired("splitJobId", params.splitJobId().getOrNull())
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.GET)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments(
+                        "api",
+                        "v1",
+                        "split",
+                        "jobs",
+                        params._pathParam(0),
+                        "completion",
+                    )
+                    .build()
+                    .prepareAsync(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            return request
+                .thenComposeAsync { clientOptions.httpClient.executeAsync(it, requestOptions) }
+                .thenApply { response ->
+                    errorHandler.handle(response).parseable {
+                        response
+                            .use { getCompletionHandler.handle(it) }
                             .also {
                                 if (requestOptions.responseValidation!!) {
                                     it.validate()

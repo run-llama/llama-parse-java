@@ -75,10 +75,10 @@ private constructor(
      * Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.
      *
      * Current `latest` by tier:
-     * - `fast`: `2026-11-12`
-     * - `cost_effective`: `2026-11-09`
-     * - `agentic`: `2026-11-09`
-     * - `agentic_plus`: `2026-11-19`
+     * - `fast`: `2026-11-30`
+     * - `cost_effective`: `2026-12-01`
+     * - `agentic`: `2026-12-01`
+     * - `agentic_plus`: `2026-11-30`
      *
      * Full list: `GET /api/v2/parse/versions`.
      *
@@ -463,10 +463,10 @@ private constructor(
          * Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.
          *
          * Current `latest` by tier:
-         * - `fast`: `2026-11-12`
-         * - `cost_effective`: `2026-11-09`
-         * - `agentic`: `2026-11-09`
-         * - `agentic_plus`: `2026-11-19`
+         * - `fast`: `2026-11-30`
+         * - `cost_effective`: `2026-12-01`
+         * - `agentic`: `2026-12-01`
+         * - `agentic_plus`: `2026-11-30`
          *
          * Full list: `GET /api/v2/parse/versions`.
          */
@@ -1080,10 +1080,10 @@ private constructor(
          * Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.
          *
          * Current `latest` by tier:
-         * - `fast`: `2026-11-12`
-         * - `cost_effective`: `2026-11-09`
-         * - `agentic`: `2026-11-09`
-         * - `agentic_plus`: `2026-11-19`
+         * - `fast`: `2026-11-30`
+         * - `cost_effective`: `2026-12-01`
+         * - `agentic`: `2026-12-01`
+         * - `agentic_plus`: `2026-11-30`
          *
          * Full list: `GET /api/v2/parse/versions`.
          *
@@ -1514,10 +1514,10 @@ private constructor(
              * versions.
              *
              * Current `latest` by tier:
-             * - `fast`: `2026-11-12`
-             * - `cost_effective`: `2026-11-09`
-             * - `agentic`: `2026-11-09`
-             * - `agentic_plus`: `2026-11-19`
+             * - `fast`: `2026-11-30`
+             * - `cost_effective`: `2026-12-01`
+             * - `agentic`: `2026-12-01`
+             * - `agentic_plus`: `2026-11-30`
              *
              * Full list: `GET /api/v2/parse/versions`.
              */
@@ -2215,10 +2215,10 @@ private constructor(
      * Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.
      *
      * Current `latest` by tier:
-     * - `fast`: `2026-11-12`
-     * - `cost_effective`: `2026-11-09`
-     * - `agentic`: `2026-11-09`
-     * - `agentic_plus`: `2026-11-19`
+     * - `fast`: `2026-11-30`
+     * - `cost_effective`: `2026-12-01`
+     * - `agentic`: `2026-12-01`
+     * - `agentic_plus`: `2026-11-30`
      *
      * Full list: `GET /api/v2/parse/versions`.
      */
@@ -2238,11 +2238,9 @@ private constructor(
 
             @JvmField val LATEST = of("latest")
 
-            @JvmField val _2026_11_19 = of("2026-11-19")
+            @JvmField val _2026_12_01 = of("2026-12-01")
 
-            @JvmField val _2026_11_12 = of("2026-11-12")
-
-            @JvmField val _2026_11_09 = of("2026-11-09")
+            @JvmField val _2026_11_30 = of("2026-11-30")
 
             @JvmStatic fun of(value: String) = Version(JsonField.of(value))
         }
@@ -2250,9 +2248,8 @@ private constructor(
         /** An enum containing [Version]'s known values. */
         enum class Known {
             LATEST,
-            _2026_11_19,
-            _2026_11_12,
-            _2026_11_09,
+            _2026_12_01,
+            _2026_11_30,
         }
 
         /**
@@ -2266,9 +2263,8 @@ private constructor(
          */
         enum class Value {
             LATEST,
-            _2026_11_19,
-            _2026_11_12,
-            _2026_11_09,
+            _2026_12_01,
+            _2026_11_30,
             /** An enum member indicating that [Version] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -2283,9 +2279,8 @@ private constructor(
         fun value(): Value =
             when (this) {
                 LATEST -> Value.LATEST
-                _2026_11_19 -> Value._2026_11_19
-                _2026_11_12 -> Value._2026_11_12
-                _2026_11_09 -> Value._2026_11_09
+                _2026_12_01 -> Value._2026_12_01
+                _2026_11_30 -> Value._2026_11_30
                 else -> Value._UNKNOWN
             }
 
@@ -2301,9 +2296,8 @@ private constructor(
         fun known(): Known =
             when (this) {
                 LATEST -> Known.LATEST
-                _2026_11_19 -> Known._2026_11_19
-                _2026_11_12 -> Known._2026_11_12
-                _2026_11_09 -> Known._2026_11_09
+                _2026_12_01 -> Known._2026_12_01
+                _2026_11_30 -> Known._2026_11_30
                 else -> throw LlamaCloudInvalidDataException("Unknown Version: $value")
             }
 
@@ -4339,6 +4333,7 @@ private constructor(
         private val granularBboxes: JsonField<List<GranularBbox>>,
         private val imagesToSave: JsonField<List<ImagesToSave>>,
         private val markdown: JsonField<Markdown>,
+        private val maxRowsPerTable: JsonField<Long>,
         private val saveOutputPdf: JsonField<Boolean>,
         private val spatialText: JsonField<SpatialText>,
         private val tablesAsSpreadsheet: JsonField<TablesAsSpreadsheet>,
@@ -4363,6 +4358,9 @@ private constructor(
             @JsonProperty("markdown")
             @ExcludeMissing
             markdown: JsonField<Markdown> = JsonMissing.of(),
+            @JsonProperty("max_rows_per_table")
+            @ExcludeMissing
+            maxRowsPerTable: JsonField<Long> = JsonMissing.of(),
             @JsonProperty("save_output_pdf")
             @ExcludeMissing
             saveOutputPdf: JsonField<Boolean> = JsonMissing.of(),
@@ -4381,6 +4379,7 @@ private constructor(
             granularBboxes,
             imagesToSave,
             markdown,
+            maxRowsPerTable,
             saveOutputPdf,
             spatialText,
             tablesAsSpreadsheet,
@@ -4453,6 +4452,16 @@ private constructor(
          *   the server responded with an unexpected value).
          */
         fun markdown(): Optional<Markdown> = markdown.getOptional("markdown")
+
+        /**
+         * Most rows in one table of a sheet, its repeated header row included. A longer sheet comes
+         * back split across consecutive pages, each starting with the sheet's first row as its
+         * header. Applies to spreadsheet inputs (CSV, TSV, XLSX)
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun maxRowsPerTable(): Optional<Long> = maxRowsPerTable.getOptional("max_rows_per_table")
 
         /**
          * Save a PDF copy of the parsed document, retrievable via
@@ -4544,6 +4553,16 @@ private constructor(
         @JsonProperty("markdown") @ExcludeMissing fun _markdown(): JsonField<Markdown> = markdown
 
         /**
+         * Returns the raw JSON value of [maxRowsPerTable].
+         *
+         * Unlike [maxRowsPerTable], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("max_rows_per_table")
+        @ExcludeMissing
+        fun _maxRowsPerTable(): JsonField<Long> = maxRowsPerTable
+
+        /**
          * Returns the raw JSON value of [saveOutputPdf].
          *
          * Unlike [saveOutputPdf], this method doesn't throw if the JSON field has an unexpected
@@ -4608,6 +4627,7 @@ private constructor(
             private var granularBboxes: JsonField<MutableList<GranularBbox>>? = null
             private var imagesToSave: JsonField<MutableList<ImagesToSave>>? = null
             private var markdown: JsonField<Markdown> = JsonMissing.of()
+            private var maxRowsPerTable: JsonField<Long> = JsonMissing.of()
             private var saveOutputPdf: JsonField<Boolean> = JsonMissing.of()
             private var spatialText: JsonField<SpatialText> = JsonMissing.of()
             private var tablesAsSpreadsheet: JsonField<TablesAsSpreadsheet> = JsonMissing.of()
@@ -4621,6 +4641,7 @@ private constructor(
                 granularBboxes = outputOptions.granularBboxes.map { it.toMutableList() }
                 imagesToSave = outputOptions.imagesToSave.map { it.toMutableList() }
                 markdown = outputOptions.markdown
+                maxRowsPerTable = outputOptions.maxRowsPerTable
                 saveOutputPdf = outputOptions.saveOutputPdf
                 spatialText = outputOptions.spatialText
                 tablesAsSpreadsheet = outputOptions.tablesAsSpreadsheet
@@ -4787,6 +4808,36 @@ private constructor(
             fun markdown(markdown: JsonField<Markdown>) = apply { this.markdown = markdown }
 
             /**
+             * Most rows in one table of a sheet, its repeated header row included. A longer sheet
+             * comes back split across consecutive pages, each starting with the sheet's first row
+             * as its header. Applies to spreadsheet inputs (CSV, TSV, XLSX)
+             */
+            fun maxRowsPerTable(maxRowsPerTable: Long?) =
+                maxRowsPerTable(JsonField.ofNullable(maxRowsPerTable))
+
+            /**
+             * Alias for [Builder.maxRowsPerTable].
+             *
+             * This unboxed primitive overload exists for backwards compatibility.
+             */
+            fun maxRowsPerTable(maxRowsPerTable: Long) = maxRowsPerTable(maxRowsPerTable as Long?)
+
+            /** Alias for calling [Builder.maxRowsPerTable] with `maxRowsPerTable.orElse(null)`. */
+            fun maxRowsPerTable(maxRowsPerTable: Optional<Long>) =
+                maxRowsPerTable(maxRowsPerTable.getOrNull())
+
+            /**
+             * Sets [Builder.maxRowsPerTable] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.maxRowsPerTable] with a well-typed [Long] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun maxRowsPerTable(maxRowsPerTable: JsonField<Long>) = apply {
+                this.maxRowsPerTable = maxRowsPerTable
+            }
+
+            /**
              * Save a PDF copy of the parsed document, retrievable via
              * `expand=output_pdf_content_metadata`. Not produced for spreadsheet, plain-text, or
              * audio inputs
@@ -4905,6 +4956,7 @@ private constructor(
                     (granularBboxes ?: JsonMissing.of()).map { it.toImmutable() },
                     (imagesToSave ?: JsonMissing.of()).map { it.toImmutable() },
                     markdown,
+                    maxRowsPerTable,
                     saveOutputPdf,
                     spatialText,
                     tablesAsSpreadsheet,
@@ -4934,6 +4986,7 @@ private constructor(
             granularBboxes().ifPresent { it.forEach { it.validate() } }
             imagesToSave().ifPresent { it.forEach { it.validate() } }
             markdown().ifPresent { it.validate() }
+            maxRowsPerTable()
             saveOutputPdf()
             spatialText().ifPresent { it.validate() }
             tablesAsSpreadsheet().ifPresent { it.validate() }
@@ -4962,6 +5015,7 @@ private constructor(
                 (granularBboxes.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
                 (imagesToSave.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
                 (markdown.asKnown().getOrNull()?.validity() ?: 0) +
+                (if (maxRowsPerTable.asKnown().isPresent) 1 else 0) +
                 (if (saveOutputPdf.asKnown().isPresent) 1 else 0) +
                 (spatialText.asKnown().getOrNull()?.validity() ?: 0) +
                 (tablesAsSpreadsheet.asKnown().getOrNull()?.validity() ?: 0) +
@@ -6811,6 +6865,7 @@ private constructor(
                 granularBboxes == other.granularBboxes &&
                 imagesToSave == other.imagesToSave &&
                 markdown == other.markdown &&
+                maxRowsPerTable == other.maxRowsPerTable &&
                 saveOutputPdf == other.saveOutputPdf &&
                 spatialText == other.spatialText &&
                 tablesAsSpreadsheet == other.tablesAsSpreadsheet &&
@@ -6825,6 +6880,7 @@ private constructor(
                 granularBboxes,
                 imagesToSave,
                 markdown,
+                maxRowsPerTable,
                 saveOutputPdf,
                 spatialText,
                 tablesAsSpreadsheet,
@@ -6836,7 +6892,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "OutputOptions{additionalOutputs=$additionalOutputs, extractPrintedPageNumber=$extractPrintedPageNumber, granularBboxes=$granularBboxes, imagesToSave=$imagesToSave, markdown=$markdown, saveOutputPdf=$saveOutputPdf, spatialText=$spatialText, tablesAsSpreadsheet=$tablesAsSpreadsheet, watermarkHandling=$watermarkHandling, additionalProperties=$additionalProperties}"
+            "OutputOptions{additionalOutputs=$additionalOutputs, extractPrintedPageNumber=$extractPrintedPageNumber, granularBboxes=$granularBboxes, imagesToSave=$imagesToSave, markdown=$markdown, maxRowsPerTable=$maxRowsPerTable, saveOutputPdf=$saveOutputPdf, spatialText=$spatialText, tablesAsSpreadsheet=$tablesAsSpreadsheet, watermarkHandling=$watermarkHandling, additionalProperties=$additionalProperties}"
     }
 
     /** Page selection: limit total pages or specify exact pages to process */
@@ -11423,10 +11479,10 @@ private constructor(
                  * one of that tier's dated versions.
                  *
                  * Current `latest` by tier:
-                 * - `fast`: `2026-11-12`
-                 * - `cost_effective`: `2026-11-09`
-                 * - `agentic`: `2026-11-09`
-                 * - `agentic_plus`: `2026-11-19`
+                 * - `fast`: `2026-11-30`
+                 * - `cost_effective`: `2026-12-01`
+                 * - `agentic`: `2026-12-01`
+                 * - `agentic_plus`: `2026-11-30`
                  *
                  * Full list: `GET /api/v2/parse/versions`.
                  *
@@ -11927,10 +11983,10 @@ private constructor(
                      * pin one of that tier's dated versions.
                      *
                      * Current `latest` by tier:
-                     * - `fast`: `2026-11-12`
-                     * - `cost_effective`: `2026-11-09`
-                     * - `agentic`: `2026-11-09`
-                     * - `agentic_plus`: `2026-11-19`
+                     * - `fast`: `2026-11-30`
+                     * - `cost_effective`: `2026-12-01`
+                     * - `agentic`: `2026-12-01`
+                     * - `agentic_plus`: `2026-11-30`
                      *
                      * Full list: `GET /api/v2/parse/versions`.
                      */
@@ -13541,10 +13597,10 @@ private constructor(
                  * one of that tier's dated versions.
                  *
                  * Current `latest` by tier:
-                 * - `fast`: `2026-11-12`
-                 * - `cost_effective`: `2026-11-09`
-                 * - `agentic`: `2026-11-09`
-                 * - `agentic_plus`: `2026-11-19`
+                 * - `fast`: `2026-11-30`
+                 * - `cost_effective`: `2026-12-01`
+                 * - `agentic`: `2026-12-01`
+                 * - `agentic_plus`: `2026-11-30`
                  *
                  * Full list: `GET /api/v2/parse/versions`.
                  */
@@ -13567,11 +13623,9 @@ private constructor(
 
                         @JvmField val LATEST = of("latest")
 
-                        @JvmField val _2026_11_19 = of("2026-11-19")
+                        @JvmField val _2026_12_01 = of("2026-12-01")
 
-                        @JvmField val _2026_11_12 = of("2026-11-12")
-
-                        @JvmField val _2026_11_09 = of("2026-11-09")
+                        @JvmField val _2026_11_30 = of("2026-11-30")
 
                         @JvmStatic fun of(value: String) = Version(JsonField.of(value))
                     }
@@ -13579,9 +13633,8 @@ private constructor(
                     /** An enum containing [Version]'s known values. */
                     enum class Known {
                         LATEST,
-                        _2026_11_19,
-                        _2026_11_12,
-                        _2026_11_09,
+                        _2026_12_01,
+                        _2026_11_30,
                     }
 
                     /**
@@ -13595,9 +13648,8 @@ private constructor(
                      */
                     enum class Value {
                         LATEST,
-                        _2026_11_19,
-                        _2026_11_12,
-                        _2026_11_09,
+                        _2026_12_01,
+                        _2026_11_30,
                         /**
                          * An enum member indicating that [Version] was instantiated with an unknown
                          * value.
@@ -13615,9 +13667,8 @@ private constructor(
                     fun value(): Value =
                         when (this) {
                             LATEST -> Value.LATEST
-                            _2026_11_19 -> Value._2026_11_19
-                            _2026_11_12 -> Value._2026_11_12
-                            _2026_11_09 -> Value._2026_11_09
+                            _2026_12_01 -> Value._2026_12_01
+                            _2026_11_30 -> Value._2026_11_30
                             else -> Value._UNKNOWN
                         }
 
@@ -13633,9 +13684,8 @@ private constructor(
                     fun known(): Known =
                         when (this) {
                             LATEST -> Known.LATEST
-                            _2026_11_19 -> Known._2026_11_19
-                            _2026_11_12 -> Known._2026_11_12
-                            _2026_11_09 -> Known._2026_11_09
+                            _2026_12_01 -> Known._2026_12_01
+                            _2026_11_30 -> Known._2026_11_30
                             else -> throw LlamaCloudInvalidDataException("Unknown Version: $value")
                         }
 

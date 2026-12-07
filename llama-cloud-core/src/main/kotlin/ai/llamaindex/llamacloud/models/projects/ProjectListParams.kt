@@ -9,7 +9,8 @@ import java.util.Objects
 import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
-/** List projects or get one by name */
+/** List projects or get one by name. Deprecated: use `GET /api/v2/projects`. */
+@Deprecated("deprecated")
 class ProjectListParams
 private constructor(
     private val organizationId: String?,

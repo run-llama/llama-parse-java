@@ -61,7 +61,12 @@ interface IndexService {
     fun list(requestOptions: RequestOptions): IndexListPage =
         list(IndexListParams.none(), requestOptions)
 
-    /** Delete an index. */
+    /**
+     * Delete an index.
+     *
+     * Also deletes the data the index exported to its destination store. Answers 409 when that
+     * store is not available; the index and its exported data are then kept.
+     */
     fun delete(indexId: String) = delete(indexId, IndexDeleteParams.none())
 
     /** @see delete */

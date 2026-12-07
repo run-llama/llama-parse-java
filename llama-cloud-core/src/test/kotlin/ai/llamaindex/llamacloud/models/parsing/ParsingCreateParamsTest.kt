@@ -97,6 +97,7 @@ internal class ParsingCreateParamsTest {
                             )
                             .build()
                     )
+                    .maxRowsPerTable(50L)
                     .saveOutputPdf(true)
                     .spatialText(
                         ParsingCreateParams.OutputOptions.SpatialText.builder()
@@ -403,6 +404,7 @@ internal class ParsingCreateParamsTest {
                                 )
                                 .build()
                         )
+                        .maxRowsPerTable(50L)
                         .saveOutputPdf(true)
                         .spatialText(
                             ParsingCreateParams.OutputOptions.SpatialText.builder()
@@ -741,6 +743,7 @@ internal class ParsingCreateParamsTest {
                                 )
                                 .build()
                         )
+                        .maxRowsPerTable(50L)
                         .saveOutputPdf(true)
                         .spatialText(
                             ParsingCreateParams.OutputOptions.SpatialText.builder()
@@ -1053,6 +1056,7 @@ internal class ParsingCreateParamsTest {
                             )
                             .build()
                     )
+                    .maxRowsPerTable(50L)
                     .saveOutputPdf(true)
                     .spatialText(
                         ParsingCreateParams.OutputOptions.SpatialText.builder()

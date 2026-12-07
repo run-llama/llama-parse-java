@@ -11,7 +11,12 @@ import java.util.Objects
 import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
-/** Delete an index. */
+/**
+ * Delete an index.
+ *
+ * Also deletes the data the index exported to its destination store. Answers 409 when that store is
+ * not available; the index and its exported data are then kept.
+ */
 @Deprecated("Moved out of beta. Use the top-level indexes resource instead")
 class IndexDeleteParams
 private constructor(

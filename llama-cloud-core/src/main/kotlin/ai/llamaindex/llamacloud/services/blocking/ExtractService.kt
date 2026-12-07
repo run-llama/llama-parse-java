@@ -11,6 +11,7 @@ import ai.llamaindex.llamacloud.models.extract.ExtractCreateParams
 import ai.llamaindex.llamacloud.models.extract.ExtractDeleteParams
 import ai.llamaindex.llamacloud.models.extract.ExtractDeleteResponse
 import ai.llamaindex.llamacloud.models.extract.ExtractGenerateSchemaParams
+import ai.llamaindex.llamacloud.models.extract.ExtractGetCompletionParams
 import ai.llamaindex.llamacloud.models.extract.ExtractGetParams
 import ai.llamaindex.llamacloud.models.extract.ExtractListPage
 import ai.llamaindex.llamacloud.models.extract.ExtractListParams
@@ -232,6 +233,49 @@ interface ExtractService {
     /** @see get */
     fun get(jobId: String, requestOptions: RequestOptions): ExtractV2Job =
         get(jobId, ExtractGetParams.none(), requestOptions)
+
+    /**
+     * Get an extraction job once it reaches a status (long-polling).
+     *
+     * The request stays open until the job reaches `condition` or `timeout_seconds` passes, then
+     * returns the job as `GET /extract/{job_id}` does, `expand` included. `terminal` (the default)
+     * waits for COMPLETED, FAILED or CANCELLED; `running` returns once the job has started or
+     * finished.
+     *
+     * The `X-Wait-Outcome` header says why the request ended: `met` when the job reached the
+     * condition, `timeout` when the wait ended before the job got there (send the request again to
+     * keep waiting), and `skipped` when the server answered without waiting (pause a second or two
+     * before asking again).
+     */
+    fun getCompletion(jobId: String): ExtractV2Job =
+        getCompletion(jobId, ExtractGetCompletionParams.none())
+
+    /** @see getCompletion */
+    fun getCompletion(
+        jobId: String,
+        params: ExtractGetCompletionParams = ExtractGetCompletionParams.none(),
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): ExtractV2Job = getCompletion(params.toBuilder().jobId(jobId).build(), requestOptions)
+
+    /** @see getCompletion */
+    fun getCompletion(
+        jobId: String,
+        params: ExtractGetCompletionParams = ExtractGetCompletionParams.none(),
+    ): ExtractV2Job = getCompletion(jobId, params, RequestOptions.none())
+
+    /** @see getCompletion */
+    fun getCompletion(
+        params: ExtractGetCompletionParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): ExtractV2Job
+
+    /** @see getCompletion */
+    fun getCompletion(params: ExtractGetCompletionParams): ExtractV2Job =
+        getCompletion(params, RequestOptions.none())
+
+    /** @see getCompletion */
+    fun getCompletion(jobId: String, requestOptions: RequestOptions): ExtractV2Job =
+        getCompletion(jobId, ExtractGetCompletionParams.none(), requestOptions)
 
     /** Validate a JSON schema for extraction. */
     fun validateSchema(params: ExtractValidateSchemaParams): ExtractV2SchemaValidateResponse =
@@ -488,6 +532,50 @@ interface ExtractService {
         @MustBeClosed
         fun get(jobId: String, requestOptions: RequestOptions): HttpResponseFor<ExtractV2Job> =
             get(jobId, ExtractGetParams.none(), requestOptions)
+
+        /**
+         * Returns a raw HTTP response for `get /api/v2/extract/{job_id}/completion`, but is
+         * otherwise the same as [ExtractService.getCompletion].
+         */
+        @MustBeClosed
+        fun getCompletion(jobId: String): HttpResponseFor<ExtractV2Job> =
+            getCompletion(jobId, ExtractGetCompletionParams.none())
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            jobId: String,
+            params: ExtractGetCompletionParams = ExtractGetCompletionParams.none(),
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<ExtractV2Job> =
+            getCompletion(params.toBuilder().jobId(jobId).build(), requestOptions)
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            jobId: String,
+            params: ExtractGetCompletionParams = ExtractGetCompletionParams.none(),
+        ): HttpResponseFor<ExtractV2Job> = getCompletion(jobId, params, RequestOptions.none())
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            params: ExtractGetCompletionParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<ExtractV2Job>
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(params: ExtractGetCompletionParams): HttpResponseFor<ExtractV2Job> =
+            getCompletion(params, RequestOptions.none())
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            jobId: String,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<ExtractV2Job> =
+            getCompletion(jobId, ExtractGetCompletionParams.none(), requestOptions)
 
         /**
          * Returns a raw HTTP response for `post /api/v2/extract/schema/validation`, but is

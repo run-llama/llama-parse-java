@@ -11,6 +11,8 @@ import ai.llamaindex.llamacloud.models.split.SplitCreateParams
 import ai.llamaindex.llamacloud.models.split.SplitCreateResponse
 import ai.llamaindex.llamacloud.models.split.SplitDeleteParams
 import ai.llamaindex.llamacloud.models.split.SplitDeleteResponse
+import ai.llamaindex.llamacloud.models.split.SplitGetCompletionParams
+import ai.llamaindex.llamacloud.models.split.SplitGetCompletionResponse
 import ai.llamaindex.llamacloud.models.split.SplitGetParams
 import ai.llamaindex.llamacloud.models.split.SplitGetResponse
 import ai.llamaindex.llamacloud.models.split.SplitListPage
@@ -182,6 +184,52 @@ interface SplitService {
     /** @see get */
     fun get(splitJobId: String, requestOptions: RequestOptions): SplitGetResponse =
         get(splitJobId, SplitGetParams.none(), requestOptions)
+
+    /**
+     * Get a split job once it reaches a status (long-polling).
+     *
+     * The request stays open until the job reaches `condition` or `timeout_seconds` passes, then
+     * returns the job as `GET /split/jobs/{split_job_id}` does. `terminal` (the default) waits for
+     * completed, failed or cancelled; `processing` returns once the job has started or finished.
+     *
+     * The `X-Wait-Outcome` header says why the request ended: `met` when the job reached the
+     * condition, `timeout` when the wait ended before the job got there (send the request again to
+     * keep waiting), and `skipped` when the server answered without waiting (pause a second or two
+     * before asking again).
+     */
+    fun getCompletion(splitJobId: String): SplitGetCompletionResponse =
+        getCompletion(splitJobId, SplitGetCompletionParams.none())
+
+    /** @see getCompletion */
+    fun getCompletion(
+        splitJobId: String,
+        params: SplitGetCompletionParams = SplitGetCompletionParams.none(),
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): SplitGetCompletionResponse =
+        getCompletion(params.toBuilder().splitJobId(splitJobId).build(), requestOptions)
+
+    /** @see getCompletion */
+    fun getCompletion(
+        splitJobId: String,
+        params: SplitGetCompletionParams = SplitGetCompletionParams.none(),
+    ): SplitGetCompletionResponse = getCompletion(splitJobId, params, RequestOptions.none())
+
+    /** @see getCompletion */
+    fun getCompletion(
+        params: SplitGetCompletionParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): SplitGetCompletionResponse
+
+    /** @see getCompletion */
+    fun getCompletion(params: SplitGetCompletionParams): SplitGetCompletionResponse =
+        getCompletion(params, RequestOptions.none())
+
+    /** @see getCompletion */
+    fun getCompletion(
+        splitJobId: String,
+        requestOptions: RequestOptions,
+    ): SplitGetCompletionResponse =
+        getCompletion(splitJobId, SplitGetCompletionParams.none(), requestOptions)
 
     /** A view of [SplitService] that provides access to raw HTTP responses for each method. */
     interface WithRawResponse {
@@ -362,5 +410,52 @@ interface SplitService {
             requestOptions: RequestOptions,
         ): HttpResponseFor<SplitGetResponse> =
             get(splitJobId, SplitGetParams.none(), requestOptions)
+
+        /**
+         * Returns a raw HTTP response for `get /api/v1/split/jobs/{split_job_id}/completion`, but
+         * is otherwise the same as [SplitService.getCompletion].
+         */
+        @MustBeClosed
+        fun getCompletion(splitJobId: String): HttpResponseFor<SplitGetCompletionResponse> =
+            getCompletion(splitJobId, SplitGetCompletionParams.none())
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            splitJobId: String,
+            params: SplitGetCompletionParams = SplitGetCompletionParams.none(),
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<SplitGetCompletionResponse> =
+            getCompletion(params.toBuilder().splitJobId(splitJobId).build(), requestOptions)
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            splitJobId: String,
+            params: SplitGetCompletionParams = SplitGetCompletionParams.none(),
+        ): HttpResponseFor<SplitGetCompletionResponse> =
+            getCompletion(splitJobId, params, RequestOptions.none())
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            params: SplitGetCompletionParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<SplitGetCompletionResponse>
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            params: SplitGetCompletionParams
+        ): HttpResponseFor<SplitGetCompletionResponse> =
+            getCompletion(params, RequestOptions.none())
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            splitJobId: String,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<SplitGetCompletionResponse> =
+            getCompletion(splitJobId, SplitGetCompletionParams.none(), requestOptions)
     }
 }

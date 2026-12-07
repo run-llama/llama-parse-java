@@ -9,6 +9,7 @@ import ai.llamaindex.llamacloud.models.extract.ExtractConfiguration
 import ai.llamaindex.llamacloud.models.extract.ExtractCreateParams
 import ai.llamaindex.llamacloud.models.extract.ExtractDeleteParams
 import ai.llamaindex.llamacloud.models.extract.ExtractGenerateSchemaParams
+import ai.llamaindex.llamacloud.models.extract.ExtractGetCompletionParams
 import ai.llamaindex.llamacloud.models.extract.ExtractGetParams
 import ai.llamaindex.llamacloud.models.extract.ExtractV2JobCreate
 import ai.llamaindex.llamacloud.models.extract.ExtractV2SchemaGenerateRequest
@@ -204,6 +205,27 @@ internal class ExtractServiceTest {
                     .addExpand("string")
                     .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .projectId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .build()
+            )
+
+        extractV2Job.validate()
+    }
+
+    @Disabled("Mock server tests are disabled")
+    @Test
+    fun getCompletion() {
+        val client = LlamaCloudOkHttpClient.builder().apiKey("My API Key").build()
+        val extractService = client.extract()
+
+        val extractV2Job =
+            extractService.getCompletion(
+                ExtractGetCompletionParams.builder()
+                    .jobId("job_id")
+                    .condition(ExtractGetCompletionParams.Condition.RUNNING)
+                    .addExpand("string")
+                    .organizationId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .projectId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                    .timeoutSeconds(0.0)
                     .build()
             )
 

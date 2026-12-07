@@ -26,6 +26,7 @@ private constructor(
     private val name: JsonField<String>,
     private val organizationId: JsonField<String>,
     private val createdAt: JsonField<OffsetDateTime>,
+    private val externalId: JsonField<String>,
     private val isDefault: JsonField<Boolean>,
     private val updatedAt: JsonField<OffsetDateTime>,
     private val additionalProperties: MutableMap<String, JsonValue>,
@@ -41,13 +42,16 @@ private constructor(
         @JsonProperty("created_at")
         @ExcludeMissing
         createdAt: JsonField<OffsetDateTime> = JsonMissing.of(),
+        @JsonProperty("external_id")
+        @ExcludeMissing
+        externalId: JsonField<String> = JsonMissing.of(),
         @JsonProperty("is_default")
         @ExcludeMissing
         isDefault: JsonField<Boolean> = JsonMissing.of(),
         @JsonProperty("updated_at")
         @ExcludeMissing
         updatedAt: JsonField<OffsetDateTime> = JsonMissing.of(),
-    ) : this(id, name, organizationId, createdAt, isDefault, updatedAt, mutableMapOf())
+    ) : this(id, name, organizationId, createdAt, externalId, isDefault, updatedAt, mutableMapOf())
 
     /**
      * The project's unique identifier.
@@ -80,6 +84,14 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun createdAt(): Optional<OffsetDateTime> = createdAt.getOptional("created_at")
+
+    /**
+     * Caller-assigned external tenant ID, unique within the organization.
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun externalId(): Optional<String> = externalId.getOptional("external_id")
 
     /**
      * Whether this project is the default project for its organization.
@@ -128,6 +140,13 @@ private constructor(
     @JsonProperty("created_at")
     @ExcludeMissing
     fun _createdAt(): JsonField<OffsetDateTime> = createdAt
+
+    /**
+     * Returns the raw JSON value of [externalId].
+     *
+     * Unlike [externalId], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("external_id") @ExcludeMissing fun _externalId(): JsonField<String> = externalId
 
     /**
      * Returns the raw JSON value of [isDefault].
@@ -179,6 +198,7 @@ private constructor(
         private var name: JsonField<String>? = null
         private var organizationId: JsonField<String>? = null
         private var createdAt: JsonField<OffsetDateTime> = JsonMissing.of()
+        private var externalId: JsonField<String> = JsonMissing.of()
         private var isDefault: JsonField<Boolean> = JsonMissing.of()
         private var updatedAt: JsonField<OffsetDateTime> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -189,6 +209,7 @@ private constructor(
             name = v2ProjectListResponse.name
             organizationId = v2ProjectListResponse.organizationId
             createdAt = v2ProjectListResponse.createdAt
+            externalId = v2ProjectListResponse.externalId
             isDefault = v2ProjectListResponse.isDefault
             updatedAt = v2ProjectListResponse.updatedAt
             additionalProperties = v2ProjectListResponse.additionalProperties.toMutableMap()
@@ -244,6 +265,21 @@ private constructor(
          * supported value.
          */
         fun createdAt(createdAt: JsonField<OffsetDateTime>) = apply { this.createdAt = createdAt }
+
+        /** Caller-assigned external tenant ID, unique within the organization. */
+        fun externalId(externalId: String?) = externalId(JsonField.ofNullable(externalId))
+
+        /** Alias for calling [Builder.externalId] with `externalId.orElse(null)`. */
+        fun externalId(externalId: Optional<String>) = externalId(externalId.getOrNull())
+
+        /**
+         * Sets [Builder.externalId] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.externalId] with a well-typed [String] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun externalId(externalId: JsonField<String>) = apply { this.externalId = externalId }
 
         /** Whether this project is the default project for its organization. */
         fun isDefault(isDefault: Boolean) = isDefault(JsonField.of(isDefault))
@@ -311,6 +347,7 @@ private constructor(
                 checkRequired("name", name),
                 checkRequired("organizationId", organizationId),
                 createdAt,
+                externalId,
                 isDefault,
                 updatedAt,
                 additionalProperties.toMutableMap(),
@@ -336,6 +373,7 @@ private constructor(
         name()
         organizationId()
         createdAt()
+        externalId()
         isDefault()
         updatedAt()
         validated = true
@@ -360,6 +398,7 @@ private constructor(
             (if (name.asKnown().isPresent) 1 else 0) +
             (if (organizationId.asKnown().isPresent) 1 else 0) +
             (if (createdAt.asKnown().isPresent) 1 else 0) +
+            (if (externalId.asKnown().isPresent) 1 else 0) +
             (if (isDefault.asKnown().isPresent) 1 else 0) +
             (if (updatedAt.asKnown().isPresent) 1 else 0)
 
@@ -373,6 +412,7 @@ private constructor(
             name == other.name &&
             organizationId == other.organizationId &&
             createdAt == other.createdAt &&
+            externalId == other.externalId &&
             isDefault == other.isDefault &&
             updatedAt == other.updatedAt &&
             additionalProperties == other.additionalProperties
@@ -384,6 +424,7 @@ private constructor(
             name,
             organizationId,
             createdAt,
+            externalId,
             isDefault,
             updatedAt,
             additionalProperties,
@@ -393,5 +434,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "V2ProjectListResponse{id=$id, name=$name, organizationId=$organizationId, createdAt=$createdAt, isDefault=$isDefault, updatedAt=$updatedAt, additionalProperties=$additionalProperties}"
+        "V2ProjectListResponse{id=$id, name=$name, organizationId=$organizationId, createdAt=$createdAt, externalId=$externalId, isDefault=$isDefault, updatedAt=$updatedAt, additionalProperties=$additionalProperties}"
 }

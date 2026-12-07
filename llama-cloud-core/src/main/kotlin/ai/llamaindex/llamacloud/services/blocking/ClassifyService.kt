@@ -12,6 +12,8 @@ import ai.llamaindex.llamacloud.models.classify.ClassifyCreateRequest
 import ai.llamaindex.llamacloud.models.classify.ClassifyCreateResponse
 import ai.llamaindex.llamacloud.models.classify.ClassifyDeleteParams
 import ai.llamaindex.llamacloud.models.classify.ClassifyDeleteResponse
+import ai.llamaindex.llamacloud.models.classify.ClassifyGetCompletionParams
+import ai.llamaindex.llamacloud.models.classify.ClassifyGetCompletionResponse
 import ai.llamaindex.llamacloud.models.classify.ClassifyGetParams
 import ai.llamaindex.llamacloud.models.classify.ClassifyGetResponse
 import ai.llamaindex.llamacloud.models.classify.ClassifyListPage
@@ -196,6 +198,53 @@ interface ClassifyService {
     /** @see get */
     fun get(jobId: String, requestOptions: RequestOptions): ClassifyGetResponse =
         get(jobId, ClassifyGetParams.none(), requestOptions)
+
+    /**
+     * Get a classify job once it reaches a status (long-polling).
+     *
+     * The request stays open until the job reaches `condition` or `timeout_seconds` passes, then
+     * returns the job as `GET /classify/{job_id}` does, `expand` included. `terminal` (the default)
+     * waits for COMPLETED, FAILED or CANCELLED; `running` returns once the job has started or
+     * finished.
+     *
+     * The `X-Wait-Outcome` header says why the request ended: `met` when the job reached the
+     * condition, `timeout` when the wait ended before the job got there (send the request again to
+     * keep waiting), and `skipped` when the server answered without waiting (pause a second or two
+     * before asking again).
+     */
+    fun getCompletion(jobId: String): ClassifyGetCompletionResponse =
+        getCompletion(jobId, ClassifyGetCompletionParams.none())
+
+    /** @see getCompletion */
+    fun getCompletion(
+        jobId: String,
+        params: ClassifyGetCompletionParams = ClassifyGetCompletionParams.none(),
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): ClassifyGetCompletionResponse =
+        getCompletion(params.toBuilder().jobId(jobId).build(), requestOptions)
+
+    /** @see getCompletion */
+    fun getCompletion(
+        jobId: String,
+        params: ClassifyGetCompletionParams = ClassifyGetCompletionParams.none(),
+    ): ClassifyGetCompletionResponse = getCompletion(jobId, params, RequestOptions.none())
+
+    /** @see getCompletion */
+    fun getCompletion(
+        params: ClassifyGetCompletionParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): ClassifyGetCompletionResponse
+
+    /** @see getCompletion */
+    fun getCompletion(params: ClassifyGetCompletionParams): ClassifyGetCompletionResponse =
+        getCompletion(params, RequestOptions.none())
+
+    /** @see getCompletion */
+    fun getCompletion(
+        jobId: String,
+        requestOptions: RequestOptions,
+    ): ClassifyGetCompletionResponse =
+        getCompletion(jobId, ClassifyGetCompletionParams.none(), requestOptions)
 
     /** A view of [ClassifyService] that provides access to raw HTTP responses for each method. */
     interface WithRawResponse {
@@ -396,5 +445,52 @@ interface ClassifyService {
             requestOptions: RequestOptions,
         ): HttpResponseFor<ClassifyGetResponse> =
             get(jobId, ClassifyGetParams.none(), requestOptions)
+
+        /**
+         * Returns a raw HTTP response for `get /api/v2/classify/{job_id}/completion`, but is
+         * otherwise the same as [ClassifyService.getCompletion].
+         */
+        @MustBeClosed
+        fun getCompletion(jobId: String): HttpResponseFor<ClassifyGetCompletionResponse> =
+            getCompletion(jobId, ClassifyGetCompletionParams.none())
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            jobId: String,
+            params: ClassifyGetCompletionParams = ClassifyGetCompletionParams.none(),
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<ClassifyGetCompletionResponse> =
+            getCompletion(params.toBuilder().jobId(jobId).build(), requestOptions)
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            jobId: String,
+            params: ClassifyGetCompletionParams = ClassifyGetCompletionParams.none(),
+        ): HttpResponseFor<ClassifyGetCompletionResponse> =
+            getCompletion(jobId, params, RequestOptions.none())
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            params: ClassifyGetCompletionParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<ClassifyGetCompletionResponse>
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            params: ClassifyGetCompletionParams
+        ): HttpResponseFor<ClassifyGetCompletionResponse> =
+            getCompletion(params, RequestOptions.none())
+
+        /** @see getCompletion */
+        @MustBeClosed
+        fun getCompletion(
+            jobId: String,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<ClassifyGetCompletionResponse> =
+            getCompletion(jobId, ClassifyGetCompletionParams.none(), requestOptions)
     }
 }

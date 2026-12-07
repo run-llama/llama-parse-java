@@ -12,6 +12,7 @@ import kotlin.jvm.optionals.getOrNull
 /** List projects in an organization. Requires `organization_id` or a project-scoped API key. */
 class V2ProjectListParams
 private constructor(
+    private val externalId: String?,
     private val name: String?,
     private val organizationId: String?,
     private val pageSize: Long?,
@@ -19,6 +20,8 @@ private constructor(
     private val additionalHeaders: Headers,
     private val additionalQueryParams: QueryParams,
 ) : Params {
+
+    fun externalId(): Optional<String> = Optional.ofNullable(externalId)
 
     fun name(): Optional<String> = Optional.ofNullable(name)
 
@@ -47,6 +50,7 @@ private constructor(
     /** A builder for [V2ProjectListParams]. */
     class Builder internal constructor() {
 
+        private var externalId: String? = null
         private var name: String? = null
         private var organizationId: String? = null
         private var pageSize: Long? = null
@@ -56,6 +60,7 @@ private constructor(
 
         @JvmSynthetic
         internal fun from(v2ProjectListParams: V2ProjectListParams) = apply {
+            externalId = v2ProjectListParams.externalId
             name = v2ProjectListParams.name
             organizationId = v2ProjectListParams.organizationId
             pageSize = v2ProjectListParams.pageSize
@@ -63,6 +68,11 @@ private constructor(
             additionalHeaders = v2ProjectListParams.additionalHeaders.toBuilder()
             additionalQueryParams = v2ProjectListParams.additionalQueryParams.toBuilder()
         }
+
+        fun externalId(externalId: String?) = apply { this.externalId = externalId }
+
+        /** Alias for calling [Builder.externalId] with `externalId.orElse(null)`. */
+        fun externalId(externalId: Optional<String>) = externalId(externalId.getOrNull())
 
         fun name(name: String?) = apply { this.name = name }
 
@@ -197,6 +207,7 @@ private constructor(
          */
         fun build(): V2ProjectListParams =
             V2ProjectListParams(
+                externalId,
                 name,
                 organizationId,
                 pageSize,
@@ -211,6 +222,7 @@ private constructor(
     override fun _queryParams(): QueryParams =
         QueryParams.builder()
             .apply {
+                externalId?.let { put("external_id", it) }
                 name?.let { put("name", it) }
                 organizationId?.let { put("organization_id", it) }
                 pageSize?.let { put("page_size", it.toString()) }
@@ -225,6 +237,7 @@ private constructor(
         }
 
         return other is V2ProjectListParams &&
+            externalId == other.externalId &&
             name == other.name &&
             organizationId == other.organizationId &&
             pageSize == other.pageSize &&
@@ -235,6 +248,7 @@ private constructor(
 
     override fun hashCode(): Int =
         Objects.hash(
+            externalId,
             name,
             organizationId,
             pageSize,
@@ -244,5 +258,5 @@ private constructor(
         )
 
     override fun toString() =
-        "V2ProjectListParams{name=$name, organizationId=$organizationId, pageSize=$pageSize, pageToken=$pageToken, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "V2ProjectListParams{externalId=$externalId, name=$name, organizationId=$organizationId, pageSize=$pageSize, pageToken=$pageToken, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

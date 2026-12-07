@@ -1406,6 +1406,7 @@ private constructor(
                 private constructor(
                     private val bbox: JsonField<BBox>,
                     private val span: JsonField<List<JsonValue>>,
+                    private val charGeometry: JsonField<CharGeometry>,
                     private val chars: JsonField<List<Char>>,
                     private val additionalProperties: MutableMap<String, JsonValue>,
                 ) {
@@ -1418,10 +1419,13 @@ private constructor(
                         @JsonProperty("span")
                         @ExcludeMissing
                         span: JsonField<List<JsonValue>> = JsonMissing.of(),
+                        @JsonProperty("char_geometry")
+                        @ExcludeMissing
+                        charGeometry: JsonField<CharGeometry> = JsonMissing.of(),
                         @JsonProperty("chars")
                         @ExcludeMissing
                         chars: JsonField<List<Char>> = JsonMissing.of(),
-                    ) : this(bbox, span, chars, mutableMapOf())
+                    ) : this(bbox, span, charGeometry, chars, mutableMapOf())
 
                     /**
                      * Word bounding box
@@ -1442,9 +1446,21 @@ private constructor(
                     fun span(): List<JsonValue> = span.getRequired("span")
 
                     /**
+                     * Set to 'glyph_advances' when supplied glyph advances positioned every
+                     * character box. An absent marker leaves the positioning method unknown. Older
+                     * outputs can omit it, and joined words can combine glyph-positioned and
+                     * interpolated boxes.
+                     *
+                     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected
+                     *   type (e.g. if the server responded with an unexpected value).
+                     */
+                    fun charGeometry(): Optional<CharGeometry> =
+                        charGeometry.getOptional("char_geometry")
+
+                    /**
                      * Per-character grounding within the word, present when `granular_bboxes`
-                     * includes 'char' (Agentic Plus only). Each box is an even split of the word
-                     * box across the word's characters.
+                     * includes 'char' (Agentic Plus only). Boxes follow the glyph advances when
+                     * available, otherwise they divide the word box evenly.
                      *
                      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected
                      *   type (e.g. if the server responded with an unexpected value).
@@ -1468,6 +1484,16 @@ private constructor(
                     @JsonProperty("span")
                     @ExcludeMissing
                     fun _span(): JsonField<List<JsonValue>> = span
+
+                    /**
+                     * Returns the raw JSON value of [charGeometry].
+                     *
+                     * Unlike [charGeometry], this method doesn't throw if the JSON field has an
+                     * unexpected type.
+                     */
+                    @JsonProperty("char_geometry")
+                    @ExcludeMissing
+                    fun _charGeometry(): JsonField<CharGeometry> = charGeometry
 
                     /**
                      * Returns the raw JSON value of [chars].
@@ -1510,6 +1536,7 @@ private constructor(
 
                         private var bbox: JsonField<BBox>? = null
                         private var span: JsonField<MutableList<JsonValue>>? = null
+                        private var charGeometry: JsonField<CharGeometry> = JsonMissing.of()
                         private var chars: JsonField<MutableList<Char>>? = null
                         private var additionalProperties: MutableMap<String, JsonValue> =
                             mutableMapOf()
@@ -1518,6 +1545,7 @@ private constructor(
                         internal fun from(word: Word) = apply {
                             bbox = word.bbox
                             span = word.span.map { it.toMutableList() }
+                            charGeometry = word.charGeometry
                             chars = word.chars.map { it.toMutableList() }
                             additionalProperties = word.additionalProperties.toMutableMap()
                         }
@@ -1562,9 +1590,36 @@ private constructor(
                         }
 
                         /**
+                         * Set to 'glyph_advances' when supplied glyph advances positioned every
+                         * character box. An absent marker leaves the positioning method unknown.
+                         * Older outputs can omit it, and joined words can combine glyph-positioned
+                         * and interpolated boxes.
+                         */
+                        fun charGeometry(charGeometry: CharGeometry?) =
+                            charGeometry(JsonField.ofNullable(charGeometry))
+
+                        /**
+                         * Alias for calling [Builder.charGeometry] with
+                         * `charGeometry.orElse(null)`.
+                         */
+                        fun charGeometry(charGeometry: Optional<CharGeometry>) =
+                            charGeometry(charGeometry.getOrNull())
+
+                        /**
+                         * Sets [Builder.charGeometry] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.charGeometry] with a well-typed
+                         * [CharGeometry] value instead. This method is primarily for setting the
+                         * field to an undocumented or not yet supported value.
+                         */
+                        fun charGeometry(charGeometry: JsonField<CharGeometry>) = apply {
+                            this.charGeometry = charGeometry
+                        }
+
+                        /**
                          * Per-character grounding within the word, present when `granular_bboxes`
-                         * includes 'char' (Agentic Plus only). Each box is an even split of the
-                         * word box across the word's characters.
+                         * includes 'char' (Agentic Plus only). Boxes follow the glyph advances when
+                         * available, otherwise they divide the word box evenly.
                          */
                         fun chars(chars: List<Char>?) = chars(JsonField.ofNullable(chars))
 
@@ -1634,6 +1689,7 @@ private constructor(
                             Word(
                                 checkRequired("bbox", bbox),
                                 checkRequired("span", span).map { it.toImmutable() },
+                                charGeometry,
                                 (chars ?: JsonMissing.of()).map { it.toImmutable() },
                                 additionalProperties.toMutableMap(),
                             )
@@ -1658,6 +1714,7 @@ private constructor(
 
                         bbox().validate()
                         span()
+                        charGeometry().ifPresent { it.validate() }
                         chars().ifPresent { it.forEach { it.validate() } }
                         validated = true
                     }
@@ -1680,7 +1737,157 @@ private constructor(
                     internal fun validity(): Int =
                         (bbox.asKnown().getOrNull()?.validity() ?: 0) +
                             (span.asKnown().getOrNull()?.size ?: 0) +
+                            (charGeometry.asKnown().getOrNull()?.validity() ?: 0) +
                             (chars.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
+
+                    /**
+                     * Set to 'glyph_advances' when supplied glyph advances positioned every
+                     * character box. An absent marker leaves the positioning method unknown. Older
+                     * outputs can omit it, and joined words can combine glyph-positioned and
+                     * interpolated boxes.
+                     */
+                    class CharGeometry
+                    @JsonCreator
+                    private constructor(private val value: JsonField<String>) : Enum {
+
+                        /**
+                         * Returns this class instance's raw value.
+                         *
+                         * This is usually only useful if this instance was deserialized from data
+                         * that doesn't match any known member, and you want to know that value. For
+                         * example, if the SDK is on an older version than the API, then the API may
+                         * respond with new members that the SDK is unaware of.
+                         */
+                        @com.fasterxml.jackson.annotation.JsonValue
+                        fun _value(): JsonField<String> = value
+
+                        companion object {
+
+                            @JvmField val GLYPH_ADVANCES = of("glyph_advances")
+
+                            @JvmStatic fun of(value: String) = CharGeometry(JsonField.of(value))
+                        }
+
+                        /** An enum containing [CharGeometry]'s known values. */
+                        enum class Known {
+                            GLYPH_ADVANCES
+                        }
+
+                        /**
+                         * An enum containing [CharGeometry]'s known values, as well as an
+                         * [_UNKNOWN] member.
+                         *
+                         * An instance of [CharGeometry] can contain an unknown value in a couple of
+                         * cases:
+                         * - It was deserialized from data that doesn't match any known member. For
+                         *   example, if the SDK is on an older version than the API, then the API
+                         *   may respond with new members that the SDK is unaware of.
+                         * - It was constructed with an arbitrary value using the [of] method.
+                         */
+                        enum class Value {
+                            GLYPH_ADVANCES,
+                            /**
+                             * An enum member indicating that [CharGeometry] was instantiated with
+                             * an unknown value.
+                             */
+                            _UNKNOWN,
+                        }
+
+                        /**
+                         * Returns an enum member corresponding to this class instance's value, or
+                         * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                         *
+                         * Use the [known] method instead if you're certain the value is always
+                         * known or if you want to throw for the unknown case.
+                         */
+                        fun value(): Value =
+                            when (this) {
+                                GLYPH_ADVANCES -> Value.GLYPH_ADVANCES
+                                else -> Value._UNKNOWN
+                            }
+
+                        /**
+                         * Returns an enum member corresponding to this class instance's value.
+                         *
+                         * Use the [value] method instead if you're uncertain the value is always
+                         * known and don't want to throw for the unknown case.
+                         *
+                         * @throws LlamaCloudInvalidDataException if this class instance's value is
+                         *   a not a known member.
+                         */
+                        fun known(): Known =
+                            when (this) {
+                                GLYPH_ADVANCES -> Known.GLYPH_ADVANCES
+                                else ->
+                                    throw LlamaCloudInvalidDataException(
+                                        "Unknown CharGeometry: $value"
+                                    )
+                            }
+
+                        /**
+                         * Returns this class instance's primitive wire representation.
+                         *
+                         * This differs from the [toString] method because that method is primarily
+                         * for debugging and generally doesn't throw.
+                         *
+                         * @throws LlamaCloudInvalidDataException if this class instance's value
+                         *   does not have the expected primitive type.
+                         */
+                        fun asString(): String =
+                            _value().asString().orElseThrow {
+                                LlamaCloudInvalidDataException("Value is not a String")
+                            }
+
+                        private var validated: Boolean = false
+
+                        /**
+                         * Validates that the types of all values in this object match their
+                         * expected types recursively.
+                         *
+                         * This method is _not_ forwards compatible with new types from the API for
+                         * existing fields.
+                         *
+                         * @throws LlamaCloudInvalidDataException if any value type in this object
+                         *   doesn't match its expected type.
+                         */
+                        fun validate(): CharGeometry = apply {
+                            if (validated) {
+                                return@apply
+                            }
+
+                            known()
+                            validated = true
+                        }
+
+                        fun isValid(): Boolean =
+                            try {
+                                validate()
+                                true
+                            } catch (e: LlamaCloudInvalidDataException) {
+                                false
+                            }
+
+                        /**
+                         * Returns a score indicating how many valid values are contained in this
+                         * object recursively.
+                         *
+                         * Used for best match union deserialization.
+                         */
+                        @JvmSynthetic
+                        internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                        override fun equals(other: Any?): Boolean {
+                            if (this === other) {
+                                return true
+                            }
+
+                            return other is CharGeometry && value == other.value
+                        }
+
+                        override fun hashCode() = value.hashCode()
+
+                        override fun toString() = value.toString()
+                    }
 
                     /**
                      * One grounded character: a `[start, end)` span in the source text and its
@@ -1936,18 +2143,19 @@ private constructor(
                         return other is Word &&
                             bbox == other.bbox &&
                             span == other.span &&
+                            charGeometry == other.charGeometry &&
                             chars == other.chars &&
                             additionalProperties == other.additionalProperties
                     }
 
                     private val hashCode: Int by lazy {
-                        Objects.hash(bbox, span, chars, additionalProperties)
+                        Objects.hash(bbox, span, charGeometry, chars, additionalProperties)
                     }
 
                     override fun hashCode(): Int = hashCode
 
                     override fun toString() =
-                        "Word{bbox=$bbox, span=$span, chars=$chars, additionalProperties=$additionalProperties}"
+                        "Word{bbox=$bbox, span=$span, charGeometry=$charGeometry, chars=$chars, additionalProperties=$additionalProperties}"
                 }
 
                 override fun equals(other: Any?): Boolean {
@@ -2479,6 +2687,7 @@ private constructor(
                 private constructor(
                     private val bbox: JsonField<BBox>,
                     private val span: JsonField<List<JsonValue>>,
+                    private val charGeometry: JsonField<CharGeometry>,
                     private val chars: JsonField<List<Char>>,
                     private val additionalProperties: MutableMap<String, JsonValue>,
                 ) {
@@ -2491,10 +2700,13 @@ private constructor(
                         @JsonProperty("span")
                         @ExcludeMissing
                         span: JsonField<List<JsonValue>> = JsonMissing.of(),
+                        @JsonProperty("char_geometry")
+                        @ExcludeMissing
+                        charGeometry: JsonField<CharGeometry> = JsonMissing.of(),
                         @JsonProperty("chars")
                         @ExcludeMissing
                         chars: JsonField<List<Char>> = JsonMissing.of(),
-                    ) : this(bbox, span, chars, mutableMapOf())
+                    ) : this(bbox, span, charGeometry, chars, mutableMapOf())
 
                     /**
                      * Word bounding box
@@ -2515,9 +2727,21 @@ private constructor(
                     fun span(): List<JsonValue> = span.getRequired("span")
 
                     /**
+                     * Set to 'glyph_advances' when supplied glyph advances positioned every
+                     * character box. An absent marker leaves the positioning method unknown. Older
+                     * outputs can omit it, and joined words can combine glyph-positioned and
+                     * interpolated boxes.
+                     *
+                     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected
+                     *   type (e.g. if the server responded with an unexpected value).
+                     */
+                    fun charGeometry(): Optional<CharGeometry> =
+                        charGeometry.getOptional("char_geometry")
+
+                    /**
                      * Per-character grounding within the word, present when `granular_bboxes`
-                     * includes 'char' (Agentic Plus only). Each box is an even split of the word
-                     * box across the word's characters.
+                     * includes 'char' (Agentic Plus only). Boxes follow the glyph advances when
+                     * available, otherwise they divide the word box evenly.
                      *
                      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected
                      *   type (e.g. if the server responded with an unexpected value).
@@ -2541,6 +2765,16 @@ private constructor(
                     @JsonProperty("span")
                     @ExcludeMissing
                     fun _span(): JsonField<List<JsonValue>> = span
+
+                    /**
+                     * Returns the raw JSON value of [charGeometry].
+                     *
+                     * Unlike [charGeometry], this method doesn't throw if the JSON field has an
+                     * unexpected type.
+                     */
+                    @JsonProperty("char_geometry")
+                    @ExcludeMissing
+                    fun _charGeometry(): JsonField<CharGeometry> = charGeometry
 
                     /**
                      * Returns the raw JSON value of [chars].
@@ -2583,6 +2817,7 @@ private constructor(
 
                         private var bbox: JsonField<BBox>? = null
                         private var span: JsonField<MutableList<JsonValue>>? = null
+                        private var charGeometry: JsonField<CharGeometry> = JsonMissing.of()
                         private var chars: JsonField<MutableList<Char>>? = null
                         private var additionalProperties: MutableMap<String, JsonValue> =
                             mutableMapOf()
@@ -2591,6 +2826,7 @@ private constructor(
                         internal fun from(word: Word) = apply {
                             bbox = word.bbox
                             span = word.span.map { it.toMutableList() }
+                            charGeometry = word.charGeometry
                             chars = word.chars.map { it.toMutableList() }
                             additionalProperties = word.additionalProperties.toMutableMap()
                         }
@@ -2635,9 +2871,36 @@ private constructor(
                         }
 
                         /**
+                         * Set to 'glyph_advances' when supplied glyph advances positioned every
+                         * character box. An absent marker leaves the positioning method unknown.
+                         * Older outputs can omit it, and joined words can combine glyph-positioned
+                         * and interpolated boxes.
+                         */
+                        fun charGeometry(charGeometry: CharGeometry?) =
+                            charGeometry(JsonField.ofNullable(charGeometry))
+
+                        /**
+                         * Alias for calling [Builder.charGeometry] with
+                         * `charGeometry.orElse(null)`.
+                         */
+                        fun charGeometry(charGeometry: Optional<CharGeometry>) =
+                            charGeometry(charGeometry.getOrNull())
+
+                        /**
+                         * Sets [Builder.charGeometry] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.charGeometry] with a well-typed
+                         * [CharGeometry] value instead. This method is primarily for setting the
+                         * field to an undocumented or not yet supported value.
+                         */
+                        fun charGeometry(charGeometry: JsonField<CharGeometry>) = apply {
+                            this.charGeometry = charGeometry
+                        }
+
+                        /**
                          * Per-character grounding within the word, present when `granular_bboxes`
-                         * includes 'char' (Agentic Plus only). Each box is an even split of the
-                         * word box across the word's characters.
+                         * includes 'char' (Agentic Plus only). Boxes follow the glyph advances when
+                         * available, otherwise they divide the word box evenly.
                          */
                         fun chars(chars: List<Char>?) = chars(JsonField.ofNullable(chars))
 
@@ -2707,6 +2970,7 @@ private constructor(
                             Word(
                                 checkRequired("bbox", bbox),
                                 checkRequired("span", span).map { it.toImmutable() },
+                                charGeometry,
                                 (chars ?: JsonMissing.of()).map { it.toImmutable() },
                                 additionalProperties.toMutableMap(),
                             )
@@ -2731,6 +2995,7 @@ private constructor(
 
                         bbox().validate()
                         span()
+                        charGeometry().ifPresent { it.validate() }
                         chars().ifPresent { it.forEach { it.validate() } }
                         validated = true
                     }
@@ -2753,7 +3018,157 @@ private constructor(
                     internal fun validity(): Int =
                         (bbox.asKnown().getOrNull()?.validity() ?: 0) +
                             (span.asKnown().getOrNull()?.size ?: 0) +
+                            (charGeometry.asKnown().getOrNull()?.validity() ?: 0) +
                             (chars.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
+
+                    /**
+                     * Set to 'glyph_advances' when supplied glyph advances positioned every
+                     * character box. An absent marker leaves the positioning method unknown. Older
+                     * outputs can omit it, and joined words can combine glyph-positioned and
+                     * interpolated boxes.
+                     */
+                    class CharGeometry
+                    @JsonCreator
+                    private constructor(private val value: JsonField<String>) : Enum {
+
+                        /**
+                         * Returns this class instance's raw value.
+                         *
+                         * This is usually only useful if this instance was deserialized from data
+                         * that doesn't match any known member, and you want to know that value. For
+                         * example, if the SDK is on an older version than the API, then the API may
+                         * respond with new members that the SDK is unaware of.
+                         */
+                        @com.fasterxml.jackson.annotation.JsonValue
+                        fun _value(): JsonField<String> = value
+
+                        companion object {
+
+                            @JvmField val GLYPH_ADVANCES = of("glyph_advances")
+
+                            @JvmStatic fun of(value: String) = CharGeometry(JsonField.of(value))
+                        }
+
+                        /** An enum containing [CharGeometry]'s known values. */
+                        enum class Known {
+                            GLYPH_ADVANCES
+                        }
+
+                        /**
+                         * An enum containing [CharGeometry]'s known values, as well as an
+                         * [_UNKNOWN] member.
+                         *
+                         * An instance of [CharGeometry] can contain an unknown value in a couple of
+                         * cases:
+                         * - It was deserialized from data that doesn't match any known member. For
+                         *   example, if the SDK is on an older version than the API, then the API
+                         *   may respond with new members that the SDK is unaware of.
+                         * - It was constructed with an arbitrary value using the [of] method.
+                         */
+                        enum class Value {
+                            GLYPH_ADVANCES,
+                            /**
+                             * An enum member indicating that [CharGeometry] was instantiated with
+                             * an unknown value.
+                             */
+                            _UNKNOWN,
+                        }
+
+                        /**
+                         * Returns an enum member corresponding to this class instance's value, or
+                         * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                         *
+                         * Use the [known] method instead if you're certain the value is always
+                         * known or if you want to throw for the unknown case.
+                         */
+                        fun value(): Value =
+                            when (this) {
+                                GLYPH_ADVANCES -> Value.GLYPH_ADVANCES
+                                else -> Value._UNKNOWN
+                            }
+
+                        /**
+                         * Returns an enum member corresponding to this class instance's value.
+                         *
+                         * Use the [value] method instead if you're uncertain the value is always
+                         * known and don't want to throw for the unknown case.
+                         *
+                         * @throws LlamaCloudInvalidDataException if this class instance's value is
+                         *   a not a known member.
+                         */
+                        fun known(): Known =
+                            when (this) {
+                                GLYPH_ADVANCES -> Known.GLYPH_ADVANCES
+                                else ->
+                                    throw LlamaCloudInvalidDataException(
+                                        "Unknown CharGeometry: $value"
+                                    )
+                            }
+
+                        /**
+                         * Returns this class instance's primitive wire representation.
+                         *
+                         * This differs from the [toString] method because that method is primarily
+                         * for debugging and generally doesn't throw.
+                         *
+                         * @throws LlamaCloudInvalidDataException if this class instance's value
+                         *   does not have the expected primitive type.
+                         */
+                        fun asString(): String =
+                            _value().asString().orElseThrow {
+                                LlamaCloudInvalidDataException("Value is not a String")
+                            }
+
+                        private var validated: Boolean = false
+
+                        /**
+                         * Validates that the types of all values in this object match their
+                         * expected types recursively.
+                         *
+                         * This method is _not_ forwards compatible with new types from the API for
+                         * existing fields.
+                         *
+                         * @throws LlamaCloudInvalidDataException if any value type in this object
+                         *   doesn't match its expected type.
+                         */
+                        fun validate(): CharGeometry = apply {
+                            if (validated) {
+                                return@apply
+                            }
+
+                            known()
+                            validated = true
+                        }
+
+                        fun isValid(): Boolean =
+                            try {
+                                validate()
+                                true
+                            } catch (e: LlamaCloudInvalidDataException) {
+                                false
+                            }
+
+                        /**
+                         * Returns a score indicating how many valid values are contained in this
+                         * object recursively.
+                         *
+                         * Used for best match union deserialization.
+                         */
+                        @JvmSynthetic
+                        internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                        override fun equals(other: Any?): Boolean {
+                            if (this === other) {
+                                return true
+                            }
+
+                            return other is CharGeometry && value == other.value
+                        }
+
+                        override fun hashCode() = value.hashCode()
+
+                        override fun toString() = value.toString()
+                    }
 
                     /**
                      * One grounded character: a `[start, end)` span in the source text and its
@@ -3009,18 +3424,19 @@ private constructor(
                         return other is Word &&
                             bbox == other.bbox &&
                             span == other.span &&
+                            charGeometry == other.charGeometry &&
                             chars == other.chars &&
                             additionalProperties == other.additionalProperties
                     }
 
                     private val hashCode: Int by lazy {
-                        Objects.hash(bbox, span, chars, additionalProperties)
+                        Objects.hash(bbox, span, charGeometry, chars, additionalProperties)
                     }
 
                     override fun hashCode(): Int = hashCode
 
                     override fun toString() =
-                        "Word{bbox=$bbox, span=$span, chars=$chars, additionalProperties=$additionalProperties}"
+                        "Word{bbox=$bbox, span=$span, charGeometry=$charGeometry, chars=$chars, additionalProperties=$additionalProperties}"
                 }
 
                 override fun equals(other: Any?): Boolean {
