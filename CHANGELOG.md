@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.12.0](https://github.com/run-llama/llama-parse-java/compare/v1.11.0...v1.12.0) (2026-12-07)
+
+
+### Features
+
+* **parse:** Cost Effective 2026-11-24 reads a page ocria-1 failed with ocria-agentic ([#35066](https://github.com/run-llama/llama-parse-java/issues/35066)) ([5af8911](https://github.com/run-llama/llama-parse-java/commit/5af8911c4856d2ddd51493283ffe2d4294b407d2))
+* **parse:** run struck-text and missing-rows page concerns on every job ([#36404](https://github.com/run-llama/llama-parse-java/issues/36404)) ([a1d2425](https://github.com/run-llama/llama-parse-java/commit/a1d2425cdc67d10f0e9973b2d868e58bcdfe5bb6))
+* **projects:** deprecate GET /api/v1/projects and cap unpaged responses at 5,000 (PROD-11819) ([#36298](https://github.com/run-llama/llama-parse-java/issues/36298)) ([6244809](https://github.com/run-llama/llama-parse-java/commit/6244809bd7749e1f45a3203a19c01e6caa46690f))
+
+
+### Bug Fixes
+
+* **directory:** check the connector subscription's project on create (PROD-11910) ([#36706](https://github.com/run-llama/llama-parse-java/issues/36706)) ([1840e48](https://github.com/run-llama/llama-parse-java/commit/1840e481baecce47a37e6af0c45179308ab4c5db))
+* **index-v1:** mask the Hugging Face token and Bedrock session token in embedding configs ([#37135](https://github.com/run-llama/llama-parse-java/issues/37135)) ([b815ee9](https://github.com/run-llama/llama-parse-java/commit/b815ee988bf43ce117681e6a0fb3eae42ebe885d))
+
+
+### Chores
+
+* **stlc:** seal custom-code tracking files ([b902a0e](https://github.com/run-llama/llama-parse-java/commit/b902a0e1e36870480ee828134a3ec7aa0de57a72))
+
 ## [1.11.0](https://github.com/run-llama/llama-parse-java/compare/v1.10.0...v1.11.0) (2026-11-20)
 
 
