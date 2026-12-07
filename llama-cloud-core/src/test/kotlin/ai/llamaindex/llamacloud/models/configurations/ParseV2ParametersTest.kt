@@ -57,6 +57,7 @@ internal class ParseV2ParametersTest {
                         .spreadsheet(
                             ParseV2Parameters.InputOptions.Spreadsheet.builder()
                                 .detectSubTablesInSheets(true)
+                                .extractCellStyles(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
                                 .build()
@@ -356,6 +357,7 @@ internal class ParseV2ParametersTest {
                     .spreadsheet(
                         ParseV2Parameters.InputOptions.Spreadsheet.builder()
                             .detectSubTablesInSheets(true)
+                            .extractCellStyles(true)
                             .forceFormulaComputationInSheets(true)
                             .includeHiddenSheets(true)
                             .build()
@@ -655,6 +657,7 @@ internal class ParseV2ParametersTest {
                         .spreadsheet(
                             ParseV2Parameters.InputOptions.Spreadsheet.builder()
                                 .detectSubTablesInSheets(true)
+                                .extractCellStyles(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
                                 .build()

@@ -116,6 +116,7 @@ internal class ServiceParamsTest {
                         .spreadsheet(
                             ParsingCreateParams.InputOptions.Spreadsheet.builder()
                                 .detectSubTablesInSheets(true)
+                                .extractCellStyles(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
                                 .build()

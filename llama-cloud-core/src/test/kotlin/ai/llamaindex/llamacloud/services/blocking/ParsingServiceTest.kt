@@ -72,6 +72,7 @@ internal class ParsingServiceTest {
                             .spreadsheet(
                                 ParsingCreateParams.InputOptions.Spreadsheet.builder()
                                     .detectSubTablesInSheets(true)
+                                    .extractCellStyles(true)
                                     .forceFormulaComputationInSheets(true)
                                     .includeHiddenSheets(true)
                                     .build()

@@ -59,6 +59,7 @@ internal class ParsingCreateParamsTest {
                     .spreadsheet(
                         ParsingCreateParams.InputOptions.Spreadsheet.builder()
                             .detectSubTablesInSheets(true)
+                            .extractCellStyles(true)
                             .forceFormulaComputationInSheets(true)
                             .includeHiddenSheets(true)
                             .build()
@@ -366,6 +367,7 @@ internal class ParsingCreateParamsTest {
                         .spreadsheet(
                             ParsingCreateParams.InputOptions.Spreadsheet.builder()
                                 .detectSubTablesInSheets(true)
+                                .extractCellStyles(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
                                 .build()
@@ -705,6 +707,7 @@ internal class ParsingCreateParamsTest {
                         .spreadsheet(
                             ParsingCreateParams.InputOptions.Spreadsheet.builder()
                                 .detectSubTablesInSheets(true)
+                                .extractCellStyles(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
                                 .build()
@@ -1017,6 +1020,7 @@ internal class ParsingCreateParamsTest {
                     .spreadsheet(
                         ParsingCreateParams.InputOptions.Spreadsheet.builder()
                             .detectSubTablesInSheets(true)
+                            .extractCellStyles(true)
                             .forceFormulaComputationInSheets(true)
                             .includeHiddenSheets(true)
                             .build()
