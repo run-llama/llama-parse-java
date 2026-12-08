@@ -40,6 +40,7 @@ private constructor(
     private val rows: JsonField<List<List<Row?>>>,
     private val bbox: JsonField<List<BBox>>,
     private val cellStyles: JsonField<List<CellStyle>>,
+    private val description: JsonField<String>,
     private val mergedFromPages: JsonField<List<Long>>,
     private val mergedIntoPage: JsonField<Long>,
     private val parseConcerns: JsonField<List<ParseConcern>>,
@@ -57,6 +58,9 @@ private constructor(
         @JsonProperty("cell_styles")
         @ExcludeMissing
         cellStyles: JsonField<List<CellStyle>> = JsonMissing.of(),
+        @JsonProperty("description")
+        @ExcludeMissing
+        description: JsonField<String> = JsonMissing.of(),
         @JsonProperty("merged_from_pages")
         @ExcludeMissing
         mergedFromPages: JsonField<List<Long>> = JsonMissing.of(),
@@ -74,6 +78,7 @@ private constructor(
         rows,
         bbox,
         cellStyles,
+        description,
         mergedFromPages,
         mergedIntoPage,
         parseConcerns,
@@ -129,6 +134,15 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun cellStyles(): Optional<List<CellStyle>> = cellStyles.getOptional("cell_styles")
+
+    /**
+     * Agentic Max: a short generated description of the table or of the chart it was transcribed
+     * from. Model-written, not printed on the page; absent when not generated
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun description(): Optional<String> = description.getOptional("description")
 
     /**
      * List of page numbers with tables that were merged into this table (e.g., [1, 2, 3, 4])
@@ -208,6 +222,13 @@ private constructor(
     fun _cellStyles(): JsonField<List<CellStyle>> = cellStyles
 
     /**
+     * Returns the raw JSON value of [description].
+     *
+     * Unlike [description], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("description") @ExcludeMissing fun _description(): JsonField<String> = description
+
+    /**
      * Returns the raw JSON value of [mergedFromPages].
      *
      * Unlike [mergedFromPages], this method doesn't throw if the JSON field has an unexpected type.
@@ -278,6 +299,7 @@ private constructor(
         private var rows: JsonField<MutableList<List<Row?>>>? = null
         private var bbox: JsonField<MutableList<BBox>>? = null
         private var cellStyles: JsonField<MutableList<CellStyle>>? = null
+        private var description: JsonField<String> = JsonMissing.of()
         private var mergedFromPages: JsonField<MutableList<Long>>? = null
         private var mergedIntoPage: JsonField<Long> = JsonMissing.of()
         private var parseConcerns: JsonField<MutableList<ParseConcern>>? = null
@@ -292,6 +314,7 @@ private constructor(
             rows = tableItem.rows.map { it.toMutableList() }
             bbox = tableItem.bbox.map { it.toMutableList() }
             cellStyles = tableItem.cellStyles.map { it.toMutableList() }
+            description = tableItem.description
             mergedFromPages = tableItem.mergedFromPages.map { it.toMutableList() }
             mergedIntoPage = tableItem.mergedIntoPage
             parseConcerns = tableItem.parseConcerns.map { it.toMutableList() }
@@ -414,6 +437,24 @@ private constructor(
                     checkKnown("cellStyles", it).add(cellStyle)
                 }
         }
+
+        /**
+         * Agentic Max: a short generated description of the table or of the chart it was
+         * transcribed from. Model-written, not printed on the page; absent when not generated
+         */
+        fun description(description: String?) = description(JsonField.ofNullable(description))
+
+        /** Alias for calling [Builder.description] with `description.orElse(null)`. */
+        fun description(description: Optional<String>) = description(description.getOrNull())
+
+        /**
+         * Sets [Builder.description] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.description] with a well-typed [String] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun description(description: JsonField<String>) = apply { this.description = description }
 
         /**
          * List of page numbers with tables that were merged into this table (e.g., [1, 2, 3, 4])
@@ -563,6 +604,7 @@ private constructor(
                 checkRequired("rows", rows).map { it.toImmutable() },
                 (bbox ?: JsonMissing.of()).map { it.toImmutable() },
                 (cellStyles ?: JsonMissing.of()).map { it.toImmutable() },
+                description,
                 (mergedFromPages ?: JsonMissing.of()).map { it.toImmutable() },
                 mergedIntoPage,
                 (parseConcerns ?: JsonMissing.of()).map { it.toImmutable() },
@@ -592,6 +634,7 @@ private constructor(
         rows().forEach { it.forEach { it?.validate() } }
         bbox().ifPresent { it.forEach { it.validate() } }
         cellStyles().ifPresent { it.forEach { it.validate() } }
+        description()
         mergedFromPages()
         mergedIntoPage()
         parseConcerns().ifPresent { it.forEach { it.validate() } }
@@ -622,6 +665,7 @@ private constructor(
             } ?: 0) +
             (bbox.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
             (cellStyles.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+            (if (description.asKnown().isPresent) 1 else 0) +
             (mergedFromPages.asKnown().getOrNull()?.size ?: 0) +
             (if (mergedIntoPage.asKnown().isPresent) 1 else 0) +
             (parseConcerns.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
@@ -2121,6 +2165,7 @@ private constructor(
             rows == other.rows &&
             bbox == other.bbox &&
             cellStyles == other.cellStyles &&
+            description == other.description &&
             mergedFromPages == other.mergedFromPages &&
             mergedIntoPage == other.mergedIntoPage &&
             parseConcerns == other.parseConcerns &&
@@ -2136,6 +2181,7 @@ private constructor(
             rows,
             bbox,
             cellStyles,
+            description,
             mergedFromPages,
             mergedIntoPage,
             parseConcerns,
@@ -2147,5 +2193,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "TableItem{csv=$csv, html=$html, md=$md, rows=$rows, bbox=$bbox, cellStyles=$cellStyles, mergedFromPages=$mergedFromPages, mergedIntoPage=$mergedIntoPage, parseConcerns=$parseConcerns, type=$type, additionalProperties=$additionalProperties}"
+        "TableItem{csv=$csv, html=$html, md=$md, rows=$rows, bbox=$bbox, cellStyles=$cellStyles, description=$description, mergedFromPages=$mergedFromPages, mergedIntoPage=$mergedIntoPage, parseConcerns=$parseConcerns, type=$type, additionalProperties=$additionalProperties}"
 }

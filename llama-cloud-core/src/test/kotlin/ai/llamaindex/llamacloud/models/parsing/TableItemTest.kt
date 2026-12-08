@@ -53,6 +53,7 @@ internal class TableItemTest {
                         .underline(true)
                         .build()
                 )
+                .description("description")
                 .addMergedFromPage(0L)
                 .mergedIntoPage(0L)
                 .addParseConcern(
@@ -102,6 +103,7 @@ internal class TableItemTest {
                     .underline(true)
                     .build()
             )
+        assertThat(tableItem.description()).contains("description")
         assertThat(tableItem.mergedFromPages().getOrNull()).containsExactly(0L)
         assertThat(tableItem.mergedIntoPage()).contains(0L)
         assertThat(tableItem.parseConcerns().getOrNull())
@@ -155,6 +157,7 @@ internal class TableItemTest {
                         .underline(true)
                         .build()
                 )
+                .description("description")
                 .addMergedFromPage(0L)
                 .mergedIntoPage(0L)
                 .addParseConcern(
