@@ -7,7 +7,6 @@ import ai.llamaindex.llamacloud.services.blocking.AlphaService
 import ai.llamaindex.llamacloud.services.blocking.BatchService
 import ai.llamaindex.llamacloud.services.blocking.BetaService
 import ai.llamaindex.llamacloud.services.blocking.ChatService
-import ai.llamaindex.llamacloud.services.blocking.ClassifierService
 import ai.llamaindex.llamacloud.services.blocking.ClassifyService
 import ai.llamaindex.llamacloud.services.blocking.ConfigurationService
 import ai.llamaindex.llamacloud.services.blocking.DataSinkService
@@ -69,8 +68,6 @@ interface LlamaCloudClient {
     fun parsing(): ParsingService
 
     fun extract(): ExtractService
-
-    fun classifier(): ClassifierService
 
     fun batches(): BatchService
 
@@ -134,8 +131,6 @@ interface LlamaCloudClient {
         fun parsing(): ParsingService.WithRawResponse
 
         fun extract(): ExtractService.WithRawResponse
-
-        fun classifier(): ClassifierService.WithRawResponse
 
         fun batches(): BatchService.WithRawResponse
 

@@ -12,8 +12,6 @@ import ai.llamaindex.llamacloud.services.blocking.BetaService
 import ai.llamaindex.llamacloud.services.blocking.BetaServiceImpl
 import ai.llamaindex.llamacloud.services.blocking.ChatService
 import ai.llamaindex.llamacloud.services.blocking.ChatServiceImpl
-import ai.llamaindex.llamacloud.services.blocking.ClassifierService
-import ai.llamaindex.llamacloud.services.blocking.ClassifierServiceImpl
 import ai.llamaindex.llamacloud.services.blocking.ClassifyService
 import ai.llamaindex.llamacloud.services.blocking.ClassifyServiceImpl
 import ai.llamaindex.llamacloud.services.blocking.ConfigurationService
@@ -72,10 +70,6 @@ class LlamaCloudClientImpl(private val clientOptions: ClientOptions) : LlamaClou
     private val parsing: ParsingService by lazy { ParsingServiceImpl(clientOptionsWithUserAgent) }
 
     private val extract: ExtractService by lazy { ExtractServiceImpl(clientOptionsWithUserAgent) }
-
-    private val classifier: ClassifierService by lazy {
-        ClassifierServiceImpl(clientOptionsWithUserAgent)
-    }
 
     private val batches: BatchService by lazy { BatchServiceImpl(clientOptionsWithUserAgent) }
 
@@ -144,8 +138,6 @@ class LlamaCloudClientImpl(private val clientOptions: ClientOptions) : LlamaClou
 
     override fun extract(): ExtractService = extract
 
-    override fun classifier(): ClassifierService = classifier
-
     override fun batches(): BatchService = batches
 
     override fun classify(): ClassifyService = classify
@@ -197,10 +189,6 @@ class LlamaCloudClientImpl(private val clientOptions: ClientOptions) : LlamaClou
 
         private val extract: ExtractService.WithRawResponse by lazy {
             ExtractServiceImpl.WithRawResponseImpl(clientOptions)
-        }
-
-        private val classifier: ClassifierService.WithRawResponse by lazy {
-            ClassifierServiceImpl.WithRawResponseImpl(clientOptions)
         }
 
         private val batches: BatchService.WithRawResponse by lazy {
@@ -281,8 +269,6 @@ class LlamaCloudClientImpl(private val clientOptions: ClientOptions) : LlamaClou
         override fun parsing(): ParsingService.WithRawResponse = parsing
 
         override fun extract(): ExtractService.WithRawResponse = extract
-
-        override fun classifier(): ClassifierService.WithRawResponse = classifier
 
         override fun batches(): BatchService.WithRawResponse = batches
 

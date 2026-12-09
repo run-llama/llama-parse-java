@@ -7,7 +7,6 @@ import ai.llamaindex.llamacloud.services.async.AlphaServiceAsync
 import ai.llamaindex.llamacloud.services.async.BatchServiceAsync
 import ai.llamaindex.llamacloud.services.async.BetaServiceAsync
 import ai.llamaindex.llamacloud.services.async.ChatServiceAsync
-import ai.llamaindex.llamacloud.services.async.ClassifierServiceAsync
 import ai.llamaindex.llamacloud.services.async.ClassifyServiceAsync
 import ai.llamaindex.llamacloud.services.async.ConfigurationServiceAsync
 import ai.llamaindex.llamacloud.services.async.DataSinkServiceAsync
@@ -69,8 +68,6 @@ interface LlamaCloudClientAsync {
     fun parsing(): ParsingServiceAsync
 
     fun extract(): ExtractServiceAsync
-
-    fun classifier(): ClassifierServiceAsync
 
     fun batches(): BatchServiceAsync
 
@@ -138,8 +135,6 @@ interface LlamaCloudClientAsync {
         fun parsing(): ParsingServiceAsync.WithRawResponse
 
         fun extract(): ExtractServiceAsync.WithRawResponse
-
-        fun classifier(): ClassifierServiceAsync.WithRawResponse
 
         fun batches(): BatchServiceAsync.WithRawResponse
 
