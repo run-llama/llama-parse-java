@@ -54,7 +54,11 @@ internal class ClassifyCreateResponseTest {
                 .transactionId("transaction_id")
                 .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .usage(
-                    ClassifyCreateResponse.Usage.builder().credits(30.0).parseCredits(3.0).build()
+                    ClassifyCreateResponse.Usage.builder()
+                        .classifyCredits(3.0)
+                        .credits(30.0)
+                        .parseCredits(3.0)
+                        .build()
                 )
                 .build()
 
@@ -99,7 +103,11 @@ internal class ClassifyCreateResponseTest {
             .contains(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
         assertThat(classifyCreateResponse.usage())
             .contains(
-                ClassifyCreateResponse.Usage.builder().credits(30.0).parseCredits(3.0).build()
+                ClassifyCreateResponse.Usage.builder()
+                    .classifyCredits(3.0)
+                    .credits(30.0)
+                    .parseCredits(3.0)
+                    .build()
             )
     }
 
@@ -148,7 +156,11 @@ internal class ClassifyCreateResponseTest {
                 .transactionId("transaction_id")
                 .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .usage(
-                    ClassifyCreateResponse.Usage.builder().credits(30.0).parseCredits(3.0).build()
+                    ClassifyCreateResponse.Usage.builder()
+                        .classifyCredits(3.0)
+                        .credits(30.0)
+                        .parseCredits(3.0)
+                        .build()
                 )
                 .build()
 
