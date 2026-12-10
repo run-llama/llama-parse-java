@@ -656,6 +656,7 @@ private constructor(
         private val projectId: JsonField<String>,
         private val status: JsonField<Status>,
         private val createdAt: JsonField<OffsetDateTime>,
+        private val errorCode: JsonField<String>,
         private val errorMessage: JsonField<String>,
         private val name: JsonField<String>,
         private val tier: JsonField<String>,
@@ -675,6 +676,9 @@ private constructor(
             @JsonProperty("created_at")
             @ExcludeMissing
             createdAt: JsonField<OffsetDateTime> = JsonMissing.of(),
+            @JsonProperty("error_code")
+            @ExcludeMissing
+            errorCode: JsonField<String> = JsonMissing.of(),
             @JsonProperty("error_message")
             @ExcludeMissing
             errorMessage: JsonField<String> = JsonMissing.of(),
@@ -692,6 +696,7 @@ private constructor(
             projectId,
             status,
             createdAt,
+            errorCode,
             errorMessage,
             name,
             tier,
@@ -732,6 +737,14 @@ private constructor(
          *   the server responded with an unexpected value).
          */
         fun createdAt(): Optional<OffsetDateTime> = createdAt.getOptional("created_at")
+
+        /**
+         * Machine-readable failure reason when status is FAILED; null if it has no code
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun errorCode(): Optional<String> = errorCode.getOptional("error_code")
 
         /**
          * Error details when status is FAILED
@@ -810,6 +823,13 @@ private constructor(
         @JsonProperty("created_at")
         @ExcludeMissing
         fun _createdAt(): JsonField<OffsetDateTime> = createdAt
+
+        /**
+         * Returns the raw JSON value of [errorCode].
+         *
+         * Unlike [errorCode], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("error_code") @ExcludeMissing fun _errorCode(): JsonField<String> = errorCode
 
         /**
          * Returns the raw JSON value of [errorMessage].
@@ -895,6 +915,7 @@ private constructor(
             private var projectId: JsonField<String>? = null
             private var status: JsonField<Status>? = null
             private var createdAt: JsonField<OffsetDateTime> = JsonMissing.of()
+            private var errorCode: JsonField<String> = JsonMissing.of()
             private var errorMessage: JsonField<String> = JsonMissing.of()
             private var name: JsonField<String> = JsonMissing.of()
             private var tier: JsonField<String> = JsonMissing.of()
@@ -909,6 +930,7 @@ private constructor(
                 projectId = job.projectId
                 status = job.status
                 createdAt = job.createdAt
+                errorCode = job.errorCode
                 errorMessage = job.errorMessage
                 name = job.name
                 tier = job.tier
@@ -970,6 +992,21 @@ private constructor(
             fun createdAt(createdAt: JsonField<OffsetDateTime>) = apply {
                 this.createdAt = createdAt
             }
+
+            /** Machine-readable failure reason when status is FAILED; null if it has no code */
+            fun errorCode(errorCode: String?) = errorCode(JsonField.ofNullable(errorCode))
+
+            /** Alias for calling [Builder.errorCode] with `errorCode.orElse(null)`. */
+            fun errorCode(errorCode: Optional<String>) = errorCode(errorCode.getOrNull())
+
+            /**
+             * Sets [Builder.errorCode] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.errorCode] with a well-typed [String] value instead.
+             * This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun errorCode(errorCode: JsonField<String>) = apply { this.errorCode = errorCode }
 
             /** Error details when status is FAILED */
             fun errorMessage(errorMessage: String?) =
@@ -1110,6 +1147,7 @@ private constructor(
                     checkRequired("projectId", projectId),
                     checkRequired("status", status),
                     createdAt,
+                    errorCode,
                     errorMessage,
                     name,
                     tier,
@@ -1140,6 +1178,7 @@ private constructor(
             projectId()
             status().validate()
             createdAt()
+            errorCode()
             errorMessage()
             name()
             tier()
@@ -1169,6 +1208,7 @@ private constructor(
                 (if (projectId.asKnown().isPresent) 1 else 0) +
                 (status.asKnown().getOrNull()?.validity() ?: 0) +
                 (if (createdAt.asKnown().isPresent) 1 else 0) +
+                (if (errorCode.asKnown().isPresent) 1 else 0) +
                 (if (errorMessage.asKnown().isPresent) 1 else 0) +
                 (if (name.asKnown().isPresent) 1 else 0) +
                 (if (tier.asKnown().isPresent) 1 else 0) +
@@ -1624,6 +1664,7 @@ private constructor(
                 projectId == other.projectId &&
                 status == other.status &&
                 createdAt == other.createdAt &&
+                errorCode == other.errorCode &&
                 errorMessage == other.errorMessage &&
                 name == other.name &&
                 tier == other.tier &&
@@ -1639,6 +1680,7 @@ private constructor(
                 projectId,
                 status,
                 createdAt,
+                errorCode,
                 errorMessage,
                 name,
                 tier,
@@ -1652,7 +1694,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Job{id=$id, projectId=$projectId, status=$status, createdAt=$createdAt, errorMessage=$errorMessage, name=$name, tier=$tier, updatedAt=$updatedAt, usage=$usage, userMetadata=$userMetadata, additionalProperties=$additionalProperties}"
+            "Job{id=$id, projectId=$projectId, status=$status, createdAt=$createdAt, errorCode=$errorCode, errorMessage=$errorMessage, name=$name, tier=$tier, updatedAt=$updatedAt, usage=$usage, userMetadata=$userMetadata, additionalProperties=$additionalProperties}"
     }
 
     /** Beta: per-page form analysis results; node types the calling SDK predates are left out. */
