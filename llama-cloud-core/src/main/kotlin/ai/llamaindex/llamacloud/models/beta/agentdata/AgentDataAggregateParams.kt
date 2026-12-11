@@ -94,8 +94,7 @@ private constructor(
     fun offset(): Optional<Long> = body.offset()
 
     /**
-     * A comma-separated list of fields to order by, sorted in ascending order. Use 'field_name
-     * desc' to specify descending order.
+     * Comma-separated group_by fields to sort groups by; append ' desc' for descending.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -385,10 +384,7 @@ private constructor(
          */
         fun offset(offset: JsonField<Long>) = apply { body.offset(offset) }
 
-        /**
-         * A comma-separated list of fields to order by, sorted in ascending order. Use 'field_name
-         * desc' to specify descending order.
-         */
+        /** Comma-separated group_by fields to sort groups by; append ' desc' for descending. */
         fun orderBy(orderBy: String?) = apply { body.orderBy(orderBy) }
 
         /** Alias for calling [Builder.orderBy] with `orderBy.orElse(null)`. */
@@ -706,8 +702,7 @@ private constructor(
         fun offset(): Optional<Long> = offset.getOptional("offset")
 
         /**
-         * A comma-separated list of fields to order by, sorted in ascending order. Use 'field_name
-         * desc' to specify descending order.
+         * Comma-separated group_by fields to sort groups by; append ' desc' for descending.
          *
          * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -1003,10 +998,7 @@ private constructor(
              */
             fun offset(offset: JsonField<Long>) = apply { this.offset = offset }
 
-            /**
-             * A comma-separated list of fields to order by, sorted in ascending order. Use
-             * 'field_name desc' to specify descending order.
-             */
+            /** Comma-separated group_by fields to sort groups by; append ' desc' for descending. */
             fun orderBy(orderBy: String?) = orderBy(JsonField.ofNullable(orderBy))
 
             /** Alias for calling [Builder.orderBy] with `orderBy.orElse(null)`. */
