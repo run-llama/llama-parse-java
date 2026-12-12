@@ -27,6 +27,7 @@ private constructor(
     private val md: JsonField<String>,
     private val url: JsonField<String>,
     private val bbox: JsonField<List<BBox>>,
+    private val description: JsonField<String>,
     private val type: JsonField<Type>,
     private val additionalProperties: MutableMap<String, JsonValue>,
 ) {
@@ -37,8 +38,11 @@ private constructor(
         @JsonProperty("md") @ExcludeMissing md: JsonField<String> = JsonMissing.of(),
         @JsonProperty("url") @ExcludeMissing url: JsonField<String> = JsonMissing.of(),
         @JsonProperty("bbox") @ExcludeMissing bbox: JsonField<List<BBox>> = JsonMissing.of(),
+        @JsonProperty("description")
+        @ExcludeMissing
+        description: JsonField<String> = JsonMissing.of(),
         @JsonProperty("type") @ExcludeMissing type: JsonField<Type> = JsonMissing.of(),
-    ) : this(caption, md, url, bbox, type, mutableMapOf())
+    ) : this(caption, md, url, bbox, description, type, mutableMapOf())
 
     /**
      * Image caption
@@ -71,6 +75,15 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun bbox(): Optional<List<BBox>> = bbox.getOptional("bbox")
+
+    /**
+     * Agentic Max: a short generated description of the chart or diagram this image holds.
+     * Model-written, not printed on the page; absent when not generated
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun description(): Optional<String> = description.getOptional("description")
 
     /**
      * Image item type
@@ -107,6 +120,13 @@ private constructor(
      * Unlike [bbox], this method doesn't throw if the JSON field has an unexpected type.
      */
     @JsonProperty("bbox") @ExcludeMissing fun _bbox(): JsonField<List<BBox>> = bbox
+
+    /**
+     * Returns the raw JSON value of [description].
+     *
+     * Unlike [description], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("description") @ExcludeMissing fun _description(): JsonField<String> = description
 
     /**
      * Returns the raw JSON value of [type].
@@ -149,6 +169,7 @@ private constructor(
         private var md: JsonField<String>? = null
         private var url: JsonField<String>? = null
         private var bbox: JsonField<MutableList<BBox>>? = null
+        private var description: JsonField<String> = JsonMissing.of()
         private var type: JsonField<Type> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
@@ -158,6 +179,7 @@ private constructor(
             md = imageItem.md
             url = imageItem.url
             bbox = imageItem.bbox.map { it.toMutableList() }
+            description = imageItem.description
             type = imageItem.type
             additionalProperties = imageItem.additionalProperties.toMutableMap()
         }
@@ -223,6 +245,24 @@ private constructor(
                 }
         }
 
+        /**
+         * Agentic Max: a short generated description of the chart or diagram this image holds.
+         * Model-written, not printed on the page; absent when not generated
+         */
+        fun description(description: String?) = description(JsonField.ofNullable(description))
+
+        /** Alias for calling [Builder.description] with `description.orElse(null)`. */
+        fun description(description: Optional<String>) = description(description.getOrNull())
+
+        /**
+         * Sets [Builder.description] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.description] with a well-typed [String] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun description(description: JsonField<String>) = apply { this.description = description }
+
         /** Image item type */
         fun type(type: Type) = type(JsonField.of(type))
 
@@ -273,6 +313,7 @@ private constructor(
                 checkRequired("md", md),
                 checkRequired("url", url),
                 (bbox ?: JsonMissing.of()).map { it.toImmutable() },
+                description,
                 type,
                 additionalProperties.toMutableMap(),
             )
@@ -297,6 +338,7 @@ private constructor(
         md()
         url()
         bbox().ifPresent { it.forEach { it.validate() } }
+        description()
         type().ifPresent { it.validate() }
         validated = true
     }
@@ -320,6 +362,7 @@ private constructor(
             (if (md.asKnown().isPresent) 1 else 0) +
             (if (url.asKnown().isPresent) 1 else 0) +
             (bbox.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+            (if (description.asKnown().isPresent) 1 else 0) +
             (type.asKnown().getOrNull()?.validity() ?: 0)
 
     /** Image item type */
@@ -463,16 +506,17 @@ private constructor(
             md == other.md &&
             url == other.url &&
             bbox == other.bbox &&
+            description == other.description &&
             type == other.type &&
             additionalProperties == other.additionalProperties
     }
 
     private val hashCode: Int by lazy {
-        Objects.hash(caption, md, url, bbox, type, additionalProperties)
+        Objects.hash(caption, md, url, bbox, description, type, additionalProperties)
     }
 
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "ImageItem{caption=$caption, md=$md, url=$url, bbox=$bbox, type=$type, additionalProperties=$additionalProperties}"
+        "ImageItem{caption=$caption, md=$md, url=$url, bbox=$bbox, description=$description, type=$type, additionalProperties=$additionalProperties}"
 }

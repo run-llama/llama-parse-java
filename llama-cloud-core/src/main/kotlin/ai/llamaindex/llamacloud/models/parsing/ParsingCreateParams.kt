@@ -76,9 +76,9 @@ private constructor(
      *
      * Current `latest` by tier:
      * - `fast`: `2026-11-30`
-     * - `cost_effective`: `2026-12-01`
-     * - `agentic`: `2026-12-01`
-     * - `agentic_plus`: `2026-11-30`
+     * - `cost_effective`: `2026-12-07`
+     * - `agentic`: `2026-12-07`
+     * - `agentic_plus`: `2026-12-12`
      *
      * Full list: `GET /api/v2/parse/versions`.
      *
@@ -464,9 +464,9 @@ private constructor(
          *
          * Current `latest` by tier:
          * - `fast`: `2026-11-30`
-         * - `cost_effective`: `2026-12-01`
-         * - `agentic`: `2026-12-01`
-         * - `agentic_plus`: `2026-11-30`
+         * - `cost_effective`: `2026-12-07`
+         * - `agentic`: `2026-12-07`
+         * - `agentic_plus`: `2026-12-12`
          *
          * Full list: `GET /api/v2/parse/versions`.
          */
@@ -1081,9 +1081,9 @@ private constructor(
          *
          * Current `latest` by tier:
          * - `fast`: `2026-11-30`
-         * - `cost_effective`: `2026-12-01`
-         * - `agentic`: `2026-12-01`
-         * - `agentic_plus`: `2026-11-30`
+         * - `cost_effective`: `2026-12-07`
+         * - `agentic`: `2026-12-07`
+         * - `agentic_plus`: `2026-12-12`
          *
          * Full list: `GET /api/v2/parse/versions`.
          *
@@ -1515,9 +1515,9 @@ private constructor(
              *
              * Current `latest` by tier:
              * - `fast`: `2026-11-30`
-             * - `cost_effective`: `2026-12-01`
-             * - `agentic`: `2026-12-01`
-             * - `agentic_plus`: `2026-11-30`
+             * - `cost_effective`: `2026-12-07`
+             * - `agentic`: `2026-12-07`
+             * - `agentic_plus`: `2026-12-12`
              *
              * Full list: `GET /api/v2/parse/versions`.
              */
@@ -2216,9 +2216,9 @@ private constructor(
      *
      * Current `latest` by tier:
      * - `fast`: `2026-11-30`
-     * - `cost_effective`: `2026-12-01`
-     * - `agentic`: `2026-12-01`
-     * - `agentic_plus`: `2026-11-30`
+     * - `cost_effective`: `2026-12-07`
+     * - `agentic`: `2026-12-07`
+     * - `agentic_plus`: `2026-12-12`
      *
      * Full list: `GET /api/v2/parse/versions`.
      */
@@ -2238,7 +2238,9 @@ private constructor(
 
             @JvmField val LATEST = of("latest")
 
-            @JvmField val _2026_12_01 = of("2026-12-01")
+            @JvmField val _2026_12_12 = of("2026-12-12")
+
+            @JvmField val _2026_12_07 = of("2026-12-07")
 
             @JvmField val _2026_11_30 = of("2026-11-30")
 
@@ -2248,7 +2250,8 @@ private constructor(
         /** An enum containing [Version]'s known values. */
         enum class Known {
             LATEST,
-            _2026_12_01,
+            _2026_12_12,
+            _2026_12_07,
             _2026_11_30,
         }
 
@@ -2263,7 +2266,8 @@ private constructor(
          */
         enum class Value {
             LATEST,
-            _2026_12_01,
+            _2026_12_12,
+            _2026_12_07,
             _2026_11_30,
             /** An enum member indicating that [Version] was instantiated with an unknown value. */
             _UNKNOWN,
@@ -2279,7 +2283,8 @@ private constructor(
         fun value(): Value =
             when (this) {
                 LATEST -> Value.LATEST
-                _2026_12_01 -> Value._2026_12_01
+                _2026_12_12 -> Value._2026_12_12
+                _2026_12_07 -> Value._2026_12_07
                 _2026_11_30 -> Value._2026_11_30
                 else -> Value._UNKNOWN
             }
@@ -2296,7 +2301,8 @@ private constructor(
         fun known(): Known =
             when (this) {
                 LATEST -> Known.LATEST
-                _2026_12_01 -> Known._2026_12_01
+                _2026_12_12 -> Known._2026_12_12
+                _2026_12_07 -> Known._2026_12_07
                 _2026_11_30 -> Known._2026_11_30
                 else -> throw LlamaCloudInvalidDataException("Unknown Version: $value")
             }
@@ -3974,6 +3980,7 @@ private constructor(
         @JsonCreator(mode = JsonCreator.Mode.DISABLED)
         private constructor(
             private val detectSubTablesInSheets: JsonField<Boolean>,
+            private val extractCellStyles: JsonField<Boolean>,
             private val forceFormulaComputationInSheets: JsonField<Boolean>,
             private val includeHiddenSheets: JsonField<Boolean>,
             private val additionalProperties: MutableMap<String, JsonValue>,
@@ -3984,6 +3991,9 @@ private constructor(
                 @JsonProperty("detect_sub_tables_in_sheets")
                 @ExcludeMissing
                 detectSubTablesInSheets: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("extract_cell_styles")
+                @ExcludeMissing
+                extractCellStyles: JsonField<Boolean> = JsonMissing.of(),
                 @JsonProperty("force_formula_computation_in_sheets")
                 @ExcludeMissing
                 forceFormulaComputationInSheets: JsonField<Boolean> = JsonMissing.of(),
@@ -3992,6 +4002,7 @@ private constructor(
                 includeHiddenSheets: JsonField<Boolean> = JsonMissing.of(),
             ) : this(
                 detectSubTablesInSheets,
+                extractCellStyles,
                 forceFormulaComputationInSheets,
                 includeHiddenSheets,
                 mutableMapOf(),
@@ -4006,6 +4017,19 @@ private constructor(
              */
             fun detectSubTablesInSheets(): Optional<Boolean> =
                 detectSubTablesInSheets.getOptional("detect_sub_tables_in_sheets")
+
+            /**
+             * Keep cell styling from .xlsx, .xlsm and .xls sheets. Bold, italic, strikethrough and
+             * underline are marked in table cells: &lt;b&gt;, &lt;i&gt;, &lt;s&gt;, &lt;u&gt; in
+             * HTML tables, which also carry text and background colors as the cell's style, and **,
+             * *, ~~, &lt;u&gt; in Markdown tables. Every styled cell is also listed on table items
+             * as cell_styles
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun extractCellStyles(): Optional<Boolean> =
+                extractCellStyles.getOptional("extract_cell_styles")
 
             /**
              * Compute formula results instead of extracting formula text. Use when you need
@@ -4036,6 +4060,16 @@ private constructor(
             @JsonProperty("detect_sub_tables_in_sheets")
             @ExcludeMissing
             fun _detectSubTablesInSheets(): JsonField<Boolean> = detectSubTablesInSheets
+
+            /**
+             * Returns the raw JSON value of [extractCellStyles].
+             *
+             * Unlike [extractCellStyles], this method doesn't throw if the JSON field has an
+             * unexpected type.
+             */
+            @JsonProperty("extract_cell_styles")
+            @ExcludeMissing
+            fun _extractCellStyles(): JsonField<Boolean> = extractCellStyles
 
             /**
              * Returns the raw JSON value of [forceFormulaComputationInSheets].
@@ -4080,6 +4114,7 @@ private constructor(
             class Builder internal constructor() {
 
                 private var detectSubTablesInSheets: JsonField<Boolean> = JsonMissing.of()
+                private var extractCellStyles: JsonField<Boolean> = JsonMissing.of()
                 private var forceFormulaComputationInSheets: JsonField<Boolean> = JsonMissing.of()
                 private var includeHiddenSheets: JsonField<Boolean> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -4087,6 +4122,7 @@ private constructor(
                 @JvmSynthetic
                 internal fun from(spreadsheet: Spreadsheet) = apply {
                     detectSubTablesInSheets = spreadsheet.detectSubTablesInSheets
+                    extractCellStyles = spreadsheet.extractCellStyles
                     forceFormulaComputationInSheets = spreadsheet.forceFormulaComputationInSheets
                     includeHiddenSheets = spreadsheet.includeHiddenSheets
                     additionalProperties = spreadsheet.additionalProperties.toMutableMap()
@@ -4123,6 +4159,42 @@ private constructor(
                  */
                 fun detectSubTablesInSheets(detectSubTablesInSheets: JsonField<Boolean>) = apply {
                     this.detectSubTablesInSheets = detectSubTablesInSheets
+                }
+
+                /**
+                 * Keep cell styling from .xlsx, .xlsm and .xls sheets. Bold, italic, strikethrough
+                 * and underline are marked in table cells: &lt;b&gt;, &lt;i&gt;, &lt;s&gt;,
+                 * &lt;u&gt; in HTML tables, which also carry text and background colors as the
+                 * cell's style, and **, *, ~~, &lt;u&gt; in Markdown tables. Every styled cell is
+                 * also listed on table items as cell_styles
+                 */
+                fun extractCellStyles(extractCellStyles: Boolean?) =
+                    extractCellStyles(JsonField.ofNullable(extractCellStyles))
+
+                /**
+                 * Alias for [Builder.extractCellStyles].
+                 *
+                 * This unboxed primitive overload exists for backwards compatibility.
+                 */
+                fun extractCellStyles(extractCellStyles: Boolean) =
+                    extractCellStyles(extractCellStyles as Boolean?)
+
+                /**
+                 * Alias for calling [Builder.extractCellStyles] with
+                 * `extractCellStyles.orElse(null)`.
+                 */
+                fun extractCellStyles(extractCellStyles: Optional<Boolean>) =
+                    extractCellStyles(extractCellStyles.getOrNull())
+
+                /**
+                 * Sets [Builder.extractCellStyles] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.extractCellStyles] with a well-typed [Boolean]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun extractCellStyles(extractCellStyles: JsonField<Boolean>) = apply {
+                    this.extractCellStyles = extractCellStyles
                 }
 
                 /**
@@ -4224,6 +4296,7 @@ private constructor(
                 fun build(): Spreadsheet =
                     Spreadsheet(
                         detectSubTablesInSheets,
+                        extractCellStyles,
                         forceFormulaComputationInSheets,
                         includeHiddenSheets,
                         additionalProperties.toMutableMap(),
@@ -4248,6 +4321,7 @@ private constructor(
                 }
 
                 detectSubTablesInSheets()
+                extractCellStyles()
                 forceFormulaComputationInSheets()
                 includeHiddenSheets()
                 validated = true
@@ -4270,6 +4344,7 @@ private constructor(
             @JvmSynthetic
             internal fun validity(): Int =
                 (if (detectSubTablesInSheets.asKnown().isPresent) 1 else 0) +
+                    (if (extractCellStyles.asKnown().isPresent) 1 else 0) +
                     (if (forceFormulaComputationInSheets.asKnown().isPresent) 1 else 0) +
                     (if (includeHiddenSheets.asKnown().isPresent) 1 else 0)
 
@@ -4280,6 +4355,7 @@ private constructor(
 
                 return other is Spreadsheet &&
                     detectSubTablesInSheets == other.detectSubTablesInSheets &&
+                    extractCellStyles == other.extractCellStyles &&
                     forceFormulaComputationInSheets == other.forceFormulaComputationInSheets &&
                     includeHiddenSheets == other.includeHiddenSheets &&
                     additionalProperties == other.additionalProperties
@@ -4288,6 +4364,7 @@ private constructor(
             private val hashCode: Int by lazy {
                 Objects.hash(
                     detectSubTablesInSheets,
+                    extractCellStyles,
                     forceFormulaComputationInSheets,
                     includeHiddenSheets,
                     additionalProperties,
@@ -4297,7 +4374,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "Spreadsheet{detectSubTablesInSheets=$detectSubTablesInSheets, forceFormulaComputationInSheets=$forceFormulaComputationInSheets, includeHiddenSheets=$includeHiddenSheets, additionalProperties=$additionalProperties}"
+                "Spreadsheet{detectSubTablesInSheets=$detectSubTablesInSheets, extractCellStyles=$extractCellStyles, forceFormulaComputationInSheets=$forceFormulaComputationInSheets, includeHiddenSheets=$includeHiddenSheets, additionalProperties=$additionalProperties}"
         }
 
         override fun equals(other: Any?): Boolean {
@@ -11480,9 +11557,9 @@ private constructor(
                  *
                  * Current `latest` by tier:
                  * - `fast`: `2026-11-30`
-                 * - `cost_effective`: `2026-12-01`
-                 * - `agentic`: `2026-12-01`
-                 * - `agentic_plus`: `2026-11-30`
+                 * - `cost_effective`: `2026-12-07`
+                 * - `agentic`: `2026-12-07`
+                 * - `agentic_plus`: `2026-12-12`
                  *
                  * Full list: `GET /api/v2/parse/versions`.
                  *
@@ -11984,9 +12061,9 @@ private constructor(
                      *
                      * Current `latest` by tier:
                      * - `fast`: `2026-11-30`
-                     * - `cost_effective`: `2026-12-01`
-                     * - `agentic`: `2026-12-01`
-                     * - `agentic_plus`: `2026-11-30`
+                     * - `cost_effective`: `2026-12-07`
+                     * - `agentic`: `2026-12-07`
+                     * - `agentic_plus`: `2026-12-12`
                      *
                      * Full list: `GET /api/v2/parse/versions`.
                      */
@@ -13598,9 +13675,9 @@ private constructor(
                  *
                  * Current `latest` by tier:
                  * - `fast`: `2026-11-30`
-                 * - `cost_effective`: `2026-12-01`
-                 * - `agentic`: `2026-12-01`
-                 * - `agentic_plus`: `2026-11-30`
+                 * - `cost_effective`: `2026-12-07`
+                 * - `agentic`: `2026-12-07`
+                 * - `agentic_plus`: `2026-12-12`
                  *
                  * Full list: `GET /api/v2/parse/versions`.
                  */
@@ -13623,7 +13700,9 @@ private constructor(
 
                         @JvmField val LATEST = of("latest")
 
-                        @JvmField val _2026_12_01 = of("2026-12-01")
+                        @JvmField val _2026_12_12 = of("2026-12-12")
+
+                        @JvmField val _2026_12_07 = of("2026-12-07")
 
                         @JvmField val _2026_11_30 = of("2026-11-30")
 
@@ -13633,7 +13712,8 @@ private constructor(
                     /** An enum containing [Version]'s known values. */
                     enum class Known {
                         LATEST,
-                        _2026_12_01,
+                        _2026_12_12,
+                        _2026_12_07,
                         _2026_11_30,
                     }
 
@@ -13648,7 +13728,8 @@ private constructor(
                      */
                     enum class Value {
                         LATEST,
-                        _2026_12_01,
+                        _2026_12_12,
+                        _2026_12_07,
                         _2026_11_30,
                         /**
                          * An enum member indicating that [Version] was instantiated with an unknown
@@ -13667,7 +13748,8 @@ private constructor(
                     fun value(): Value =
                         when (this) {
                             LATEST -> Value.LATEST
-                            _2026_12_01 -> Value._2026_12_01
+                            _2026_12_12 -> Value._2026_12_12
+                            _2026_12_07 -> Value._2026_12_07
                             _2026_11_30 -> Value._2026_11_30
                             else -> Value._UNKNOWN
                         }
@@ -13684,7 +13766,8 @@ private constructor(
                     fun known(): Known =
                         when (this) {
                             LATEST -> Known.LATEST
-                            _2026_12_01 -> Known._2026_12_01
+                            _2026_12_12 -> Known._2026_12_12
+                            _2026_12_07 -> Known._2026_12_07
                             _2026_11_30 -> Known._2026_11_30
                             else -> throw LlamaCloudInvalidDataException("Unknown Version: $value")
                         }

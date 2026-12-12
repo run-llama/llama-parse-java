@@ -12,8 +12,6 @@ import ai.llamaindex.llamacloud.services.async.BetaServiceAsync
 import ai.llamaindex.llamacloud.services.async.BetaServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.ChatServiceAsync
 import ai.llamaindex.llamacloud.services.async.ChatServiceAsyncImpl
-import ai.llamaindex.llamacloud.services.async.ClassifierServiceAsync
-import ai.llamaindex.llamacloud.services.async.ClassifierServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.ClassifyServiceAsync
 import ai.llamaindex.llamacloud.services.async.ClassifyServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.ConfigurationServiceAsync
@@ -77,10 +75,6 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
 
     private val extract: ExtractServiceAsync by lazy {
         ExtractServiceAsyncImpl(clientOptionsWithUserAgent)
-    }
-
-    private val classifier: ClassifierServiceAsync by lazy {
-        ClassifierServiceAsyncImpl(clientOptionsWithUserAgent)
     }
 
     private val batches: BatchServiceAsync by lazy {
@@ -158,8 +152,6 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
 
     override fun extract(): ExtractServiceAsync = extract
 
-    override fun classifier(): ClassifierServiceAsync = classifier
-
     override fun batches(): BatchServiceAsync = batches
 
     override fun classify(): ClassifyServiceAsync = classify
@@ -211,10 +203,6 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
 
         private val extract: ExtractServiceAsync.WithRawResponse by lazy {
             ExtractServiceAsyncImpl.WithRawResponseImpl(clientOptions)
-        }
-
-        private val classifier: ClassifierServiceAsync.WithRawResponse by lazy {
-            ClassifierServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
 
         private val batches: BatchServiceAsync.WithRawResponse by lazy {
@@ -295,8 +283,6 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
         override fun parsing(): ParsingServiceAsync.WithRawResponse = parsing
 
         override fun extract(): ExtractServiceAsync.WithRawResponse = extract
-
-        override fun classifier(): ClassifierServiceAsync.WithRawResponse = classifier
 
         override fun batches(): BatchServiceAsync.WithRawResponse = batches
 

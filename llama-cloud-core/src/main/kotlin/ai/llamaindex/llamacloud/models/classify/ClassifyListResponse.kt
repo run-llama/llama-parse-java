@@ -211,9 +211,9 @@ private constructor(
     /**
      * Usage recorded against a classify job.
      *
-     * Classify bills through the parse job it runs on a file input, so that parse job's credits are
-     * the whole total. A job run on a parse job you created bills nothing of its own:
-     * ``parse_credits`` is null and ``credits`` is 0.
+     * A job on a file input totals the classification and the parse job Classify ran; ``credits``
+     * stays null until both are recorded. A job run on a parse job you created bills only the
+     * classification: ``parse_credits`` is null.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -616,9 +616,9 @@ private constructor(
         /**
          * Usage recorded against a classify job.
          *
-         * Classify bills through the parse job it runs on a file input, so that parse job's credits
-         * are the whole total. A job run on a parse job you created bills nothing of its own:
-         * ``parse_credits`` is null and ``credits`` is 0.
+         * A job on a file input totals the classification and the parse job Classify ran;
+         * ``credits`` stays null until both are recorded. A job run on a parse job you created
+         * bills only the classification: ``parse_credits`` is null.
          */
         fun usage(usage: Usage?) = usage(JsonField.ofNullable(usage))
 
@@ -1060,13 +1060,14 @@ private constructor(
     /**
      * Usage recorded against a classify job.
      *
-     * Classify bills through the parse job it runs on a file input, so that parse job's credits are
-     * the whole total. A job run on a parse job you created bills nothing of its own:
-     * ``parse_credits`` is null and ``credits`` is 0.
+     * A job on a file input totals the classification and the parse job Classify ran; ``credits``
+     * stays null until both are recorded. A job run on a parse job you created bills only the
+     * classification: ``parse_credits`` is null.
      */
     class Usage
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
+        private val classifyCredits: JsonField<Double>,
         private val credits: JsonField<Double>,
         private val parseCredits: JsonField<Double>,
         private val additionalProperties: MutableMap<String, JsonValue>,
@@ -1074,11 +1075,22 @@ private constructor(
 
         @JsonCreator
         private constructor(
+            @JsonProperty("classify_credits")
+            @ExcludeMissing
+            classifyCredits: JsonField<Double> = JsonMissing.of(),
             @JsonProperty("credits") @ExcludeMissing credits: JsonField<Double> = JsonMissing.of(),
             @JsonProperty("parse_credits")
             @ExcludeMissing
             parseCredits: JsonField<Double> = JsonMissing.of(),
-        ) : this(credits, parseCredits, mutableMapOf())
+        ) : this(classifyCredits, credits, parseCredits, mutableMapOf())
+
+        /**
+         * Credits billed for the classification itself. 0 when not charged; null until recorded.
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun classifyCredits(): Optional<Double> = classifyCredits.getOptional("classify_credits")
 
         /**
          * Total credits billed against this job. Null until billing has recorded it.
@@ -1095,6 +1107,16 @@ private constructor(
          *   the server responded with an unexpected value).
          */
         fun parseCredits(): Optional<Double> = parseCredits.getOptional("parse_credits")
+
+        /**
+         * Returns the raw JSON value of [classifyCredits].
+         *
+         * Unlike [classifyCredits], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("classify_credits")
+        @ExcludeMissing
+        fun _classifyCredits(): JsonField<Double> = classifyCredits
 
         /**
          * Returns the raw JSON value of [credits].
@@ -1134,15 +1156,47 @@ private constructor(
         /** A builder for [Usage]. */
         class Builder internal constructor() {
 
+            private var classifyCredits: JsonField<Double> = JsonMissing.of()
             private var credits: JsonField<Double> = JsonMissing.of()
             private var parseCredits: JsonField<Double> = JsonMissing.of()
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
             @JvmSynthetic
             internal fun from(usage: Usage) = apply {
+                classifyCredits = usage.classifyCredits
                 credits = usage.credits
                 parseCredits = usage.parseCredits
                 additionalProperties = usage.additionalProperties.toMutableMap()
+            }
+
+            /**
+             * Credits billed for the classification itself. 0 when not charged; null until
+             * recorded.
+             */
+            fun classifyCredits(classifyCredits: Double?) =
+                classifyCredits(JsonField.ofNullable(classifyCredits))
+
+            /**
+             * Alias for [Builder.classifyCredits].
+             *
+             * This unboxed primitive overload exists for backwards compatibility.
+             */
+            fun classifyCredits(classifyCredits: Double) =
+                classifyCredits(classifyCredits as Double?)
+
+            /** Alias for calling [Builder.classifyCredits] with `classifyCredits.orElse(null)`. */
+            fun classifyCredits(classifyCredits: Optional<Double>) =
+                classifyCredits(classifyCredits.getOrNull())
+
+            /**
+             * Sets [Builder.classifyCredits] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.classifyCredits] with a well-typed [Double] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun classifyCredits(classifyCredits: JsonField<Double>) = apply {
+                this.classifyCredits = classifyCredits
             }
 
             /** Total credits billed against this job. Null until billing has recorded it. */
@@ -1217,7 +1271,8 @@ private constructor(
              *
              * Further updates to this [Builder] will not mutate the returned instance.
              */
-            fun build(): Usage = Usage(credits, parseCredits, additionalProperties.toMutableMap())
+            fun build(): Usage =
+                Usage(classifyCredits, credits, parseCredits, additionalProperties.toMutableMap())
         }
 
         private var validated: Boolean = false
@@ -1236,6 +1291,7 @@ private constructor(
                 return@apply
             }
 
+            classifyCredits()
             credits()
             parseCredits()
             validated = true
@@ -1257,7 +1313,8 @@ private constructor(
          */
         @JvmSynthetic
         internal fun validity(): Int =
-            (if (credits.asKnown().isPresent) 1 else 0) +
+            (if (classifyCredits.asKnown().isPresent) 1 else 0) +
+                (if (credits.asKnown().isPresent) 1 else 0) +
                 (if (parseCredits.asKnown().isPresent) 1 else 0)
 
         override fun equals(other: Any?): Boolean {
@@ -1266,19 +1323,20 @@ private constructor(
             }
 
             return other is Usage &&
+                classifyCredits == other.classifyCredits &&
                 credits == other.credits &&
                 parseCredits == other.parseCredits &&
                 additionalProperties == other.additionalProperties
         }
 
         private val hashCode: Int by lazy {
-            Objects.hash(credits, parseCredits, additionalProperties)
+            Objects.hash(classifyCredits, credits, parseCredits, additionalProperties)
         }
 
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Usage{credits=$credits, parseCredits=$parseCredits, additionalProperties=$additionalProperties}"
+            "Usage{classifyCredits=$classifyCredits, credits=$credits, parseCredits=$parseCredits, additionalProperties=$additionalProperties}"
     }
 
     override fun equals(other: Any?): Boolean {
