@@ -604,7 +604,8 @@ private constructor(
             extractionMode.getOptional("extraction_mode")
 
         /**
-         * The extraction target specified.
+         * Deprecated. Define repeating items as an array in data_schema instead of using PER_PAGE
+         * or PER_TABLE_ROW.
          *
          * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -1006,7 +1007,10 @@ private constructor(
                 this.extractionMode = extractionMode
             }
 
-            /** The extraction target specified. */
+            /**
+             * Deprecated. Define repeating items as an array in data_schema instead of using
+             * PER_PAGE or PER_TABLE_ROW.
+             */
             fun extractionTarget(extractionTarget: ExtractionTarget) =
                 extractionTarget(JsonField.of(extractionTarget))
 
@@ -1785,7 +1789,10 @@ private constructor(
             override fun toString() = value.toString()
         }
 
-        /** The extraction target specified. */
+        /**
+         * Deprecated. Define repeating items as an array in data_schema instead of using PER_PAGE
+         * or PER_TABLE_ROW.
+         */
         class ExtractionTarget
         @JsonCreator
         private constructor(private val value: JsonField<String>) : Enum {

@@ -176,9 +176,8 @@ private constructor(
     fun effort(): Optional<Effort> = effort.getOptional("effort")
 
     /**
-     * Deprecated. Applies only to Agentic and Cost Effective versions 2.0 or earlier. Granularity
-     * of extraction: per_doc returns one object per document, per_page returns one object per page,
-     * per_table_row returns one object per table row. Agentic Plus supports per_doc only.
+     * Deprecated. Define repeating items as an array in data_schema instead of using per_page or
+     * per_table_row.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -587,10 +586,8 @@ private constructor(
         fun effort(effort: JsonField<Effort>) = apply { this.effort = effort }
 
         /**
-         * Deprecated. Applies only to Agentic and Cost Effective versions 2.0 or earlier.
-         * Granularity of extraction: per_doc returns one object per document, per_page returns one
-         * object per page, per_table_row returns one object per table row. Agentic Plus supports
-         * per_doc only.
+         * Deprecated. Define repeating items as an array in data_schema instead of using per_page
+         * or per_table_row.
          */
         fun extractionTarget(extractionTarget: ExtractionTarget) =
             extractionTarget(JsonField.of(extractionTarget))
@@ -1157,9 +1154,8 @@ private constructor(
     }
 
     /**
-     * Deprecated. Applies only to Agentic and Cost Effective versions 2.0 or earlier. Granularity
-     * of extraction: per_doc returns one object per document, per_page returns one object per page,
-     * per_table_row returns one object per table row. Agentic Plus supports per_doc only.
+     * Deprecated. Define repeating items as an array in data_schema instead of using per_page or
+     * per_table_row.
      */
     class ExtractionTarget @JsonCreator private constructor(private val value: JsonField<String>) :
         Enum {

@@ -183,8 +183,8 @@ private constructor(
         extractMetadata.getOptional("extract_metadata")
 
     /**
-     * Extracted data conforming to the data_schema. Returns a single object for per_doc, or an
-     * array for per_page / per_table_row.
+     * Extracted data conforming to the data_schema. Returns a single object by default, or an array
+     * for deprecated per_page / per_table_row targets.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -533,8 +533,8 @@ private constructor(
         }
 
         /**
-         * Extracted data conforming to the data_schema. Returns a single object for per_doc, or an
-         * array for per_page / per_table_row.
+         * Extracted data conforming to the data_schema. Returns a single object by default, or an
+         * array for deprecated per_page / per_table_row targets.
          */
         fun extractResult(extractResult: ExtractResult?) =
             extractResult(JsonField.ofNullable(extractResult))
@@ -719,8 +719,8 @@ private constructor(
             (usage.asKnown().getOrNull()?.validity() ?: 0)
 
     /**
-     * Extracted data conforming to the data_schema. Returns a single object for per_doc, or an
-     * array for per_page / per_table_row.
+     * Extracted data conforming to the data_schema. Returns a single object by default, or an array
+     * for deprecated per_page / per_table_row targets.
      */
     @JsonDeserialize(using = ExtractResult.Deserializer::class)
     @JsonSerialize(using = ExtractResult.Serializer::class)
