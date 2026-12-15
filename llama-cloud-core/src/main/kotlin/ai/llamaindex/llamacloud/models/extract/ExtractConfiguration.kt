@@ -31,6 +31,7 @@ private constructor(
     private val disableCache: JsonField<Boolean>,
     private val effort: JsonField<Effort>,
     private val extractionTarget: JsonField<ExtractionTarget>,
+    private val maxCreditsPerPage: JsonField<Long>,
     private val maxPages: JsonField<Long>,
     private val parseConfigId: JsonField<String>,
     private val parseTier: JsonField<ParseTier>,
@@ -64,6 +65,9 @@ private constructor(
         @JsonProperty("extraction_target")
         @ExcludeMissing
         extractionTarget: JsonField<ExtractionTarget> = JsonMissing.of(),
+        @JsonProperty("max_credits_per_page")
+        @ExcludeMissing
+        maxCreditsPerPage: JsonField<Long> = JsonMissing.of(),
         @JsonProperty("max_pages") @ExcludeMissing maxPages: JsonField<Long> = JsonMissing.of(),
         @JsonProperty("parse_config_id")
         @ExcludeMissing
@@ -93,6 +97,7 @@ private constructor(
         disableCache,
         effort,
         extractionTarget,
+        maxCreditsPerPage,
         maxPages,
         parseConfigId,
         parseTier,
@@ -168,6 +173,15 @@ private constructor(
      */
     fun extractionTarget(): Optional<ExtractionTarget> =
         extractionTarget.getOptional("extraction_target")
+
+    /**
+     * The most Extract credits a Max effort job may bill per page, page price included. Requires
+     * effort 'max' on agentic_plus.
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun maxCreditsPerPage(): Optional<Long> = maxCreditsPerPage.getOptional("max_credits_per_page")
 
     /**
      * Maximum number of pages to process. Omit for no limit.
@@ -316,6 +330,16 @@ private constructor(
     fun _extractionTarget(): JsonField<ExtractionTarget> = extractionTarget
 
     /**
+     * Returns the raw JSON value of [maxCreditsPerPage].
+     *
+     * Unlike [maxCreditsPerPage], this method doesn't throw if the JSON field has an unexpected
+     * type.
+     */
+    @JsonProperty("max_credits_per_page")
+    @ExcludeMissing
+    fun _maxCreditsPerPage(): JsonField<Long> = maxCreditsPerPage
+
+    /**
      * Returns the raw JSON value of [maxPages].
      *
      * Unlike [maxPages], this method doesn't throw if the JSON field has an unexpected type.
@@ -423,6 +447,7 @@ private constructor(
         private var disableCache: JsonField<Boolean> = JsonMissing.of()
         private var effort: JsonField<Effort> = JsonMissing.of()
         private var extractionTarget: JsonField<ExtractionTarget> = JsonMissing.of()
+        private var maxCreditsPerPage: JsonField<Long> = JsonMissing.of()
         private var maxPages: JsonField<Long> = JsonMissing.of()
         private var parseConfigId: JsonField<String> = JsonMissing.of()
         private var parseTier: JsonField<ParseTier> = JsonMissing.of()
@@ -443,6 +468,7 @@ private constructor(
             disableCache = extractConfiguration.disableCache
             effort = extractConfiguration.effort
             extractionTarget = extractConfiguration.extractionTarget
+            maxCreditsPerPage = extractConfiguration.maxCreditsPerPage
             maxPages = extractConfiguration.maxPages
             parseConfigId = extractConfiguration.parseConfigId
             parseTier = extractConfiguration.parseTier
@@ -569,6 +595,36 @@ private constructor(
          */
         fun extractionTarget(extractionTarget: JsonField<ExtractionTarget>) = apply {
             this.extractionTarget = extractionTarget
+        }
+
+        /**
+         * The most Extract credits a Max effort job may bill per page, page price included.
+         * Requires effort 'max' on agentic_plus.
+         */
+        fun maxCreditsPerPage(maxCreditsPerPage: Long?) =
+            maxCreditsPerPage(JsonField.ofNullable(maxCreditsPerPage))
+
+        /**
+         * Alias for [Builder.maxCreditsPerPage].
+         *
+         * This unboxed primitive overload exists for backwards compatibility.
+         */
+        fun maxCreditsPerPage(maxCreditsPerPage: Long) =
+            maxCreditsPerPage(maxCreditsPerPage as Long?)
+
+        /** Alias for calling [Builder.maxCreditsPerPage] with `maxCreditsPerPage.orElse(null)`. */
+        fun maxCreditsPerPage(maxCreditsPerPage: Optional<Long>) =
+            maxCreditsPerPage(maxCreditsPerPage.getOrNull())
+
+        /**
+         * Sets [Builder.maxCreditsPerPage] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.maxCreditsPerPage] with a well-typed [Long] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun maxCreditsPerPage(maxCreditsPerPage: JsonField<Long>) = apply {
+            this.maxCreditsPerPage = maxCreditsPerPage
         }
 
         /** Maximum number of pages to process. Omit for no limit. */
@@ -788,6 +844,7 @@ private constructor(
                 disableCache,
                 effort,
                 extractionTarget,
+                maxCreditsPerPage,
                 maxPages,
                 parseConfigId,
                 parseTier,
@@ -823,6 +880,7 @@ private constructor(
         disableCache()
         effort().ifPresent { it.validate() }
         extractionTarget().ifPresent { it.validate() }
+        maxCreditsPerPage()
         maxPages()
         parseConfigId()
         parseTier().ifPresent { it.validate() }
@@ -857,6 +915,7 @@ private constructor(
             (if (disableCache.asKnown().isPresent) 1 else 0) +
             (effort.asKnown().getOrNull()?.validity() ?: 0) +
             (extractionTarget.asKnown().getOrNull()?.validity() ?: 0) +
+            (if (maxCreditsPerPage.asKnown().isPresent) 1 else 0) +
             (if (maxPages.asKnown().isPresent) 1 else 0) +
             (if (parseConfigId.asKnown().isPresent) 1 else 0) +
             (parseTier.asKnown().getOrNull()?.validity() ?: 0) +
@@ -1584,6 +1643,7 @@ private constructor(
             disableCache == other.disableCache &&
             effort == other.effort &&
             extractionTarget == other.extractionTarget &&
+            maxCreditsPerPage == other.maxCreditsPerPage &&
             maxPages == other.maxPages &&
             parseConfigId == other.parseConfigId &&
             parseTier == other.parseTier &&
@@ -1605,6 +1665,7 @@ private constructor(
             disableCache,
             effort,
             extractionTarget,
+            maxCreditsPerPage,
             maxPages,
             parseConfigId,
             parseTier,
@@ -1621,5 +1682,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "ExtractConfiguration{dataSchema=$dataSchema, advancedCitations=$advancedCitations, citeSources=$citeSources, confidenceScores=$confidenceScores, disableCache=$disableCache, effort=$effort, extractionTarget=$extractionTarget, maxPages=$maxPages, parseConfigId=$parseConfigId, parseTier=$parseTier, sheetNames=$sheetNames, spreadsheetMode=$spreadsheetMode, systemPrompt=$systemPrompt, targetPages=$targetPages, tier=$tier, version=$version, additionalProperties=$additionalProperties}"
+        "ExtractConfiguration{dataSchema=$dataSchema, advancedCitations=$advancedCitations, citeSources=$citeSources, confidenceScores=$confidenceScores, disableCache=$disableCache, effort=$effort, extractionTarget=$extractionTarget, maxCreditsPerPage=$maxCreditsPerPage, maxPages=$maxPages, parseConfigId=$parseConfigId, parseTier=$parseTier, sheetNames=$sheetNames, spreadsheetMode=$spreadsheetMode, systemPrompt=$systemPrompt, targetPages=$targetPages, tier=$tier, version=$version, additionalProperties=$additionalProperties}"
 }
