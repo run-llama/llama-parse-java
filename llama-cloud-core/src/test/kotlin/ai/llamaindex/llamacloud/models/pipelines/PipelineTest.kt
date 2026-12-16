@@ -77,6 +77,12 @@ internal class PipelineTest {
                         .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .build()
                 )
+                .deletionStatus(
+                    Pipeline.DeletionStatus.builder()
+                        .state(Pipeline.DeletionStatus.State.DELETING)
+                        .reason(Pipeline.DeletionStatus.Reason.STORE_ACCESS)
+                        .build()
+                )
                 .embeddingModelConfig(
                     Pipeline.EmbeddingModelConfig.builder()
                         .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -400,6 +406,13 @@ internal class PipelineTest {
                     .sinkType(DataSink.SinkType.ASTRA_DB)
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                    .build()
+            )
+        assertThat(pipeline.deletionStatus())
+            .contains(
+                Pipeline.DeletionStatus.builder()
+                    .state(Pipeline.DeletionStatus.State.DELETING)
+                    .reason(Pipeline.DeletionStatus.Reason.STORE_ACCESS)
                     .build()
             )
         assertThat(pipeline.embeddingModelConfig())
@@ -727,6 +740,12 @@ internal class PipelineTest {
                         .sinkType(DataSink.SinkType.ASTRA_DB)
                         .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                        .build()
+                )
+                .deletionStatus(
+                    Pipeline.DeletionStatus.builder()
+                        .state(Pipeline.DeletionStatus.State.DELETING)
+                        .reason(Pipeline.DeletionStatus.Reason.STORE_ACCESS)
                         .build()
                 )
                 .embeddingModelConfig(
