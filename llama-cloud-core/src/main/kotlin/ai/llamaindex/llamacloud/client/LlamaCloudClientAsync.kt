@@ -15,11 +15,13 @@ import ai.llamaindex.llamacloud.services.async.ExtractServiceAsync
 import ai.llamaindex.llamacloud.services.async.ExtractionAgentServiceAsync
 import ai.llamaindex.llamacloud.services.async.FileServiceAsync
 import ai.llamaindex.llamacloud.services.async.IndexServiceAsync
+import ai.llamaindex.llamacloud.services.async.OrganizationServiceAsync
 import ai.llamaindex.llamacloud.services.async.ParsingServiceAsync
 import ai.llamaindex.llamacloud.services.async.PipelineServiceAsync
 import ai.llamaindex.llamacloud.services.async.ProjectServiceAsync
 import ai.llamaindex.llamacloud.services.async.RetrievalServiceAsync
 import ai.llamaindex.llamacloud.services.async.RetrieverServiceAsync
+import ai.llamaindex.llamacloud.services.async.RoleServiceAsync
 import ai.llamaindex.llamacloud.services.async.SplitServiceAsync
 import ai.llamaindex.llamacloud.services.async.V2ProjectServiceAsync
 import ai.llamaindex.llamacloud.services.async.WebhookConfigServiceAsync
@@ -80,6 +82,10 @@ interface LlamaCloudClientAsync {
     fun projects(): ProjectServiceAsync
 
     fun v2Projects(): V2ProjectServiceAsync
+
+    fun organizations(): OrganizationServiceAsync
+
+    fun roles(): RoleServiceAsync
 
     fun dataSinks(): DataSinkServiceAsync
 
@@ -147,6 +153,10 @@ interface LlamaCloudClientAsync {
         fun projects(): ProjectServiceAsync.WithRawResponse
 
         fun v2Projects(): V2ProjectServiceAsync.WithRawResponse
+
+        fun organizations(): OrganizationServiceAsync.WithRawResponse
+
+        fun roles(): RoleServiceAsync.WithRawResponse
 
         fun dataSinks(): DataSinkServiceAsync.WithRawResponse
 

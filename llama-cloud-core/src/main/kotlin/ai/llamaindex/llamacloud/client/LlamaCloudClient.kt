@@ -15,11 +15,13 @@ import ai.llamaindex.llamacloud.services.blocking.ExtractService
 import ai.llamaindex.llamacloud.services.blocking.ExtractionAgentService
 import ai.llamaindex.llamacloud.services.blocking.FileService
 import ai.llamaindex.llamacloud.services.blocking.IndexService
+import ai.llamaindex.llamacloud.services.blocking.OrganizationService
 import ai.llamaindex.llamacloud.services.blocking.ParsingService
 import ai.llamaindex.llamacloud.services.blocking.PipelineService
 import ai.llamaindex.llamacloud.services.blocking.ProjectService
 import ai.llamaindex.llamacloud.services.blocking.RetrievalService
 import ai.llamaindex.llamacloud.services.blocking.RetrieverService
+import ai.llamaindex.llamacloud.services.blocking.RoleService
 import ai.llamaindex.llamacloud.services.blocking.SplitService
 import ai.llamaindex.llamacloud.services.blocking.V2ProjectService
 import ai.llamaindex.llamacloud.services.blocking.WebhookConfigService
@@ -80,6 +82,10 @@ interface LlamaCloudClient {
     fun projects(): ProjectService
 
     fun v2Projects(): V2ProjectService
+
+    fun organizations(): OrganizationService
+
+    fun roles(): RoleService
 
     fun dataSinks(): DataSinkService
 
@@ -143,6 +149,10 @@ interface LlamaCloudClient {
         fun projects(): ProjectService.WithRawResponse
 
         fun v2Projects(): V2ProjectService.WithRawResponse
+
+        fun organizations(): OrganizationService.WithRawResponse
+
+        fun roles(): RoleService.WithRawResponse
 
         fun dataSinks(): DataSinkService.WithRawResponse
 

@@ -60,6 +60,8 @@ internal class ProGuardCompatibilityTest {
         assertThat(client.webhookConfigs()).isNotNull()
         assertThat(client.projects()).isNotNull()
         assertThat(client.v2Projects()).isNotNull()
+        assertThat(client.organizations()).isNotNull()
+        assertThat(client.roles()).isNotNull()
         assertThat(client.dataSinks()).isNotNull()
         assertThat(client.extractionAgents()).isNotNull()
         assertThat(client.dataSources()).isNotNull()

@@ -28,6 +28,8 @@ import ai.llamaindex.llamacloud.services.async.FileServiceAsync
 import ai.llamaindex.llamacloud.services.async.FileServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.IndexServiceAsync
 import ai.llamaindex.llamacloud.services.async.IndexServiceAsyncImpl
+import ai.llamaindex.llamacloud.services.async.OrganizationServiceAsync
+import ai.llamaindex.llamacloud.services.async.OrganizationServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.ParsingServiceAsync
 import ai.llamaindex.llamacloud.services.async.ParsingServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.PipelineServiceAsync
@@ -38,6 +40,8 @@ import ai.llamaindex.llamacloud.services.async.RetrievalServiceAsync
 import ai.llamaindex.llamacloud.services.async.RetrievalServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.RetrieverServiceAsync
 import ai.llamaindex.llamacloud.services.async.RetrieverServiceAsyncImpl
+import ai.llamaindex.llamacloud.services.async.RoleServiceAsync
+import ai.llamaindex.llamacloud.services.async.RoleServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.SplitServiceAsync
 import ai.llamaindex.llamacloud.services.async.SplitServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.V2ProjectServiceAsync
@@ -100,6 +104,12 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
     private val v2Projects: V2ProjectServiceAsync by lazy {
         V2ProjectServiceAsyncImpl(clientOptionsWithUserAgent)
     }
+
+    private val organizations: OrganizationServiceAsync by lazy {
+        OrganizationServiceAsyncImpl(clientOptionsWithUserAgent)
+    }
+
+    private val roles: RoleServiceAsync by lazy { RoleServiceAsyncImpl(clientOptionsWithUserAgent) }
 
     private val dataSinks: DataSinkServiceAsync by lazy {
         DataSinkServiceAsyncImpl(clientOptionsWithUserAgent)
@@ -164,6 +174,10 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
 
     override fun v2Projects(): V2ProjectServiceAsync = v2Projects
 
+    override fun organizations(): OrganizationServiceAsync = organizations
+
+    override fun roles(): RoleServiceAsync = roles
+
     override fun dataSinks(): DataSinkServiceAsync = dataSinks
 
     override fun extractionAgents(): ExtractionAgentServiceAsync = extractionAgents
@@ -227,6 +241,14 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
 
         private val v2Projects: V2ProjectServiceAsync.WithRawResponse by lazy {
             V2ProjectServiceAsyncImpl.WithRawResponseImpl(clientOptions)
+        }
+
+        private val organizations: OrganizationServiceAsync.WithRawResponse by lazy {
+            OrganizationServiceAsyncImpl.WithRawResponseImpl(clientOptions)
+        }
+
+        private val roles: RoleServiceAsync.WithRawResponse by lazy {
+            RoleServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
 
         private val dataSinks: DataSinkServiceAsync.WithRawResponse by lazy {
@@ -295,6 +317,10 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
         override fun projects(): ProjectServiceAsync.WithRawResponse = projects
 
         override fun v2Projects(): V2ProjectServiceAsync.WithRawResponse = v2Projects
+
+        override fun organizations(): OrganizationServiceAsync.WithRawResponse = organizations
+
+        override fun roles(): RoleServiceAsync.WithRawResponse = roles
 
         override fun dataSinks(): DataSinkServiceAsync.WithRawResponse = dataSinks
 
