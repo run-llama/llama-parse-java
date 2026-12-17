@@ -5,6 +5,7 @@ package ai.llamaindex.llamacloud.models.classify
 import ai.llamaindex.llamacloud.core.jsonMapper
 import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
 import java.time.OffsetDateTime
+import kotlin.jvm.optionals.getOrNull
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -61,6 +62,13 @@ internal class ClassifyCancelResponseTest {
                         .parseCredits(3.0)
                         .build()
                 )
+                .addWarning(
+                    ClassifyCancelResponse.Warning.builder()
+                        .code(ClassifyCancelResponse.Warning.Code.CATCH_ALL_RULE)
+                        .message("message")
+                        .addRuleType("string")
+                        .build()
+                )
                 .build()
 
         assertThat(classifyCancelResponse.id()).isEqualTo("id")
@@ -115,6 +123,14 @@ internal class ClassifyCancelResponseTest {
                     .parseCredits(3.0)
                     .build()
             )
+        assertThat(classifyCancelResponse.warnings().getOrNull())
+            .containsExactly(
+                ClassifyCancelResponse.Warning.builder()
+                    .code(ClassifyCancelResponse.Warning.Code.CATCH_ALL_RULE)
+                    .message("message")
+                    .addRuleType("string")
+                    .build()
+            )
     }
 
     @Test
@@ -167,6 +183,13 @@ internal class ClassifyCancelResponseTest {
                         .classifyCredits(3.0)
                         .credits(30.0)
                         .parseCredits(3.0)
+                        .build()
+                )
+                .addWarning(
+                    ClassifyCancelResponse.Warning.builder()
+                        .code(ClassifyCancelResponse.Warning.Code.CATCH_ALL_RULE)
+                        .message("message")
+                        .addRuleType("string")
                         .build()
                 )
                 .build()
