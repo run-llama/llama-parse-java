@@ -139,7 +139,12 @@ interface ConfigurationService {
     fun list(requestOptions: RequestOptions): ConfigurationListPage =
         list(ConfigurationListParams.none(), requestOptions)
 
-    /** Delete a product configuration. */
+    /**
+     * Delete a product configuration.
+     *
+     * Returns 409 and deletes nothing while the configuration is in use; the response lists what
+     * uses it.
+     */
     fun delete(configId: String) = delete(configId, ConfigurationDeleteParams.none())
 
     /** @see delete */

@@ -57,6 +57,7 @@ internal class ParseV2ParametersTest {
                         .spreadsheet(
                             ParseV2Parameters.InputOptions.Spreadsheet.builder()
                                 .detectSubTablesInSheets(true)
+                                .extractCellStyles(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
                                 .build()
@@ -82,6 +83,8 @@ internal class ParseV2ParametersTest {
                                 .annotateLineNumbers(true)
                                 .annotateLinks(true)
                                 .annotateRevisions(true)
+                                .chartsAsImages(true)
+                                .diagramsAsImages(true)
                                 .inlineImages(true)
                                 .tables(
                                     ParseV2Parameters.OutputOptions.Markdown.Tables.builder()
@@ -356,6 +359,7 @@ internal class ParseV2ParametersTest {
                     .spreadsheet(
                         ParseV2Parameters.InputOptions.Spreadsheet.builder()
                             .detectSubTablesInSheets(true)
+                            .extractCellStyles(true)
                             .forceFormulaComputationInSheets(true)
                             .includeHiddenSheets(true)
                             .build()
@@ -382,6 +386,8 @@ internal class ParseV2ParametersTest {
                             .annotateLineNumbers(true)
                             .annotateLinks(true)
                             .annotateRevisions(true)
+                            .chartsAsImages(true)
+                            .diagramsAsImages(true)
                             .inlineImages(true)
                             .tables(
                                 ParseV2Parameters.OutputOptions.Markdown.Tables.builder()
@@ -655,6 +661,7 @@ internal class ParseV2ParametersTest {
                         .spreadsheet(
                             ParseV2Parameters.InputOptions.Spreadsheet.builder()
                                 .detectSubTablesInSheets(true)
+                                .extractCellStyles(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
                                 .build()
@@ -680,6 +687,8 @@ internal class ParseV2ParametersTest {
                                 .annotateLineNumbers(true)
                                 .annotateLinks(true)
                                 .annotateRevisions(true)
+                                .chartsAsImages(true)
+                                .diagramsAsImages(true)
                                 .inlineImages(true)
                                 .tables(
                                     ParseV2Parameters.OutputOptions.Markdown.Tables.builder()

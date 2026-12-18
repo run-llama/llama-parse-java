@@ -393,6 +393,12 @@ private constructor(
 
         companion object {
 
+            @JvmField val _2026_12_15 = of("2026-12-15")
+
+            @JvmField val _2026_12_10 = of("2026-12-10")
+
+            @JvmField val _2026_12_07 = of("2026-12-07")
+
             @JvmField val _2026_12_01 = of("2026-12-01")
 
             @JvmField val _2026_11_30 = of("2026-11-30")
@@ -512,6 +518,9 @@ private constructor(
 
         /** An enum containing [Agentic]'s known values. */
         enum class Known {
+            _2026_12_15,
+            _2026_12_10,
+            _2026_12_07,
             _2026_12_01,
             _2026_11_30,
             _2026_11_22,
@@ -581,6 +590,9 @@ private constructor(
          * - It was constructed with an arbitrary value using the [of] method.
          */
         enum class Value {
+            _2026_12_15,
+            _2026_12_10,
+            _2026_12_07,
             _2026_12_01,
             _2026_11_30,
             _2026_11_22,
@@ -651,6 +663,9 @@ private constructor(
          */
         fun value(): Value =
             when (this) {
+                _2026_12_15 -> Value._2026_12_15
+                _2026_12_10 -> Value._2026_12_10
+                _2026_12_07 -> Value._2026_12_07
                 _2026_12_01 -> Value._2026_12_01
                 _2026_11_30 -> Value._2026_11_30
                 _2026_11_22 -> Value._2026_11_22
@@ -722,6 +737,9 @@ private constructor(
          */
         fun known(): Known =
             when (this) {
+                _2026_12_15 -> Known._2026_12_15
+                _2026_12_10 -> Known._2026_12_10
+                _2026_12_07 -> Known._2026_12_07
                 _2026_12_01 -> Known._2026_12_01
                 _2026_11_30 -> Known._2026_11_30
                 _2026_11_22 -> Known._2026_11_22
@@ -860,6 +878,12 @@ private constructor(
 
         companion object {
 
+            @JvmField val _2026_12_14 = of("2026-12-14")
+
+            @JvmField val _2026_12_12 = of("2026-12-12")
+
+            @JvmField val _2026_12_11 = of("2026-12-11")
+
             @JvmField val _2026_11_30 = of("2026-11-30")
 
             @JvmField val _2026_11_27 = of("2026-11-27")
@@ -979,6 +1003,9 @@ private constructor(
 
         /** An enum containing [AgenticPlus]'s known values. */
         enum class Known {
+            _2026_12_14,
+            _2026_12_12,
+            _2026_12_11,
             _2026_11_30,
             _2026_11_27,
             _2026_11_26,
@@ -1048,6 +1075,9 @@ private constructor(
          * - It was constructed with an arbitrary value using the [of] method.
          */
         enum class Value {
+            _2026_12_14,
+            _2026_12_12,
+            _2026_12_11,
             _2026_11_30,
             _2026_11_27,
             _2026_11_26,
@@ -1120,6 +1150,9 @@ private constructor(
          */
         fun value(): Value =
             when (this) {
+                _2026_12_14 -> Value._2026_12_14
+                _2026_12_12 -> Value._2026_12_12
+                _2026_12_11 -> Value._2026_12_11
                 _2026_11_30 -> Value._2026_11_30
                 _2026_11_27 -> Value._2026_11_27
                 _2026_11_26 -> Value._2026_11_26
@@ -1191,6 +1224,9 @@ private constructor(
          */
         fun known(): Known =
             when (this) {
+                _2026_12_14 -> Known._2026_12_14
+                _2026_12_12 -> Known._2026_12_12
+                _2026_12_11 -> Known._2026_12_11
                 _2026_11_30 -> Known._2026_11_30
                 _2026_11_27 -> Known._2026_11_27
                 _2026_11_26 -> Known._2026_11_26
@@ -1329,6 +1365,12 @@ private constructor(
 
         companion object {
 
+            @JvmField val _2026_12_15 = of("2026-12-15")
+
+            @JvmField val _2026_12_10 = of("2026-12-10")
+
+            @JvmField val _2026_12_07 = of("2026-12-07")
+
             @JvmField val _2026_12_01 = of("2026-12-01")
 
             @JvmField val _2026_11_30 = of("2026-11-30")
@@ -1380,6 +1422,9 @@ private constructor(
 
         /** An enum containing [CostEffective]'s known values. */
         enum class Known {
+            _2026_12_15,
+            _2026_12_10,
+            _2026_12_07,
             _2026_12_01,
             _2026_11_30,
             _2026_11_24,
@@ -1415,6 +1460,9 @@ private constructor(
          * - It was constructed with an arbitrary value using the [of] method.
          */
         enum class Value {
+            _2026_12_15,
+            _2026_12_10,
+            _2026_12_07,
             _2026_12_01,
             _2026_11_30,
             _2026_11_24,
@@ -1454,6 +1502,9 @@ private constructor(
          */
         fun value(): Value =
             when (this) {
+                _2026_12_15 -> Value._2026_12_15
+                _2026_12_10 -> Value._2026_12_10
+                _2026_12_07 -> Value._2026_12_07
                 _2026_12_01 -> Value._2026_12_01
                 _2026_11_30 -> Value._2026_11_30
                 _2026_11_24 -> Value._2026_11_24
@@ -1491,6 +1542,9 @@ private constructor(
          */
         fun known(): Known =
             when (this) {
+                _2026_12_15 -> Known._2026_12_15
+                _2026_12_10 -> Known._2026_12_10
+                _2026_12_07 -> Known._2026_12_07
                 _2026_12_01 -> Known._2026_12_01
                 _2026_11_30 -> Known._2026_11_30
                 _2026_11_24 -> Known._2026_11_24

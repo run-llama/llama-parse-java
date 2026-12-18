@@ -22,8 +22,8 @@ private constructor(
 ) : Params {
 
     /**
-     * Return `total_size`, a count of every row matching the filter. It is a second query on every
-     * page, so it is off unless asked for.
+     * Include `total_size`, the count of matching items. Adds latency, so leave it off unless you
+     * need it.
      */
     fun includeTotal(): Optional<Boolean> = Optional.ofNullable(includeTotal)
 
@@ -81,8 +81,8 @@ private constructor(
             }
 
         /**
-         * Return `total_size`, a count of every row matching the filter. It is a second query on
-         * every page, so it is off unless asked for.
+         * Include `total_size`, the count of matching items. Adds latency, so leave it off unless
+         * you need it.
          */
         fun includeTotal(includeTotal: Boolean?) = apply { this.includeTotal = includeTotal }
 

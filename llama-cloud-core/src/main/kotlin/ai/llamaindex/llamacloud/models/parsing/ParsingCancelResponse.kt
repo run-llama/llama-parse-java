@@ -28,6 +28,7 @@ private constructor(
     private val projectId: JsonField<String>,
     private val status: JsonField<Status>,
     private val createdAt: JsonField<OffsetDateTime>,
+    private val errorCode: JsonField<ErrorCode>,
     private val errorMessage: JsonField<String>,
     private val name: JsonField<String>,
     private val tier: JsonField<String>,
@@ -45,6 +46,9 @@ private constructor(
         @JsonProperty("created_at")
         @ExcludeMissing
         createdAt: JsonField<OffsetDateTime> = JsonMissing.of(),
+        @JsonProperty("error_code")
+        @ExcludeMissing
+        errorCode: JsonField<ErrorCode> = JsonMissing.of(),
         @JsonProperty("error_message")
         @ExcludeMissing
         errorMessage: JsonField<String> = JsonMissing.of(),
@@ -62,6 +66,7 @@ private constructor(
         projectId,
         status,
         createdAt,
+        errorCode,
         errorMessage,
         name,
         tier,
@@ -102,6 +107,14 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun createdAt(): Optional<OffsetDateTime> = createdAt.getOptional("created_at")
+
+    /**
+     * Machine-readable failure reason when status is FAILED; null if it has no code
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun errorCode(): Optional<ErrorCode> = errorCode.getOptional("error_code")
 
     /**
      * Error details when status is FAILED
@@ -180,6 +193,13 @@ private constructor(
     @JsonProperty("created_at")
     @ExcludeMissing
     fun _createdAt(): JsonField<OffsetDateTime> = createdAt
+
+    /**
+     * Returns the raw JSON value of [errorCode].
+     *
+     * Unlike [errorCode], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("error_code") @ExcludeMissing fun _errorCode(): JsonField<ErrorCode> = errorCode
 
     /**
      * Returns the raw JSON value of [errorMessage].
@@ -263,6 +283,7 @@ private constructor(
         private var projectId: JsonField<String>? = null
         private var status: JsonField<Status>? = null
         private var createdAt: JsonField<OffsetDateTime> = JsonMissing.of()
+        private var errorCode: JsonField<ErrorCode> = JsonMissing.of()
         private var errorMessage: JsonField<String> = JsonMissing.of()
         private var name: JsonField<String> = JsonMissing.of()
         private var tier: JsonField<String> = JsonMissing.of()
@@ -277,6 +298,7 @@ private constructor(
             projectId = parsingCancelResponse.projectId
             status = parsingCancelResponse.status
             createdAt = parsingCancelResponse.createdAt
+            errorCode = parsingCancelResponse.errorCode
             errorMessage = parsingCancelResponse.errorMessage
             name = parsingCancelResponse.name
             tier = parsingCancelResponse.tier
@@ -334,6 +356,29 @@ private constructor(
          * supported value.
          */
         fun createdAt(createdAt: JsonField<OffsetDateTime>) = apply { this.createdAt = createdAt }
+
+        /** Machine-readable failure reason when status is FAILED; null if it has no code */
+        fun errorCode(errorCode: ErrorCode?) = errorCode(JsonField.ofNullable(errorCode))
+
+        /** Alias for calling [Builder.errorCode] with `errorCode.orElse(null)`. */
+        fun errorCode(errorCode: Optional<ErrorCode>) = errorCode(errorCode.getOrNull())
+
+        /**
+         * Sets [Builder.errorCode] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.errorCode] with a well-typed [ErrorCode] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun errorCode(errorCode: JsonField<ErrorCode>) = apply { this.errorCode = errorCode }
+
+        /**
+         * Sets [errorCode] to an arbitrary [String].
+         *
+         * You should usually call [errorCode] with a well-typed [ErrorCode] constant instead. This
+         * method is primarily for setting the field to an undocumented or not yet supported value.
+         */
+        fun errorCode(value: String) = errorCode(ErrorCode.of(value))
 
         /** Error details when status is FAILED */
         fun errorMessage(errorMessage: String?) = errorMessage(JsonField.ofNullable(errorMessage))
@@ -467,6 +512,7 @@ private constructor(
                 checkRequired("projectId", projectId),
                 checkRequired("status", status),
                 createdAt,
+                errorCode,
                 errorMessage,
                 name,
                 tier,
@@ -496,6 +542,7 @@ private constructor(
         projectId()
         status().validate()
         createdAt()
+        errorCode()
         errorMessage()
         name()
         tier()
@@ -524,6 +571,7 @@ private constructor(
             (if (projectId.asKnown().isPresent) 1 else 0) +
             (status.asKnown().getOrNull()?.validity() ?: 0) +
             (if (createdAt.asKnown().isPresent) 1 else 0) +
+            (if (errorCode.asKnown().isPresent) 1 else 0) +
             (if (errorMessage.asKnown().isPresent) 1 else 0) +
             (if (name.asKnown().isPresent) 1 else 0) +
             (if (tier.asKnown().isPresent) 1 else 0) +
@@ -679,6 +727,344 @@ private constructor(
             }
 
             return other is Status && value == other.value
+        }
+
+        override fun hashCode() = value.hashCode()
+
+        override fun toString() = value.toString()
+    }
+
+    /** Machine-readable failure reason when status is FAILED; null if it has no code */
+    class ErrorCode @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
+
+        /**
+         * Returns this class instance's raw value.
+         *
+         * This is usually only useful if this instance was deserialized from data that doesn't
+         * match any known member, and you want to know that value. For example, if the SDK is on an
+         * older version than the API, then the API may respond with new members that the SDK is
+         * unaware of.
+         */
+        @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+        companion object {
+
+            @JvmField
+            val AUTO_MODE_AND_COST_OPTIMIZER_CONFLICT = of("AUTO_MODE_AND_COST_OPTIMIZER_CONFLICT")
+
+            @JvmField val CONTENT_POLICY_REFUSAL = of("CONTENT_POLICY_REFUSAL")
+
+            @JvmField val DOCUMENT_CONVERSION_ERROR = of("DOCUMENT_CONVERSION_ERROR")
+
+            @JvmField val DOCUMENT_CONVERSION_TIMEOUT = of("DOCUMENT_CONVERSION_TIMEOUT")
+
+            @JvmField val DOCUMENT_TOO_LARGE = of("DOCUMENT_TOO_LARGE")
+
+            @JvmField val FILE_IS_CORRUPT = of("FILE_IS_CORRUPT")
+
+            @JvmField val FILE_IS_EMPTY = of("FILE_IS_EMPTY")
+
+            @JvmField val INPUT_FILE_NOT_FOUND = of("INPUT_FILE_NOT_FOUND")
+
+            @JvmField val INTERNAL_ERROR = of("INTERNAL_ERROR")
+
+            @JvmField val INVALID_PAGE_RANGE = of("INVALID_PAGE_RANGE")
+
+            @JvmField val INVALID_TIER_VERSION_COMBINATION = of("INVALID_TIER_VERSION_COMBINATION")
+
+            @JvmField val JOB_EXPIRE = of("JOB_EXPIRE")
+
+            @JvmField val NO_DATA_FOUND_IN_FILE = of("NO_DATA_FOUND_IN_FILE")
+
+            @JvmField val OFFICE_FILE_IS_BROKEN = of("OFFICE_FILE_IS_BROKEN")
+
+            @JvmField val PAGE_FAILURE_TOLERANCE_EXCEEDED = of("PAGE_FAILURE_TOLERANCE_EXCEEDED")
+
+            @JvmField val PDF_IS_BROKEN = of("PDF_IS_BROKEN")
+
+            @JvmField val PDF_IS_PROTECTED = of("PDF_IS_PROTECTED")
+
+            @JvmField val PROCESSING_SIZE_LIMIT_EXCEEDED = of("PROCESSING_SIZE_LIMIT_EXCEEDED")
+
+            @JvmField val SPREADSHEET_PROCESSING_ERROR = of("SPREADSHEET_PROCESSING_ERROR")
+
+            @JvmField val TIMEOUT = of("TIMEOUT")
+
+            @JvmField val UNSUPPORTED_FILE_TYPE = of("UNSUPPORTED_FILE_TYPE")
+
+            @JvmField val UNSUPPORTED_IMAGE_FORMAT = of("UNSUPPORTED_IMAGE_FORMAT")
+
+            @JvmField val URL_ACCESS_FORBIDDEN = of("URL_ACCESS_FORBIDDEN")
+
+            @JvmField val URL_BAD_REQUEST = of("URL_BAD_REQUEST")
+
+            @JvmField val URL_CLIENT_ERROR = of("URL_CLIENT_ERROR")
+
+            @JvmField val URL_CONNECTION_ERROR = of("URL_CONNECTION_ERROR")
+
+            @JvmField val URL_DNS_ERROR = of("URL_DNS_ERROR")
+
+            @JvmField val URL_FETCH_TIMEOUT = of("URL_FETCH_TIMEOUT")
+
+            @JvmField val URL_GONE = of("URL_GONE")
+
+            @JvmField val URL_NOT_FOUND = of("URL_NOT_FOUND")
+
+            @JvmField val URL_RATE_LIMITED = of("URL_RATE_LIMITED")
+
+            @JvmField val URL_REQUIRES_AUTH = of("URL_REQUIRES_AUTH")
+
+            @JvmField val URL_SERVER_ERROR = of("URL_SERVER_ERROR")
+
+            @JvmField val URL_TLS_ERROR = of("URL_TLS_ERROR")
+
+            @JvmField val WORKER_CRASH = of("WORKER_CRASH")
+
+            @JvmStatic fun of(value: String) = ErrorCode(JsonField.of(value))
+        }
+
+        /** An enum containing [ErrorCode]'s known values. */
+        enum class Known {
+            AUTO_MODE_AND_COST_OPTIMIZER_CONFLICT,
+            CONTENT_POLICY_REFUSAL,
+            DOCUMENT_CONVERSION_ERROR,
+            DOCUMENT_CONVERSION_TIMEOUT,
+            DOCUMENT_TOO_LARGE,
+            FILE_IS_CORRUPT,
+            FILE_IS_EMPTY,
+            INPUT_FILE_NOT_FOUND,
+            INTERNAL_ERROR,
+            INVALID_PAGE_RANGE,
+            INVALID_TIER_VERSION_COMBINATION,
+            JOB_EXPIRE,
+            NO_DATA_FOUND_IN_FILE,
+            OFFICE_FILE_IS_BROKEN,
+            PAGE_FAILURE_TOLERANCE_EXCEEDED,
+            PDF_IS_BROKEN,
+            PDF_IS_PROTECTED,
+            PROCESSING_SIZE_LIMIT_EXCEEDED,
+            SPREADSHEET_PROCESSING_ERROR,
+            TIMEOUT,
+            UNSUPPORTED_FILE_TYPE,
+            UNSUPPORTED_IMAGE_FORMAT,
+            URL_ACCESS_FORBIDDEN,
+            URL_BAD_REQUEST,
+            URL_CLIENT_ERROR,
+            URL_CONNECTION_ERROR,
+            URL_DNS_ERROR,
+            URL_FETCH_TIMEOUT,
+            URL_GONE,
+            URL_NOT_FOUND,
+            URL_RATE_LIMITED,
+            URL_REQUIRES_AUTH,
+            URL_SERVER_ERROR,
+            URL_TLS_ERROR,
+            WORKER_CRASH,
+        }
+
+        /**
+         * An enum containing [ErrorCode]'s known values, as well as an [_UNKNOWN] member.
+         *
+         * An instance of [ErrorCode] can contain an unknown value in a couple of cases:
+         * - It was deserialized from data that doesn't match any known member. For example, if the
+         *   SDK is on an older version than the API, then the API may respond with new members that
+         *   the SDK is unaware of.
+         * - It was constructed with an arbitrary value using the [of] method.
+         */
+        enum class Value {
+            AUTO_MODE_AND_COST_OPTIMIZER_CONFLICT,
+            CONTENT_POLICY_REFUSAL,
+            DOCUMENT_CONVERSION_ERROR,
+            DOCUMENT_CONVERSION_TIMEOUT,
+            DOCUMENT_TOO_LARGE,
+            FILE_IS_CORRUPT,
+            FILE_IS_EMPTY,
+            INPUT_FILE_NOT_FOUND,
+            INTERNAL_ERROR,
+            INVALID_PAGE_RANGE,
+            INVALID_TIER_VERSION_COMBINATION,
+            JOB_EXPIRE,
+            NO_DATA_FOUND_IN_FILE,
+            OFFICE_FILE_IS_BROKEN,
+            PAGE_FAILURE_TOLERANCE_EXCEEDED,
+            PDF_IS_BROKEN,
+            PDF_IS_PROTECTED,
+            PROCESSING_SIZE_LIMIT_EXCEEDED,
+            SPREADSHEET_PROCESSING_ERROR,
+            TIMEOUT,
+            UNSUPPORTED_FILE_TYPE,
+            UNSUPPORTED_IMAGE_FORMAT,
+            URL_ACCESS_FORBIDDEN,
+            URL_BAD_REQUEST,
+            URL_CLIENT_ERROR,
+            URL_CONNECTION_ERROR,
+            URL_DNS_ERROR,
+            URL_FETCH_TIMEOUT,
+            URL_GONE,
+            URL_NOT_FOUND,
+            URL_RATE_LIMITED,
+            URL_REQUIRES_AUTH,
+            URL_SERVER_ERROR,
+            URL_TLS_ERROR,
+            WORKER_CRASH,
+            /**
+             * An enum member indicating that [ErrorCode] was instantiated with an unknown value.
+             */
+            _UNKNOWN,
+        }
+
+        /**
+         * Returns an enum member corresponding to this class instance's value, or [Value._UNKNOWN]
+         * if the class was instantiated with an unknown value.
+         *
+         * Use the [known] method instead if you're certain the value is always known or if you want
+         * to throw for the unknown case.
+         */
+        fun value(): Value =
+            when (this) {
+                AUTO_MODE_AND_COST_OPTIMIZER_CONFLICT -> Value.AUTO_MODE_AND_COST_OPTIMIZER_CONFLICT
+                CONTENT_POLICY_REFUSAL -> Value.CONTENT_POLICY_REFUSAL
+                DOCUMENT_CONVERSION_ERROR -> Value.DOCUMENT_CONVERSION_ERROR
+                DOCUMENT_CONVERSION_TIMEOUT -> Value.DOCUMENT_CONVERSION_TIMEOUT
+                DOCUMENT_TOO_LARGE -> Value.DOCUMENT_TOO_LARGE
+                FILE_IS_CORRUPT -> Value.FILE_IS_CORRUPT
+                FILE_IS_EMPTY -> Value.FILE_IS_EMPTY
+                INPUT_FILE_NOT_FOUND -> Value.INPUT_FILE_NOT_FOUND
+                INTERNAL_ERROR -> Value.INTERNAL_ERROR
+                INVALID_PAGE_RANGE -> Value.INVALID_PAGE_RANGE
+                INVALID_TIER_VERSION_COMBINATION -> Value.INVALID_TIER_VERSION_COMBINATION
+                JOB_EXPIRE -> Value.JOB_EXPIRE
+                NO_DATA_FOUND_IN_FILE -> Value.NO_DATA_FOUND_IN_FILE
+                OFFICE_FILE_IS_BROKEN -> Value.OFFICE_FILE_IS_BROKEN
+                PAGE_FAILURE_TOLERANCE_EXCEEDED -> Value.PAGE_FAILURE_TOLERANCE_EXCEEDED
+                PDF_IS_BROKEN -> Value.PDF_IS_BROKEN
+                PDF_IS_PROTECTED -> Value.PDF_IS_PROTECTED
+                PROCESSING_SIZE_LIMIT_EXCEEDED -> Value.PROCESSING_SIZE_LIMIT_EXCEEDED
+                SPREADSHEET_PROCESSING_ERROR -> Value.SPREADSHEET_PROCESSING_ERROR
+                TIMEOUT -> Value.TIMEOUT
+                UNSUPPORTED_FILE_TYPE -> Value.UNSUPPORTED_FILE_TYPE
+                UNSUPPORTED_IMAGE_FORMAT -> Value.UNSUPPORTED_IMAGE_FORMAT
+                URL_ACCESS_FORBIDDEN -> Value.URL_ACCESS_FORBIDDEN
+                URL_BAD_REQUEST -> Value.URL_BAD_REQUEST
+                URL_CLIENT_ERROR -> Value.URL_CLIENT_ERROR
+                URL_CONNECTION_ERROR -> Value.URL_CONNECTION_ERROR
+                URL_DNS_ERROR -> Value.URL_DNS_ERROR
+                URL_FETCH_TIMEOUT -> Value.URL_FETCH_TIMEOUT
+                URL_GONE -> Value.URL_GONE
+                URL_NOT_FOUND -> Value.URL_NOT_FOUND
+                URL_RATE_LIMITED -> Value.URL_RATE_LIMITED
+                URL_REQUIRES_AUTH -> Value.URL_REQUIRES_AUTH
+                URL_SERVER_ERROR -> Value.URL_SERVER_ERROR
+                URL_TLS_ERROR -> Value.URL_TLS_ERROR
+                WORKER_CRASH -> Value.WORKER_CRASH
+                else -> Value._UNKNOWN
+            }
+
+        /**
+         * Returns an enum member corresponding to this class instance's value.
+         *
+         * Use the [value] method instead if you're uncertain the value is always known and don't
+         * want to throw for the unknown case.
+         *
+         * @throws LlamaCloudInvalidDataException if this class instance's value is a not a known
+         *   member.
+         */
+        fun known(): Known =
+            when (this) {
+                AUTO_MODE_AND_COST_OPTIMIZER_CONFLICT -> Known.AUTO_MODE_AND_COST_OPTIMIZER_CONFLICT
+                CONTENT_POLICY_REFUSAL -> Known.CONTENT_POLICY_REFUSAL
+                DOCUMENT_CONVERSION_ERROR -> Known.DOCUMENT_CONVERSION_ERROR
+                DOCUMENT_CONVERSION_TIMEOUT -> Known.DOCUMENT_CONVERSION_TIMEOUT
+                DOCUMENT_TOO_LARGE -> Known.DOCUMENT_TOO_LARGE
+                FILE_IS_CORRUPT -> Known.FILE_IS_CORRUPT
+                FILE_IS_EMPTY -> Known.FILE_IS_EMPTY
+                INPUT_FILE_NOT_FOUND -> Known.INPUT_FILE_NOT_FOUND
+                INTERNAL_ERROR -> Known.INTERNAL_ERROR
+                INVALID_PAGE_RANGE -> Known.INVALID_PAGE_RANGE
+                INVALID_TIER_VERSION_COMBINATION -> Known.INVALID_TIER_VERSION_COMBINATION
+                JOB_EXPIRE -> Known.JOB_EXPIRE
+                NO_DATA_FOUND_IN_FILE -> Known.NO_DATA_FOUND_IN_FILE
+                OFFICE_FILE_IS_BROKEN -> Known.OFFICE_FILE_IS_BROKEN
+                PAGE_FAILURE_TOLERANCE_EXCEEDED -> Known.PAGE_FAILURE_TOLERANCE_EXCEEDED
+                PDF_IS_BROKEN -> Known.PDF_IS_BROKEN
+                PDF_IS_PROTECTED -> Known.PDF_IS_PROTECTED
+                PROCESSING_SIZE_LIMIT_EXCEEDED -> Known.PROCESSING_SIZE_LIMIT_EXCEEDED
+                SPREADSHEET_PROCESSING_ERROR -> Known.SPREADSHEET_PROCESSING_ERROR
+                TIMEOUT -> Known.TIMEOUT
+                UNSUPPORTED_FILE_TYPE -> Known.UNSUPPORTED_FILE_TYPE
+                UNSUPPORTED_IMAGE_FORMAT -> Known.UNSUPPORTED_IMAGE_FORMAT
+                URL_ACCESS_FORBIDDEN -> Known.URL_ACCESS_FORBIDDEN
+                URL_BAD_REQUEST -> Known.URL_BAD_REQUEST
+                URL_CLIENT_ERROR -> Known.URL_CLIENT_ERROR
+                URL_CONNECTION_ERROR -> Known.URL_CONNECTION_ERROR
+                URL_DNS_ERROR -> Known.URL_DNS_ERROR
+                URL_FETCH_TIMEOUT -> Known.URL_FETCH_TIMEOUT
+                URL_GONE -> Known.URL_GONE
+                URL_NOT_FOUND -> Known.URL_NOT_FOUND
+                URL_RATE_LIMITED -> Known.URL_RATE_LIMITED
+                URL_REQUIRES_AUTH -> Known.URL_REQUIRES_AUTH
+                URL_SERVER_ERROR -> Known.URL_SERVER_ERROR
+                URL_TLS_ERROR -> Known.URL_TLS_ERROR
+                WORKER_CRASH -> Known.WORKER_CRASH
+                else -> throw LlamaCloudInvalidDataException("Unknown ErrorCode: $value")
+            }
+
+        /**
+         * Returns this class instance's primitive wire representation.
+         *
+         * This differs from the [toString] method because that method is primarily for debugging
+         * and generally doesn't throw.
+         *
+         * @throws LlamaCloudInvalidDataException if this class instance's value does not have the
+         *   expected primitive type.
+         */
+        fun asString(): String =
+            _value().asString().orElseThrow {
+                LlamaCloudInvalidDataException("Value is not a String")
+            }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws LlamaCloudInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): ErrorCode = apply {
+            if (validated) {
+                return@apply
+            }
+
+            known()
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: LlamaCloudInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        @JvmSynthetic internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is ErrorCode && value == other.value
         }
 
         override fun hashCode() = value.hashCode()
@@ -966,6 +1352,7 @@ private constructor(
             projectId == other.projectId &&
             status == other.status &&
             createdAt == other.createdAt &&
+            errorCode == other.errorCode &&
             errorMessage == other.errorMessage &&
             name == other.name &&
             tier == other.tier &&
@@ -981,6 +1368,7 @@ private constructor(
             projectId,
             status,
             createdAt,
+            errorCode,
             errorMessage,
             name,
             tier,
@@ -994,5 +1382,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "ParsingCancelResponse{id=$id, projectId=$projectId, status=$status, createdAt=$createdAt, errorMessage=$errorMessage, name=$name, tier=$tier, updatedAt=$updatedAt, usage=$usage, userMetadata=$userMetadata, additionalProperties=$additionalProperties}"
+        "ParsingCancelResponse{id=$id, projectId=$projectId, status=$status, createdAt=$createdAt, errorCode=$errorCode, errorMessage=$errorMessage, name=$name, tier=$tier, updatedAt=$updatedAt, usage=$usage, userMetadata=$userMetadata, additionalProperties=$additionalProperties}"
 }

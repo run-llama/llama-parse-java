@@ -12,8 +12,6 @@ import ai.llamaindex.llamacloud.services.async.BetaServiceAsync
 import ai.llamaindex.llamacloud.services.async.BetaServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.ChatServiceAsync
 import ai.llamaindex.llamacloud.services.async.ChatServiceAsyncImpl
-import ai.llamaindex.llamacloud.services.async.ClassifierServiceAsync
-import ai.llamaindex.llamacloud.services.async.ClassifierServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.ClassifyServiceAsync
 import ai.llamaindex.llamacloud.services.async.ClassifyServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.ConfigurationServiceAsync
@@ -30,6 +28,8 @@ import ai.llamaindex.llamacloud.services.async.FileServiceAsync
 import ai.llamaindex.llamacloud.services.async.FileServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.IndexServiceAsync
 import ai.llamaindex.llamacloud.services.async.IndexServiceAsyncImpl
+import ai.llamaindex.llamacloud.services.async.OrganizationServiceAsync
+import ai.llamaindex.llamacloud.services.async.OrganizationServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.ParsingServiceAsync
 import ai.llamaindex.llamacloud.services.async.ParsingServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.PipelineServiceAsync
@@ -40,6 +40,8 @@ import ai.llamaindex.llamacloud.services.async.RetrievalServiceAsync
 import ai.llamaindex.llamacloud.services.async.RetrievalServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.RetrieverServiceAsync
 import ai.llamaindex.llamacloud.services.async.RetrieverServiceAsyncImpl
+import ai.llamaindex.llamacloud.services.async.RoleServiceAsync
+import ai.llamaindex.llamacloud.services.async.RoleServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.SplitServiceAsync
 import ai.llamaindex.llamacloud.services.async.SplitServiceAsyncImpl
 import ai.llamaindex.llamacloud.services.async.V2ProjectServiceAsync
@@ -79,10 +81,6 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
         ExtractServiceAsyncImpl(clientOptionsWithUserAgent)
     }
 
-    private val classifier: ClassifierServiceAsync by lazy {
-        ClassifierServiceAsyncImpl(clientOptionsWithUserAgent)
-    }
-
     private val batches: BatchServiceAsync by lazy {
         BatchServiceAsyncImpl(clientOptionsWithUserAgent)
     }
@@ -106,6 +104,12 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
     private val v2Projects: V2ProjectServiceAsync by lazy {
         V2ProjectServiceAsyncImpl(clientOptionsWithUserAgent)
     }
+
+    private val organizations: OrganizationServiceAsync by lazy {
+        OrganizationServiceAsyncImpl(clientOptionsWithUserAgent)
+    }
+
+    private val roles: RoleServiceAsync by lazy { RoleServiceAsyncImpl(clientOptionsWithUserAgent) }
 
     private val dataSinks: DataSinkServiceAsync by lazy {
         DataSinkServiceAsyncImpl(clientOptionsWithUserAgent)
@@ -158,8 +162,6 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
 
     override fun extract(): ExtractServiceAsync = extract
 
-    override fun classifier(): ClassifierServiceAsync = classifier
-
     override fun batches(): BatchServiceAsync = batches
 
     override fun classify(): ClassifyServiceAsync = classify
@@ -171,6 +173,10 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
     override fun projects(): ProjectServiceAsync = projects
 
     override fun v2Projects(): V2ProjectServiceAsync = v2Projects
+
+    override fun organizations(): OrganizationServiceAsync = organizations
+
+    override fun roles(): RoleServiceAsync = roles
 
     override fun dataSinks(): DataSinkServiceAsync = dataSinks
 
@@ -213,10 +219,6 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
             ExtractServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
 
-        private val classifier: ClassifierServiceAsync.WithRawResponse by lazy {
-            ClassifierServiceAsyncImpl.WithRawResponseImpl(clientOptions)
-        }
-
         private val batches: BatchServiceAsync.WithRawResponse by lazy {
             BatchServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
@@ -239,6 +241,14 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
 
         private val v2Projects: V2ProjectServiceAsync.WithRawResponse by lazy {
             V2ProjectServiceAsyncImpl.WithRawResponseImpl(clientOptions)
+        }
+
+        private val organizations: OrganizationServiceAsync.WithRawResponse by lazy {
+            OrganizationServiceAsyncImpl.WithRawResponseImpl(clientOptions)
+        }
+
+        private val roles: RoleServiceAsync.WithRawResponse by lazy {
+            RoleServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
 
         private val dataSinks: DataSinkServiceAsync.WithRawResponse by lazy {
@@ -296,8 +306,6 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
 
         override fun extract(): ExtractServiceAsync.WithRawResponse = extract
 
-        override fun classifier(): ClassifierServiceAsync.WithRawResponse = classifier
-
         override fun batches(): BatchServiceAsync.WithRawResponse = batches
 
         override fun classify(): ClassifyServiceAsync.WithRawResponse = classify
@@ -309,6 +317,10 @@ class LlamaCloudClientAsyncImpl(private val clientOptions: ClientOptions) : Llam
         override fun projects(): ProjectServiceAsync.WithRawResponse = projects
 
         override fun v2Projects(): V2ProjectServiceAsync.WithRawResponse = v2Projects
+
+        override fun organizations(): OrganizationServiceAsync.WithRawResponse = organizations
+
+        override fun roles(): RoleServiceAsync.WithRawResponse = roles
 
         override fun dataSinks(): DataSinkServiceAsync.WithRawResponse = dataSinks
 

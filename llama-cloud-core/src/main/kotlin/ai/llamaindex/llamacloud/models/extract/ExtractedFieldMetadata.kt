@@ -54,7 +54,7 @@ private constructor(
         documentMetadata.getOptional("document_metadata")
 
     /**
-     * Per-page metadata when extraction_target is per_page
+     * Deprecated. Per-page metadata when extraction_target is per_page.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -62,7 +62,7 @@ private constructor(
     fun pageMetadata(): Optional<List<PageMetadata>> = pageMetadata.getOptional("page_metadata")
 
     /**
-     * Per-row metadata when extraction_target is per_table_row
+     * Deprecated. Per-row metadata when extraction_target is per_table_row.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -155,7 +155,7 @@ private constructor(
             this.documentMetadata = documentMetadata
         }
 
-        /** Per-page metadata when extraction_target is per_page */
+        /** Deprecated. Per-page metadata when extraction_target is per_page. */
         fun pageMetadata(pageMetadata: List<PageMetadata>?) =
             pageMetadata(JsonField.ofNullable(pageMetadata))
 
@@ -186,7 +186,7 @@ private constructor(
                 }
         }
 
-        /** Per-row metadata when extraction_target is per_table_row */
+        /** Deprecated. Per-row metadata when extraction_target is per_table_row. */
         fun rowMetadata(rowMetadata: List<RowMetadata>?) =
             rowMetadata(JsonField.ofNullable(rowMetadata))
 

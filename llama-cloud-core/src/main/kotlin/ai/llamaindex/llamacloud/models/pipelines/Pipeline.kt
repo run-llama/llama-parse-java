@@ -42,6 +42,7 @@ private constructor(
     private val configHash: JsonField<ConfigHash>,
     private val createdAt: JsonField<OffsetDateTime>,
     private val dataSink: JsonField<DataSink>,
+    private val deletionStatus: JsonField<DeletionStatus>,
     private val embeddingModelConfig: JsonField<EmbeddingModelConfig>,
     private val embeddingModelConfigId: JsonField<String>,
     private val llamaParseParameters: JsonField<LlamaParseParameters>,
@@ -71,6 +72,9 @@ private constructor(
         @ExcludeMissing
         createdAt: JsonField<OffsetDateTime> = JsonMissing.of(),
         @JsonProperty("data_sink") @ExcludeMissing dataSink: JsonField<DataSink> = JsonMissing.of(),
+        @JsonProperty("deletion_status")
+        @ExcludeMissing
+        deletionStatus: JsonField<DeletionStatus> = JsonMissing.of(),
         @JsonProperty("embedding_model_config")
         @ExcludeMissing
         embeddingModelConfig: JsonField<EmbeddingModelConfig> = JsonMissing.of(),
@@ -110,6 +114,7 @@ private constructor(
         configHash,
         createdAt,
         dataSink,
+        deletionStatus,
         embeddingModelConfig,
         embeddingModelConfigId,
         llamaParseParameters,
@@ -173,6 +178,14 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun dataSink(): Optional<DataSink> = dataSink.getOptional("data_sink")
+
+    /**
+     * Progress of the current deletion while the pipeline still exists.
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun deletionStatus(): Optional<DeletionStatus> = deletionStatus.getOptional("deletion_status")
 
     /**
      * Schema for an embedding model config.
@@ -329,6 +342,15 @@ private constructor(
     @JsonProperty("data_sink") @ExcludeMissing fun _dataSink(): JsonField<DataSink> = dataSink
 
     /**
+     * Returns the raw JSON value of [deletionStatus].
+     *
+     * Unlike [deletionStatus], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("deletion_status")
+    @ExcludeMissing
+    fun _deletionStatus(): JsonField<DeletionStatus> = deletionStatus
+
+    /**
      * Returns the raw JSON value of [embeddingModelConfig].
      *
      * Unlike [embeddingModelConfig], this method doesn't throw if the JSON field has an unexpected
@@ -469,6 +491,7 @@ private constructor(
         private var configHash: JsonField<ConfigHash> = JsonMissing.of()
         private var createdAt: JsonField<OffsetDateTime> = JsonMissing.of()
         private var dataSink: JsonField<DataSink> = JsonMissing.of()
+        private var deletionStatus: JsonField<DeletionStatus> = JsonMissing.of()
         private var embeddingModelConfig: JsonField<EmbeddingModelConfig> = JsonMissing.of()
         private var embeddingModelConfigId: JsonField<String> = JsonMissing.of()
         private var llamaParseParameters: JsonField<LlamaParseParameters> = JsonMissing.of()
@@ -491,6 +514,7 @@ private constructor(
             configHash = pipeline.configHash
             createdAt = pipeline.createdAt
             dataSink = pipeline.dataSink
+            deletionStatus = pipeline.deletionStatus
             embeddingModelConfig = pipeline.embeddingModelConfig
             embeddingModelConfigId = pipeline.embeddingModelConfigId
             llamaParseParameters = pipeline.llamaParseParameters
@@ -651,6 +675,25 @@ private constructor(
          * value.
          */
         fun dataSink(dataSink: JsonField<DataSink>) = apply { this.dataSink = dataSink }
+
+        /** Progress of the current deletion while the pipeline still exists. */
+        fun deletionStatus(deletionStatus: DeletionStatus?) =
+            deletionStatus(JsonField.ofNullable(deletionStatus))
+
+        /** Alias for calling [Builder.deletionStatus] with `deletionStatus.orElse(null)`. */
+        fun deletionStatus(deletionStatus: Optional<DeletionStatus>) =
+            deletionStatus(deletionStatus.getOrNull())
+
+        /**
+         * Sets [Builder.deletionStatus] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.deletionStatus] with a well-typed [DeletionStatus] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun deletionStatus(deletionStatus: JsonField<DeletionStatus>) = apply {
+            this.deletionStatus = deletionStatus
+        }
 
         /** Schema for an embedding model config. */
         fun embeddingModelConfig(embeddingModelConfig: EmbeddingModelConfig?) =
@@ -910,6 +953,7 @@ private constructor(
                 configHash,
                 createdAt,
                 dataSink,
+                deletionStatus,
                 embeddingModelConfig,
                 embeddingModelConfigId,
                 llamaParseParameters,
@@ -947,6 +991,7 @@ private constructor(
         configHash().ifPresent { it.validate() }
         createdAt()
         dataSink().ifPresent { it.validate() }
+        deletionStatus().ifPresent { it.validate() }
         embeddingModelConfig().ifPresent { it.validate() }
         embeddingModelConfigId()
         llamaParseParameters().ifPresent { it.validate() }
@@ -983,6 +1028,7 @@ private constructor(
             (configHash.asKnown().getOrNull()?.validity() ?: 0) +
             (if (createdAt.asKnown().isPresent) 1 else 0) +
             (dataSink.asKnown().getOrNull()?.validity() ?: 0) +
+            (deletionStatus.asKnown().getOrNull()?.validity() ?: 0) +
             (embeddingModelConfig.asKnown().getOrNull()?.validity() ?: 0) +
             (if (embeddingModelConfigId.asKnown().isPresent) 1 else 0) +
             (llamaParseParameters.asKnown().getOrNull()?.validity() ?: 0) +
@@ -2513,6 +2559,507 @@ private constructor(
             "ConfigHash{embeddingConfigHash=$embeddingConfigHash, parsingConfigHash=$parsingConfigHash, transformConfigHash=$transformConfigHash, additionalProperties=$additionalProperties}"
     }
 
+    /** Progress of the current deletion while the pipeline still exists. */
+    class DeletionStatus
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+    private constructor(
+        private val state: JsonField<State>,
+        private val reason: JsonField<Reason>,
+        private val additionalProperties: MutableMap<String, JsonValue>,
+    ) {
+
+        @JsonCreator
+        private constructor(
+            @JsonProperty("state") @ExcludeMissing state: JsonField<State> = JsonMissing.of(),
+            @JsonProperty("reason") @ExcludeMissing reason: JsonField<Reason> = JsonMissing.of(),
+        ) : this(state, reason, mutableMapOf())
+
+        /**
+         * Deletion is in progress, retrying automatically, or blocked.
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type or is
+         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+         */
+        fun state(): State = state.getRequired("state")
+
+        /**
+         * Why deletion stopped, or null while deletion is in progress.
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun reason(): Optional<Reason> = reason.getOptional("reason")
+
+        /**
+         * Returns the raw JSON value of [state].
+         *
+         * Unlike [state], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("state") @ExcludeMissing fun _state(): JsonField<State> = state
+
+        /**
+         * Returns the raw JSON value of [reason].
+         *
+         * Unlike [reason], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("reason") @ExcludeMissing fun _reason(): JsonField<Reason> = reason
+
+        @JsonAnySetter
+        private fun putAdditionalProperty(key: String, value: JsonValue) {
+            additionalProperties.put(key, value)
+        }
+
+        @JsonAnyGetter
+        @ExcludeMissing
+        fun _additionalProperties(): Map<String, JsonValue> =
+            Collections.unmodifiableMap(additionalProperties)
+
+        fun toBuilder() = Builder().from(this)
+
+        companion object {
+
+            /**
+             * Returns a mutable builder for constructing an instance of [DeletionStatus].
+             *
+             * The following fields are required:
+             * ```java
+             * .state()
+             * ```
+             */
+            @JvmStatic fun builder() = Builder()
+        }
+
+        /** A builder for [DeletionStatus]. */
+        class Builder internal constructor() {
+
+            private var state: JsonField<State>? = null
+            private var reason: JsonField<Reason> = JsonMissing.of()
+            private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+            @JvmSynthetic
+            internal fun from(deletionStatus: DeletionStatus) = apply {
+                state = deletionStatus.state
+                reason = deletionStatus.reason
+                additionalProperties = deletionStatus.additionalProperties.toMutableMap()
+            }
+
+            /** Deletion is in progress, retrying automatically, or blocked. */
+            fun state(state: State) = state(JsonField.of(state))
+
+            /**
+             * Sets [Builder.state] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.state] with a well-typed [State] value instead. This
+             * method is primarily for setting the field to an undocumented or not yet supported
+             * value.
+             */
+            fun state(state: JsonField<State>) = apply { this.state = state }
+
+            /** Why deletion stopped, or null while deletion is in progress. */
+            fun reason(reason: Reason?) = reason(JsonField.ofNullable(reason))
+
+            /** Alias for calling [Builder.reason] with `reason.orElse(null)`. */
+            fun reason(reason: Optional<Reason>) = reason(reason.getOrNull())
+
+            /**
+             * Sets [Builder.reason] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.reason] with a well-typed [Reason] value instead.
+             * This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun reason(reason: JsonField<Reason>) = apply { this.reason = reason }
+
+            fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                additionalProperties.put(key, value)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.putAll(additionalProperties)
+            }
+
+            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+
+            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                keys.forEach(::removeAdditionalProperty)
+            }
+
+            /**
+             * Returns an immutable instance of [DeletionStatus].
+             *
+             * Further updates to this [Builder] will not mutate the returned instance.
+             *
+             * The following fields are required:
+             * ```java
+             * .state()
+             * ```
+             *
+             * @throws IllegalStateException if any required field is unset.
+             */
+            fun build(): DeletionStatus =
+                DeletionStatus(
+                    checkRequired("state", state),
+                    reason,
+                    additionalProperties.toMutableMap(),
+                )
+        }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws LlamaCloudInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): DeletionStatus = apply {
+            if (validated) {
+                return@apply
+            }
+
+            state().validate()
+            reason().ifPresent { it.validate() }
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: LlamaCloudInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        @JvmSynthetic
+        internal fun validity(): Int =
+            (state.asKnown().getOrNull()?.validity() ?: 0) +
+                (reason.asKnown().getOrNull()?.validity() ?: 0)
+
+        /** Deletion is in progress, retrying automatically, or blocked. */
+        class State @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
+
+            /**
+             * Returns this class instance's raw value.
+             *
+             * This is usually only useful if this instance was deserialized from data that doesn't
+             * match any known member, and you want to know that value. For example, if the SDK is
+             * on an older version than the API, then the API may respond with new members that the
+             * SDK is unaware of.
+             */
+            @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+            companion object {
+
+                @JvmField val DELETING = of("DELETING")
+
+                @JvmField val FAILED = of("FAILED")
+
+                @JvmField val RETRYING = of("RETRYING")
+
+                @JvmStatic fun of(value: String) = State(JsonField.of(value))
+            }
+
+            /** An enum containing [State]'s known values. */
+            enum class Known {
+                DELETING,
+                FAILED,
+                RETRYING,
+            }
+
+            /**
+             * An enum containing [State]'s known values, as well as an [_UNKNOWN] member.
+             *
+             * An instance of [State] can contain an unknown value in a couple of cases:
+             * - It was deserialized from data that doesn't match any known member. For example, if
+             *   the SDK is on an older version than the API, then the API may respond with new
+             *   members that the SDK is unaware of.
+             * - It was constructed with an arbitrary value using the [of] method.
+             */
+            enum class Value {
+                DELETING,
+                FAILED,
+                RETRYING,
+                /**
+                 * An enum member indicating that [State] was instantiated with an unknown value.
+                 */
+                _UNKNOWN,
+            }
+
+            /**
+             * Returns an enum member corresponding to this class instance's value, or
+             * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+             *
+             * Use the [known] method instead if you're certain the value is always known or if you
+             * want to throw for the unknown case.
+             */
+            fun value(): Value =
+                when (this) {
+                    DELETING -> Value.DELETING
+                    FAILED -> Value.FAILED
+                    RETRYING -> Value.RETRYING
+                    else -> Value._UNKNOWN
+                }
+
+            /**
+             * Returns an enum member corresponding to this class instance's value.
+             *
+             * Use the [value] method instead if you're uncertain the value is always known and
+             * don't want to throw for the unknown case.
+             *
+             * @throws LlamaCloudInvalidDataException if this class instance's value is a not a
+             *   known member.
+             */
+            fun known(): Known =
+                when (this) {
+                    DELETING -> Known.DELETING
+                    FAILED -> Known.FAILED
+                    RETRYING -> Known.RETRYING
+                    else -> throw LlamaCloudInvalidDataException("Unknown State: $value")
+                }
+
+            /**
+             * Returns this class instance's primitive wire representation.
+             *
+             * This differs from the [toString] method because that method is primarily for
+             * debugging and generally doesn't throw.
+             *
+             * @throws LlamaCloudInvalidDataException if this class instance's value does not have
+             *   the expected primitive type.
+             */
+            fun asString(): String =
+                _value().asString().orElseThrow {
+                    LlamaCloudInvalidDataException("Value is not a String")
+                }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws LlamaCloudInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): State = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                known()
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: LlamaCloudInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            @JvmSynthetic internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is State && value == other.value
+            }
+
+            override fun hashCode() = value.hashCode()
+
+            override fun toString() = value.toString()
+        }
+
+        /** Why deletion stopped, or null while deletion is in progress. */
+        class Reason @JsonCreator private constructor(private val value: JsonField<String>) : Enum {
+
+            /**
+             * Returns this class instance's raw value.
+             *
+             * This is usually only useful if this instance was deserialized from data that doesn't
+             * match any known member, and you want to know that value. For example, if the SDK is
+             * on an older version than the API, then the API may respond with new members that the
+             * SDK is unaware of.
+             */
+            @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+            companion object {
+
+                @JvmField val STORE_ACCESS = of("STORE_ACCESS")
+
+                @JvmField val STORE_CONNECTION = of("STORE_CONNECTION")
+
+                @JvmField val UNKNOWN = of("UNKNOWN")
+
+                @JvmStatic fun of(value: String) = Reason(JsonField.of(value))
+            }
+
+            /** An enum containing [Reason]'s known values. */
+            enum class Known {
+                STORE_ACCESS,
+                STORE_CONNECTION,
+                UNKNOWN,
+            }
+
+            /**
+             * An enum containing [Reason]'s known values, as well as an [_UNKNOWN] member.
+             *
+             * An instance of [Reason] can contain an unknown value in a couple of cases:
+             * - It was deserialized from data that doesn't match any known member. For example, if
+             *   the SDK is on an older version than the API, then the API may respond with new
+             *   members that the SDK is unaware of.
+             * - It was constructed with an arbitrary value using the [of] method.
+             */
+            enum class Value {
+                STORE_ACCESS,
+                STORE_CONNECTION,
+                UNKNOWN,
+                /**
+                 * An enum member indicating that [Reason] was instantiated with an unknown value.
+                 */
+                _UNKNOWN,
+            }
+
+            /**
+             * Returns an enum member corresponding to this class instance's value, or
+             * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+             *
+             * Use the [known] method instead if you're certain the value is always known or if you
+             * want to throw for the unknown case.
+             */
+            fun value(): Value =
+                when (this) {
+                    STORE_ACCESS -> Value.STORE_ACCESS
+                    STORE_CONNECTION -> Value.STORE_CONNECTION
+                    UNKNOWN -> Value.UNKNOWN
+                    else -> Value._UNKNOWN
+                }
+
+            /**
+             * Returns an enum member corresponding to this class instance's value.
+             *
+             * Use the [value] method instead if you're uncertain the value is always known and
+             * don't want to throw for the unknown case.
+             *
+             * @throws LlamaCloudInvalidDataException if this class instance's value is a not a
+             *   known member.
+             */
+            fun known(): Known =
+                when (this) {
+                    STORE_ACCESS -> Known.STORE_ACCESS
+                    STORE_CONNECTION -> Known.STORE_CONNECTION
+                    UNKNOWN -> Known.UNKNOWN
+                    else -> throw LlamaCloudInvalidDataException("Unknown Reason: $value")
+                }
+
+            /**
+             * Returns this class instance's primitive wire representation.
+             *
+             * This differs from the [toString] method because that method is primarily for
+             * debugging and generally doesn't throw.
+             *
+             * @throws LlamaCloudInvalidDataException if this class instance's value does not have
+             *   the expected primitive type.
+             */
+            fun asString(): String =
+                _value().asString().orElseThrow {
+                    LlamaCloudInvalidDataException("Value is not a String")
+                }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws LlamaCloudInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): Reason = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                known()
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: LlamaCloudInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            @JvmSynthetic internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is Reason && value == other.value
+            }
+
+            override fun hashCode() = value.hashCode()
+
+            override fun toString() = value.toString()
+        }
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is DeletionStatus &&
+                state == other.state &&
+                reason == other.reason &&
+                additionalProperties == other.additionalProperties
+        }
+
+        private val hashCode: Int by lazy { Objects.hash(state, reason, additionalProperties) }
+
+        override fun hashCode(): Int = hashCode
+
+        override fun toString() =
+            "DeletionStatus{state=$state, reason=$reason, additionalProperties=$additionalProperties}"
+    }
+
     /** Schema for an embedding model config. */
     class EmbeddingModelConfig
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
@@ -3734,6 +4281,7 @@ private constructor(
             configHash == other.configHash &&
             createdAt == other.createdAt &&
             dataSink == other.dataSink &&
+            deletionStatus == other.deletionStatus &&
             embeddingModelConfig == other.embeddingModelConfig &&
             embeddingModelConfigId == other.embeddingModelConfigId &&
             llamaParseParameters == other.llamaParseParameters &&
@@ -3757,6 +4305,7 @@ private constructor(
             configHash,
             createdAt,
             dataSink,
+            deletionStatus,
             embeddingModelConfig,
             embeddingModelConfigId,
             llamaParseParameters,
@@ -3775,5 +4324,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "Pipeline{id=$id, embeddingConfig=$embeddingConfig, name=$name, projectId=$projectId, configHash=$configHash, createdAt=$createdAt, dataSink=$dataSink, embeddingModelConfig=$embeddingModelConfig, embeddingModelConfigId=$embeddingModelConfigId, llamaParseParameters=$llamaParseParameters, managedPipelineId=$managedPipelineId, metadataConfig=$metadataConfig, pipelineType=$pipelineType, presetRetrievalParameters=$presetRetrievalParameters, sparseModelConfig=$sparseModelConfig, status=$status, transformConfig=$transformConfig, updatedAt=$updatedAt, additionalProperties=$additionalProperties}"
+        "Pipeline{id=$id, embeddingConfig=$embeddingConfig, name=$name, projectId=$projectId, configHash=$configHash, createdAt=$createdAt, dataSink=$dataSink, deletionStatus=$deletionStatus, embeddingModelConfig=$embeddingModelConfig, embeddingModelConfigId=$embeddingModelConfigId, llamaParseParameters=$llamaParseParameters, managedPipelineId=$managedPipelineId, metadataConfig=$metadataConfig, pipelineType=$pipelineType, presetRetrievalParameters=$presetRetrievalParameters, sparseModelConfig=$sparseModelConfig, status=$status, transformConfig=$transformConfig, updatedAt=$updatedAt, additionalProperties=$additionalProperties}"
 }
