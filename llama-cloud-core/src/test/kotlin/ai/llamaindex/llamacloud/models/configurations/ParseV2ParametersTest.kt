@@ -83,6 +83,8 @@ internal class ParseV2ParametersTest {
                                 .annotateLineNumbers(true)
                                 .annotateLinks(true)
                                 .annotateRevisions(true)
+                                .chartsAsImages(true)
+                                .diagramsAsImages(true)
                                 .inlineImages(true)
                                 .tables(
                                     ParseV2Parameters.OutputOptions.Markdown.Tables.builder()
@@ -384,6 +386,8 @@ internal class ParseV2ParametersTest {
                             .annotateLineNumbers(true)
                             .annotateLinks(true)
                             .annotateRevisions(true)
+                            .chartsAsImages(true)
+                            .diagramsAsImages(true)
                             .inlineImages(true)
                             .tables(
                                 ParseV2Parameters.OutputOptions.Markdown.Tables.builder()
@@ -683,6 +687,8 @@ internal class ParseV2ParametersTest {
                                 .annotateLineNumbers(true)
                                 .annotateLinks(true)
                                 .annotateRevisions(true)
+                                .chartsAsImages(true)
+                                .diagramsAsImages(true)
                                 .inlineImages(true)
                                 .tables(
                                     ParseV2Parameters.OutputOptions.Markdown.Tables.builder()

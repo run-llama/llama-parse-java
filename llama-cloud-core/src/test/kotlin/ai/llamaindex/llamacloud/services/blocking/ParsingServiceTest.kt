@@ -100,6 +100,8 @@ internal class ParsingServiceTest {
                                     .annotateLineNumbers(true)
                                     .annotateLinks(true)
                                     .annotateRevisions(true)
+                                    .chartsAsImages(true)
+                                    .diagramsAsImages(true)
                                     .inlineImages(true)
                                     .tables(
                                         ParsingCreateParams.OutputOptions.Markdown.Tables.builder()

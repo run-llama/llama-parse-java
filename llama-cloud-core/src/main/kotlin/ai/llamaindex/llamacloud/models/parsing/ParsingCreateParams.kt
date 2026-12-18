@@ -5405,6 +5405,8 @@ private constructor(
             private val annotateLineNumbers: JsonField<Boolean>,
             private val annotateLinks: JsonField<Boolean>,
             private val annotateRevisions: JsonField<Boolean>,
+            private val chartsAsImages: JsonField<Boolean>,
+            private val diagramsAsImages: JsonField<Boolean>,
             private val inlineImages: JsonField<Boolean>,
             private val tables: JsonField<Tables>,
             private val additionalProperties: MutableMap<String, JsonValue>,
@@ -5421,6 +5423,12 @@ private constructor(
                 @JsonProperty("annotate_revisions")
                 @ExcludeMissing
                 annotateRevisions: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("charts_as_images")
+                @ExcludeMissing
+                chartsAsImages: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("diagrams_as_images")
+                @ExcludeMissing
+                diagramsAsImages: JsonField<Boolean> = JsonMissing.of(),
                 @JsonProperty("inline_images")
                 @ExcludeMissing
                 inlineImages: JsonField<Boolean> = JsonMissing.of(),
@@ -5429,6 +5437,8 @@ private constructor(
                 annotateLineNumbers,
                 annotateLinks,
                 annotateRevisions,
+                chartsAsImages,
+                diagramsAsImages,
                 inlineImages,
                 tables,
                 mutableMapOf(),
@@ -5460,6 +5470,24 @@ private constructor(
              */
             fun annotateRevisions(): Optional<Boolean> =
                 annotateRevisions.getOptional("annotate_revisions")
+
+            /**
+             * Show each chart as a Markdown image of its `layout` crop, with its description as alt
+             * text
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun chartsAsImages(): Optional<Boolean> = chartsAsImages.getOptional("charts_as_images")
+
+            /**
+             * Show transcribed diagrams as Markdown images with their descriptions as alt text
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun diagramsAsImages(): Optional<Boolean> =
+                diagramsAsImages.getOptional("diagrams_as_images")
 
             /**
              * Include Markdown image tags that reference the saved image files. The files are saved
@@ -5509,6 +5537,26 @@ private constructor(
             fun _annotateRevisions(): JsonField<Boolean> = annotateRevisions
 
             /**
+             * Returns the raw JSON value of [chartsAsImages].
+             *
+             * Unlike [chartsAsImages], this method doesn't throw if the JSON field has an
+             * unexpected type.
+             */
+            @JsonProperty("charts_as_images")
+            @ExcludeMissing
+            fun _chartsAsImages(): JsonField<Boolean> = chartsAsImages
+
+            /**
+             * Returns the raw JSON value of [diagramsAsImages].
+             *
+             * Unlike [diagramsAsImages], this method doesn't throw if the JSON field has an
+             * unexpected type.
+             */
+            @JsonProperty("diagrams_as_images")
+            @ExcludeMissing
+            fun _diagramsAsImages(): JsonField<Boolean> = diagramsAsImages
+
+            /**
              * Returns the raw JSON value of [inlineImages].
              *
              * Unlike [inlineImages], this method doesn't throw if the JSON field has an unexpected
@@ -5549,6 +5597,8 @@ private constructor(
                 private var annotateLineNumbers: JsonField<Boolean> = JsonMissing.of()
                 private var annotateLinks: JsonField<Boolean> = JsonMissing.of()
                 private var annotateRevisions: JsonField<Boolean> = JsonMissing.of()
+                private var chartsAsImages: JsonField<Boolean> = JsonMissing.of()
+                private var diagramsAsImages: JsonField<Boolean> = JsonMissing.of()
                 private var inlineImages: JsonField<Boolean> = JsonMissing.of()
                 private var tables: JsonField<Tables> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -5558,6 +5608,8 @@ private constructor(
                     annotateLineNumbers = markdown.annotateLineNumbers
                     annotateLinks = markdown.annotateLinks
                     annotateRevisions = markdown.annotateRevisions
+                    chartsAsImages = markdown.chartsAsImages
+                    diagramsAsImages = markdown.diagramsAsImages
                     inlineImages = markdown.inlineImages
                     tables = markdown.tables
                     additionalProperties = markdown.additionalProperties.toMutableMap()
@@ -5653,6 +5705,70 @@ private constructor(
                 }
 
                 /**
+                 * Show each chart as a Markdown image of its `layout` crop, with its description as
+                 * alt text
+                 */
+                fun chartsAsImages(chartsAsImages: Boolean?) =
+                    chartsAsImages(JsonField.ofNullable(chartsAsImages))
+
+                /**
+                 * Alias for [Builder.chartsAsImages].
+                 *
+                 * This unboxed primitive overload exists for backwards compatibility.
+                 */
+                fun chartsAsImages(chartsAsImages: Boolean) =
+                    chartsAsImages(chartsAsImages as Boolean?)
+
+                /**
+                 * Alias for calling [Builder.chartsAsImages] with `chartsAsImages.orElse(null)`.
+                 */
+                fun chartsAsImages(chartsAsImages: Optional<Boolean>) =
+                    chartsAsImages(chartsAsImages.getOrNull())
+
+                /**
+                 * Sets [Builder.chartsAsImages] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.chartsAsImages] with a well-typed [Boolean]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun chartsAsImages(chartsAsImages: JsonField<Boolean>) = apply {
+                    this.chartsAsImages = chartsAsImages
+                }
+
+                /**
+                 * Show transcribed diagrams as Markdown images with their descriptions as alt text
+                 */
+                fun diagramsAsImages(diagramsAsImages: Boolean?) =
+                    diagramsAsImages(JsonField.ofNullable(diagramsAsImages))
+
+                /**
+                 * Alias for [Builder.diagramsAsImages].
+                 *
+                 * This unboxed primitive overload exists for backwards compatibility.
+                 */
+                fun diagramsAsImages(diagramsAsImages: Boolean) =
+                    diagramsAsImages(diagramsAsImages as Boolean?)
+
+                /**
+                 * Alias for calling [Builder.diagramsAsImages] with
+                 * `diagramsAsImages.orElse(null)`.
+                 */
+                fun diagramsAsImages(diagramsAsImages: Optional<Boolean>) =
+                    diagramsAsImages(diagramsAsImages.getOrNull())
+
+                /**
+                 * Sets [Builder.diagramsAsImages] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.diagramsAsImages] with a well-typed [Boolean]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun diagramsAsImages(diagramsAsImages: JsonField<Boolean>) = apply {
+                    this.diagramsAsImages = diagramsAsImages
+                }
+
+                /**
                  * Include Markdown image tags that reference the saved image files. The files are
                  * saved as `layout` images; get their download URLs with
                  * `expand=images_content_metadata`
@@ -5728,6 +5844,8 @@ private constructor(
                         annotateLineNumbers,
                         annotateLinks,
                         annotateRevisions,
+                        chartsAsImages,
+                        diagramsAsImages,
                         inlineImages,
                         tables,
                         additionalProperties.toMutableMap(),
@@ -5754,6 +5872,8 @@ private constructor(
                 annotateLineNumbers()
                 annotateLinks()
                 annotateRevisions()
+                chartsAsImages()
+                diagramsAsImages()
                 inlineImages()
                 tables().ifPresent { it.validate() }
                 validated = true
@@ -5778,6 +5898,8 @@ private constructor(
                 (if (annotateLineNumbers.asKnown().isPresent) 1 else 0) +
                     (if (annotateLinks.asKnown().isPresent) 1 else 0) +
                     (if (annotateRevisions.asKnown().isPresent) 1 else 0) +
+                    (if (chartsAsImages.asKnown().isPresent) 1 else 0) +
+                    (if (diagramsAsImages.asKnown().isPresent) 1 else 0) +
                     (if (inlineImages.asKnown().isPresent) 1 else 0) +
                     (tables.asKnown().getOrNull()?.validity() ?: 0)
 
@@ -6184,6 +6306,8 @@ private constructor(
                     annotateLineNumbers == other.annotateLineNumbers &&
                     annotateLinks == other.annotateLinks &&
                     annotateRevisions == other.annotateRevisions &&
+                    chartsAsImages == other.chartsAsImages &&
+                    diagramsAsImages == other.diagramsAsImages &&
                     inlineImages == other.inlineImages &&
                     tables == other.tables &&
                     additionalProperties == other.additionalProperties
@@ -6194,6 +6318,8 @@ private constructor(
                     annotateLineNumbers,
                     annotateLinks,
                     annotateRevisions,
+                    chartsAsImages,
+                    diagramsAsImages,
                     inlineImages,
                     tables,
                     additionalProperties,
@@ -6203,7 +6329,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "Markdown{annotateLineNumbers=$annotateLineNumbers, annotateLinks=$annotateLinks, annotateRevisions=$annotateRevisions, inlineImages=$inlineImages, tables=$tables, additionalProperties=$additionalProperties}"
+                "Markdown{annotateLineNumbers=$annotateLineNumbers, annotateLinks=$annotateLinks, annotateRevisions=$annotateRevisions, chartsAsImages=$chartsAsImages, diagramsAsImages=$diagramsAsImages, inlineImages=$inlineImages, tables=$tables, additionalProperties=$additionalProperties}"
         }
 
         /** Spatial text output options for preserving document layout structure */
