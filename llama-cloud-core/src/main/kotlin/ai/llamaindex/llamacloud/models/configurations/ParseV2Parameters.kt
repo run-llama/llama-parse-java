@@ -48,7 +48,7 @@ private constructor(
     private val clientName: JsonField<String>,
     private val cropBox: JsonField<CropBox>,
     private val disableCache: JsonField<Boolean>,
-    private val fastOptions: JsonValue,
+    private val fastOptions: JsonField<FastOptions>,
     private val inputOptions: JsonField<InputOptions>,
     private val outputOptions: JsonField<OutputOptions>,
     private val pageRanges: JsonField<PageRanges>,
@@ -74,7 +74,9 @@ private constructor(
         @JsonProperty("disable_cache")
         @ExcludeMissing
         disableCache: JsonField<Boolean> = JsonMissing.of(),
-        @JsonProperty("fast_options") @ExcludeMissing fastOptions: JsonValue = JsonMissing.of(),
+        @JsonProperty("fast_options")
+        @ExcludeMissing
+        fastOptions: JsonField<FastOptions> = JsonMissing.of(),
         @JsonProperty("input_options")
         @ExcludeMissing
         inputOptions: JsonField<InputOptions> = JsonMissing.of(),
@@ -195,14 +197,12 @@ private constructor(
      *
      * Fast tier uses deterministic algorithms for text extraction without AI enhancement. It's the
      * fastest and most cost-effective option, best suited for simple documents with standard
-     * layouts. Currently has no configurable options but reserved for future expansion.
+     * layouts.
      *
-     * This arbitrary value can be deserialized into a custom type using the `convert` method:
-     * ```java
-     * MyClass myObject = parseV2Parameters.fastOptions().convert(MyClass.class);
-     * ```
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
      */
-    @JsonProperty("fast_options") @ExcludeMissing fun _fastOptions(): JsonValue = fastOptions
+    fun fastOptions(): Optional<FastOptions> = fastOptions.getOptional("fast_options")
 
     /**
      * Format-specific options (HTML, PDF, spreadsheet, presentation). Applied based on detected
@@ -313,6 +313,15 @@ private constructor(
     fun _disableCache(): JsonField<Boolean> = disableCache
 
     /**
+     * Returns the raw JSON value of [fastOptions].
+     *
+     * Unlike [fastOptions], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("fast_options")
+    @ExcludeMissing
+    fun _fastOptions(): JsonField<FastOptions> = fastOptions
+
+    /**
      * Returns the raw JSON value of [inputOptions].
      *
      * Unlike [inputOptions], this method doesn't throw if the JSON field has an unexpected type.
@@ -415,7 +424,7 @@ private constructor(
         private var clientName: JsonField<String> = JsonMissing.of()
         private var cropBox: JsonField<CropBox> = JsonMissing.of()
         private var disableCache: JsonField<Boolean> = JsonMissing.of()
-        private var fastOptions: JsonValue = JsonMissing.of()
+        private var fastOptions: JsonField<FastOptions> = JsonMissing.of()
         private var inputOptions: JsonField<InputOptions> = JsonMissing.of()
         private var outputOptions: JsonField<OutputOptions> = JsonMissing.of()
         private var pageRanges: JsonField<PageRanges> = JsonMissing.of()
@@ -592,10 +601,23 @@ private constructor(
          *
          * Fast tier uses deterministic algorithms for text extraction without AI enhancement. It's
          * the fastest and most cost-effective option, best suited for simple documents with
-         * standard layouts. Currently has no configurable options but reserved for future
-         * expansion.
+         * standard layouts.
          */
-        fun fastOptions(fastOptions: JsonValue) = apply { this.fastOptions = fastOptions }
+        fun fastOptions(fastOptions: FastOptions?) = fastOptions(JsonField.ofNullable(fastOptions))
+
+        /** Alias for calling [Builder.fastOptions] with `fastOptions.orElse(null)`. */
+        fun fastOptions(fastOptions: Optional<FastOptions>) = fastOptions(fastOptions.getOrNull())
+
+        /**
+         * Sets [Builder.fastOptions] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.fastOptions] with a well-typed [FastOptions] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun fastOptions(fastOptions: JsonField<FastOptions>) = apply {
+            this.fastOptions = fastOptions
+        }
 
         /**
          * Format-specific options (HTML, PDF, spreadsheet, presentation). Applied based on detected
@@ -814,6 +836,7 @@ private constructor(
         clientName()
         cropBox().ifPresent { it.validate() }
         disableCache()
+        fastOptions().ifPresent { it.validate() }
         inputOptions().ifPresent { it.validate() }
         outputOptions().ifPresent { it.validate() }
         pageRanges().ifPresent { it.validate() }
@@ -846,6 +869,7 @@ private constructor(
             (if (clientName.asKnown().isPresent) 1 else 0) +
             (cropBox.asKnown().getOrNull()?.validity() ?: 0) +
             (if (disableCache.asKnown().isPresent) 1 else 0) +
+            (fastOptions.asKnown().getOrNull()?.validity() ?: 0) +
             (inputOptions.asKnown().getOrNull()?.validity() ?: 0) +
             (outputOptions.asKnown().getOrNull()?.validity() ?: 0) +
             (pageRanges.asKnown().getOrNull()?.validity() ?: 0) +
@@ -1655,6 +1679,181 @@ private constructor(
 
         override fun toString() =
             "CropBox{bottom=$bottom, left=$left, right=$right, top=$top, additionalProperties=$additionalProperties}"
+    }
+
+    /**
+     * Options for fast tier parsing (rule-based, no AI).
+     *
+     * Fast tier uses deterministic algorithms for text extraction without AI enhancement. It's the
+     * fastest and most cost-effective option, best suited for simple documents with standard
+     * layouts.
+     */
+    class FastOptions
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+    private constructor(
+        private val preserveTypographicPunctuation: JsonField<Boolean>,
+        private val additionalProperties: MutableMap<String, JsonValue>,
+    ) {
+
+        @JsonCreator
+        private constructor(
+            @JsonProperty("preserve_typographic_punctuation")
+            @ExcludeMissing
+            preserveTypographicPunctuation: JsonField<Boolean> = JsonMissing.of()
+        ) : this(preserveTypographicPunctuation, mutableMapOf())
+
+        /**
+         * Keep curly quotes, dashes and minus signs from the PDF text layer instead of ASCII forms.
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun preserveTypographicPunctuation(): Optional<Boolean> =
+            preserveTypographicPunctuation.getOptional("preserve_typographic_punctuation")
+
+        /**
+         * Returns the raw JSON value of [preserveTypographicPunctuation].
+         *
+         * Unlike [preserveTypographicPunctuation], this method doesn't throw if the JSON field has
+         * an unexpected type.
+         */
+        @JsonProperty("preserve_typographic_punctuation")
+        @ExcludeMissing
+        fun _preserveTypographicPunctuation(): JsonField<Boolean> = preserveTypographicPunctuation
+
+        @JsonAnySetter
+        private fun putAdditionalProperty(key: String, value: JsonValue) {
+            additionalProperties.put(key, value)
+        }
+
+        @JsonAnyGetter
+        @ExcludeMissing
+        fun _additionalProperties(): Map<String, JsonValue> =
+            Collections.unmodifiableMap(additionalProperties)
+
+        fun toBuilder() = Builder().from(this)
+
+        companion object {
+
+            /** Returns a mutable builder for constructing an instance of [FastOptions]. */
+            @JvmStatic fun builder() = Builder()
+        }
+
+        /** A builder for [FastOptions]. */
+        class Builder internal constructor() {
+
+            private var preserveTypographicPunctuation: JsonField<Boolean> = JsonMissing.of()
+            private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+            @JvmSynthetic
+            internal fun from(fastOptions: FastOptions) = apply {
+                preserveTypographicPunctuation = fastOptions.preserveTypographicPunctuation
+                additionalProperties = fastOptions.additionalProperties.toMutableMap()
+            }
+
+            /**
+             * Keep curly quotes, dashes and minus signs from the PDF text layer instead of ASCII
+             * forms.
+             */
+            fun preserveTypographicPunctuation(preserveTypographicPunctuation: Boolean) =
+                preserveTypographicPunctuation(JsonField.of(preserveTypographicPunctuation))
+
+            /**
+             * Sets [Builder.preserveTypographicPunctuation] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.preserveTypographicPunctuation] with a well-typed
+             * [Boolean] value instead. This method is primarily for setting the field to an
+             * undocumented or not yet supported value.
+             */
+            fun preserveTypographicPunctuation(preserveTypographicPunctuation: JsonField<Boolean>) =
+                apply {
+                    this.preserveTypographicPunctuation = preserveTypographicPunctuation
+                }
+
+            fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                additionalProperties.put(key, value)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.putAll(additionalProperties)
+            }
+
+            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+
+            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                keys.forEach(::removeAdditionalProperty)
+            }
+
+            /**
+             * Returns an immutable instance of [FastOptions].
+             *
+             * Further updates to this [Builder] will not mutate the returned instance.
+             */
+            fun build(): FastOptions =
+                FastOptions(preserveTypographicPunctuation, additionalProperties.toMutableMap())
+        }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws LlamaCloudInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): FastOptions = apply {
+            if (validated) {
+                return@apply
+            }
+
+            preserveTypographicPunctuation()
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: LlamaCloudInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        @JvmSynthetic
+        internal fun validity(): Int =
+            (if (preserveTypographicPunctuation.asKnown().isPresent) 1 else 0)
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is FastOptions &&
+                preserveTypographicPunctuation == other.preserveTypographicPunctuation &&
+                additionalProperties == other.additionalProperties
+        }
+
+        private val hashCode: Int by lazy {
+            Objects.hash(preserveTypographicPunctuation, additionalProperties)
+        }
+
+        override fun hashCode(): Int = hashCode
+
+        override fun toString() =
+            "FastOptions{preserveTypographicPunctuation=$preserveTypographicPunctuation, additionalProperties=$additionalProperties}"
     }
 
     /**

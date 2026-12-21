@@ -88,7 +88,11 @@ internal class ServiceParamsTest {
                         .build()
                 )
                 .disableCache(true)
-                .fastOptions(JsonValue.from(mapOf<String, Any>()))
+                .fastOptions(
+                    ParsingCreateParams.FastOptions.builder()
+                        .preserveTypographicPunctuation(true)
+                        .build()
+                )
                 .fileId("file_id")
                 .httpProxy("https:")
                 .inputOptions(

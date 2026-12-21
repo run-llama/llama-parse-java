@@ -31,7 +31,11 @@ internal class ParsingCreateParamsTest {
                     .build()
             )
             .disableCache(true)
-            .fastOptions(JsonValue.from(mapOf<String, Any>()))
+            .fastOptions(
+                ParsingCreateParams.FastOptions.builder()
+                    .preserveTypographicPunctuation(true)
+                    .build()
+            )
             .fileId("file_id")
             .httpProxy("https:")
             .inputOptions(
@@ -341,7 +345,11 @@ internal class ParsingCreateParamsTest {
                         .build()
                 )
                 .disableCache(true)
-                .fastOptions(JsonValue.from(mapOf<String, Any>()))
+                .fastOptions(
+                    ParsingCreateParams.FastOptions.builder()
+                        .preserveTypographicPunctuation(true)
+                        .build()
+                )
                 .fileId("file_id")
                 .httpProxy("https:")
                 .inputOptions(
@@ -683,7 +691,11 @@ internal class ParsingCreateParamsTest {
                         .build()
                 )
                 .disableCache(true)
-                .fastOptions(JsonValue.from(mapOf<String, Any>()))
+                .fastOptions(
+                    ParsingCreateParams.FastOptions.builder()
+                        .preserveTypographicPunctuation(true)
+                        .build()
+                )
                 .fileId("file_id")
                 .httpProxy("https:")
                 .inputOptions(
@@ -997,7 +1009,12 @@ internal class ParsingCreateParamsTest {
                     .build()
             )
         assertThat(body.disableCache()).contains(true)
-        assertThat(body._fastOptions()).isEqualTo(JsonValue.from(mapOf<String, Any>()))
+        assertThat(body.fastOptions())
+            .contains(
+                ParsingCreateParams.FastOptions.builder()
+                    .preserveTypographicPunctuation(true)
+                    .build()
+            )
         assertThat(body.fileId()).contains("file_id")
         assertThat(body.httpProxy()).contains("https:")
         assertThat(body.inputOptions())
