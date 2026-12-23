@@ -187,6 +187,7 @@ private constructor(
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
+    @Deprecated("deprecated")
     fun extractionTarget(): Optional<ExtractionTarget> =
         extractionTarget.getOptional("extraction_target")
 
@@ -341,6 +342,7 @@ private constructor(
      * Unlike [extractionTarget], this method doesn't throw if the JSON field has an unexpected
      * type.
      */
+    @Deprecated("deprecated")
     @JsonProperty("extraction_target")
     @ExcludeMissing
     fun _extractionTarget(): JsonField<ExtractionTarget> = extractionTarget
@@ -615,6 +617,7 @@ private constructor(
          * Deprecated. Define repeating items as an array in data_schema instead of using per_page
          * or per_table_row.
          */
+        @Deprecated("deprecated")
         fun extractionTarget(extractionTarget: ExtractionTarget) =
             extractionTarget(JsonField.of(extractionTarget))
 
@@ -625,6 +628,7 @@ private constructor(
          * value instead. This method is primarily for setting the field to an undocumented or not
          * yet supported value.
          */
+        @Deprecated("deprecated")
         fun extractionTarget(extractionTarget: JsonField<ExtractionTarget>) = apply {
             this.extractionTarget = extractionTarget
         }
@@ -1216,6 +1220,7 @@ private constructor(
      * Deprecated. Define repeating items as an array in data_schema instead of using per_page or
      * per_table_row.
      */
+    @Deprecated("deprecated")
     class ExtractionTarget @JsonCreator private constructor(private val value: JsonField<String>) :
         Enum {
 

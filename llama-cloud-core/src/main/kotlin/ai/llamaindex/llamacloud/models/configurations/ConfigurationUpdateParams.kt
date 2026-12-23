@@ -1117,6 +1117,7 @@ private constructor(
              * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
              *   if the server responded with an unexpected value).
              */
+            @Deprecated("deprecated")
             fun generateAdditionalMetadata(): Optional<Boolean> =
                 generateAdditionalMetadata.getOptional("generate_additional_metadata")
 
@@ -1147,6 +1148,7 @@ private constructor(
              * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
              *   if the server responded with an unexpected value).
              */
+            @Deprecated("deprecated")
             fun specialization(): Optional<String> = specialization.getOptional("specialization")
 
             /**
@@ -1156,6 +1158,7 @@ private constructor(
              * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
              *   if the server responded with an unexpected value).
              */
+            @Deprecated("deprecated")
             fun tableMergeSensitivity(): Optional<TableMergeSensitivity> =
                 tableMergeSensitivity.getOptional("table_merge_sensitivity")
 
@@ -1175,6 +1178,7 @@ private constructor(
              * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
              *   if the server responded with an unexpected value).
              */
+            @Deprecated("deprecated")
             fun useExperimentalProcessing(): Optional<Boolean> =
                 useExperimentalProcessing.getOptional("use_experimental_processing")
 
@@ -1204,6 +1208,7 @@ private constructor(
              * Unlike [generateAdditionalMetadata], this method doesn't throw if the JSON field has
              * an unexpected type.
              */
+            @Deprecated("deprecated")
             @JsonProperty("generate_additional_metadata")
             @ExcludeMissing
             fun _generateAdditionalMetadata(): JsonField<Boolean> = generateAdditionalMetadata
@@ -1234,6 +1239,7 @@ private constructor(
              * Unlike [specialization], this method doesn't throw if the JSON field has an
              * unexpected type.
              */
+            @Deprecated("deprecated")
             @JsonProperty("specialization")
             @ExcludeMissing
             fun _specialization(): JsonField<String> = specialization
@@ -1244,6 +1250,7 @@ private constructor(
              * Unlike [tableMergeSensitivity], this method doesn't throw if the JSON field has an
              * unexpected type.
              */
+            @Deprecated("deprecated")
             @JsonProperty("table_merge_sensitivity")
             @ExcludeMissing
             fun _tableMergeSensitivity(): JsonField<TableMergeSensitivity> = tableMergeSensitivity
@@ -1261,6 +1268,7 @@ private constructor(
              * Unlike [useExperimentalProcessing], this method doesn't throw if the JSON field has
              * an unexpected type.
              */
+            @Deprecated("deprecated")
             @JsonProperty("use_experimental_processing")
             @ExcludeMissing
             fun _useExperimentalProcessing(): JsonField<Boolean> = useExperimentalProcessing
@@ -1374,6 +1382,7 @@ private constructor(
                  * Deprecated: controlled by `tier`. Whether to generate additional metadata (title,
                  * description) for each extracted region. Honored only on `agentic`.
                  */
+                @Deprecated("deprecated")
                 fun generateAdditionalMetadata(generateAdditionalMetadata: Boolean) =
                     generateAdditionalMetadata(JsonField.of(generateAdditionalMetadata))
 
@@ -1384,6 +1393,7 @@ private constructor(
                  * [Boolean] value instead. This method is primarily for setting the field to an
                  * undocumented or not yet supported value.
                  */
+                @Deprecated("deprecated")
                 fun generateAdditionalMetadata(generateAdditionalMetadata: JsonField<Boolean>) =
                     apply {
                         this.generateAdditionalMetadata = generateAdditionalMetadata
@@ -1444,12 +1454,14 @@ private constructor(
                  * 'financial-enhanced', 'financial-precise'. Default None uses the general-purpose
                  * pipeline. Honored only on `agentic`.
                  */
+                @Deprecated("deprecated")
                 fun specialization(specialization: String?) =
                     specialization(JsonField.ofNullable(specialization))
 
                 /**
                  * Alias for calling [Builder.specialization] with `specialization.orElse(null)`.
                  */
+                @Deprecated("deprecated")
                 fun specialization(specialization: Optional<String>) =
                     specialization(specialization.getOrNull())
 
@@ -1460,6 +1472,7 @@ private constructor(
                  * instead. This method is primarily for setting the field to an undocumented or not
                  * yet supported value.
                  */
+                @Deprecated("deprecated")
                 fun specialization(specialization: JsonField<String>) = apply {
                     this.specialization = specialization
                 }
@@ -1468,6 +1481,7 @@ private constructor(
                  * Deprecated: controlled by `tier`. Influences how likely similar-looking regions
                  * are merged into a single table. Honored only on `agentic`.
                  */
+                @Deprecated("deprecated")
                 fun tableMergeSensitivity(tableMergeSensitivity: TableMergeSensitivity) =
                     tableMergeSensitivity(JsonField.of(tableMergeSensitivity))
 
@@ -1478,6 +1492,7 @@ private constructor(
                  * [TableMergeSensitivity] value instead. This method is primarily for setting the
                  * field to an undocumented or not yet supported value.
                  */
+                @Deprecated("deprecated")
                 fun tableMergeSensitivity(tableMergeSensitivity: JsonField<TableMergeSensitivity>) =
                     apply {
                         this.tableMergeSensitivity = tableMergeSensitivity
@@ -1502,6 +1517,7 @@ private constructor(
                  * Deprecated: controlled by `tier`. Enables experimental processing. Honored only
                  * on `agentic`.
                  */
+                @Deprecated("deprecated")
                 fun useExperimentalProcessing(useExperimentalProcessing: Boolean) =
                     useExperimentalProcessing(JsonField.of(useExperimentalProcessing))
 
@@ -1512,6 +1528,7 @@ private constructor(
                  * [Boolean] value instead. This method is primarily for setting the field to an
                  * undocumented or not yet supported value.
                  */
+                @Deprecated("deprecated")
                 fun useExperimentalProcessing(useExperimentalProcessing: JsonField<Boolean>) =
                     apply {
                         this.useExperimentalProcessing = useExperimentalProcessing
@@ -1627,6 +1644,7 @@ private constructor(
              * Deprecated: controlled by `tier`. Influences how likely similar-looking regions are
              * merged into a single table. Honored only on `agentic`.
              */
+            @Deprecated("deprecated")
             class TableMergeSensitivity
             @JsonCreator
             private constructor(private val value: JsonField<String>) : Enum {
