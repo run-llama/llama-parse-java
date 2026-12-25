@@ -5,6 +5,7 @@ package ai.llamaindex.llamacloud.models.classify
 import ai.llamaindex.llamacloud.core.jsonMapper
 import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
 import java.time.OffsetDateTime
+import kotlin.jvm.optionals.getOrNull
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -49,12 +50,24 @@ internal class ClassifyCreateResponseTest {
                         .confidence(0.0)
                         .reasoning("reasoning")
                         .type("type")
+                        .truncated(true)
                         .build()
                 )
                 .transactionId("transaction_id")
                 .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .usage(
-                    ClassifyCreateResponse.Usage.builder().credits(30.0).parseCredits(3.0).build()
+                    ClassifyCreateResponse.Usage.builder()
+                        .classifyCredits(3.0)
+                        .credits(30.0)
+                        .parseCredits(3.0)
+                        .build()
+                )
+                .addWarning(
+                    ClassifyCreateResponse.Warning.builder()
+                        .code(ClassifyCreateResponse.Warning.Code.CATCH_ALL_RULE)
+                        .message("message")
+                        .addRuleType("string")
+                        .build()
                 )
                 .build()
 
@@ -92,14 +105,31 @@ internal class ClassifyCreateResponseTest {
         assertThat(classifyCreateResponse.parseJobId()).contains("parse_job_id")
         assertThat(classifyCreateResponse.result())
             .contains(
-                ClassifyResult.builder().confidence(0.0).reasoning("reasoning").type("type").build()
+                ClassifyResult.builder()
+                    .confidence(0.0)
+                    .reasoning("reasoning")
+                    .type("type")
+                    .truncated(true)
+                    .build()
             )
         assertThat(classifyCreateResponse.transactionId()).contains("transaction_id")
         assertThat(classifyCreateResponse.updatedAt())
             .contains(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
         assertThat(classifyCreateResponse.usage())
             .contains(
-                ClassifyCreateResponse.Usage.builder().credits(30.0).parseCredits(3.0).build()
+                ClassifyCreateResponse.Usage.builder()
+                    .classifyCredits(3.0)
+                    .credits(30.0)
+                    .parseCredits(3.0)
+                    .build()
+            )
+        assertThat(classifyCreateResponse.warnings().getOrNull())
+            .containsExactly(
+                ClassifyCreateResponse.Warning.builder()
+                    .code(ClassifyCreateResponse.Warning.Code.CATCH_ALL_RULE)
+                    .message("message")
+                    .addRuleType("string")
+                    .build()
             )
     }
 
@@ -143,12 +173,24 @@ internal class ClassifyCreateResponseTest {
                         .confidence(0.0)
                         .reasoning("reasoning")
                         .type("type")
+                        .truncated(true)
                         .build()
                 )
                 .transactionId("transaction_id")
                 .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .usage(
-                    ClassifyCreateResponse.Usage.builder().credits(30.0).parseCredits(3.0).build()
+                    ClassifyCreateResponse.Usage.builder()
+                        .classifyCredits(3.0)
+                        .credits(30.0)
+                        .parseCredits(3.0)
+                        .build()
+                )
+                .addWarning(
+                    ClassifyCreateResponse.Warning.builder()
+                        .code(ClassifyCreateResponse.Warning.Code.CATCH_ALL_RULE)
+                        .message("message")
+                        .addRuleType("string")
+                        .build()
                 )
                 .build()
 

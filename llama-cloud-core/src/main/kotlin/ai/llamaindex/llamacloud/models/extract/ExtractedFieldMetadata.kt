@@ -54,19 +54,21 @@ private constructor(
         documentMetadata.getOptional("document_metadata")
 
     /**
-     * Per-page metadata when extraction_target is per_page
+     * Deprecated. Per-page metadata when extraction_target is per_page.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
+    @Deprecated("deprecated")
     fun pageMetadata(): Optional<List<PageMetadata>> = pageMetadata.getOptional("page_metadata")
 
     /**
-     * Per-row metadata when extraction_target is per_table_row
+     * Deprecated. Per-row metadata when extraction_target is per_table_row.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
+    @Deprecated("deprecated")
     fun rowMetadata(): Optional<List<RowMetadata>> = rowMetadata.getOptional("row_metadata")
 
     /**
@@ -84,6 +86,7 @@ private constructor(
      *
      * Unlike [pageMetadata], this method doesn't throw if the JSON field has an unexpected type.
      */
+    @Deprecated("deprecated")
     @JsonProperty("page_metadata")
     @ExcludeMissing
     fun _pageMetadata(): JsonField<List<PageMetadata>> = pageMetadata
@@ -93,6 +96,7 @@ private constructor(
      *
      * Unlike [rowMetadata], this method doesn't throw if the JSON field has an unexpected type.
      */
+    @Deprecated("deprecated")
     @JsonProperty("row_metadata")
     @ExcludeMissing
     fun _rowMetadata(): JsonField<List<RowMetadata>> = rowMetadata
@@ -155,11 +159,13 @@ private constructor(
             this.documentMetadata = documentMetadata
         }
 
-        /** Per-page metadata when extraction_target is per_page */
+        /** Deprecated. Per-page metadata when extraction_target is per_page. */
+        @Deprecated("deprecated")
         fun pageMetadata(pageMetadata: List<PageMetadata>?) =
             pageMetadata(JsonField.ofNullable(pageMetadata))
 
         /** Alias for calling [Builder.pageMetadata] with `pageMetadata.orElse(null)`. */
+        @Deprecated("deprecated")
         fun pageMetadata(pageMetadata: Optional<List<PageMetadata>>) =
             pageMetadata(pageMetadata.getOrNull())
 
@@ -170,6 +176,7 @@ private constructor(
          * value instead. This method is primarily for setting the field to an undocumented or not
          * yet supported value.
          */
+        @Deprecated("deprecated")
         fun pageMetadata(pageMetadata: JsonField<List<PageMetadata>>) = apply {
             this.pageMetadata = pageMetadata.map { it.toMutableList() }
         }
@@ -179,6 +186,7 @@ private constructor(
          *
          * @throws IllegalStateException if the field was previously set to a non-list.
          */
+        @Deprecated("deprecated")
         fun addPageMetadata(pageMetadata: PageMetadata) = apply {
             this.pageMetadata =
                 (this.pageMetadata ?: JsonField.of(mutableListOf())).also {
@@ -186,11 +194,13 @@ private constructor(
                 }
         }
 
-        /** Per-row metadata when extraction_target is per_table_row */
+        /** Deprecated. Per-row metadata when extraction_target is per_table_row. */
+        @Deprecated("deprecated")
         fun rowMetadata(rowMetadata: List<RowMetadata>?) =
             rowMetadata(JsonField.ofNullable(rowMetadata))
 
         /** Alias for calling [Builder.rowMetadata] with `rowMetadata.orElse(null)`. */
+        @Deprecated("deprecated")
         fun rowMetadata(rowMetadata: Optional<List<RowMetadata>>) =
             rowMetadata(rowMetadata.getOrNull())
 
@@ -201,6 +211,7 @@ private constructor(
          * instead. This method is primarily for setting the field to an undocumented or not yet
          * supported value.
          */
+        @Deprecated("deprecated")
         fun rowMetadata(rowMetadata: JsonField<List<RowMetadata>>) = apply {
             this.rowMetadata = rowMetadata.map { it.toMutableList() }
         }
@@ -210,6 +221,7 @@ private constructor(
          *
          * @throws IllegalStateException if the field was previously set to a non-list.
          */
+        @Deprecated("deprecated")
         fun addRowMetadata(rowMetadata: RowMetadata) = apply {
             this.rowMetadata =
                 (this.rowMetadata ?: JsonField.of(mutableListOf())).also {

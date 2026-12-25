@@ -30,6 +30,7 @@ internal class CodeItemTest {
                         .startIndex(0L)
                         .build()
                 )
+                .description("description")
                 .language("language")
                 .type(CodeItem.Type.CODE)
                 .build()
@@ -51,6 +52,7 @@ internal class CodeItemTest {
                     .startIndex(0L)
                     .build()
             )
+        assertThat(codeItem.description()).contains("description")
         assertThat(codeItem.language()).contains("language")
         assertThat(codeItem.type()).contains(CodeItem.Type.CODE)
     }
@@ -76,6 +78,7 @@ internal class CodeItemTest {
                         .startIndex(0L)
                         .build()
                 )
+                .description("description")
                 .language("language")
                 .type(CodeItem.Type.CODE)
                 .build()

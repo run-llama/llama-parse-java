@@ -5,6 +5,7 @@ package ai.llamaindex.llamacloud.models.classify
 import ai.llamaindex.llamacloud.core.jsonMapper
 import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
 import java.time.OffsetDateTime
+import kotlin.jvm.optionals.getOrNull
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -49,11 +50,25 @@ internal class ClassifyGetResponseTest {
                         .confidence(0.0)
                         .reasoning("reasoning")
                         .type("type")
+                        .truncated(true)
                         .build()
                 )
                 .transactionId("transaction_id")
                 .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
-                .usage(ClassifyGetResponse.Usage.builder().credits(30.0).parseCredits(3.0).build())
+                .usage(
+                    ClassifyGetResponse.Usage.builder()
+                        .classifyCredits(3.0)
+                        .credits(30.0)
+                        .parseCredits(3.0)
+                        .build()
+                )
+                .addWarning(
+                    ClassifyGetResponse.Warning.builder()
+                        .code(ClassifyGetResponse.Warning.Code.CATCH_ALL_RULE)
+                        .message("message")
+                        .addRuleType("string")
+                        .build()
+                )
                 .build()
 
         assertThat(classifyGetResponse.id()).isEqualTo("id")
@@ -89,13 +104,32 @@ internal class ClassifyGetResponseTest {
         assertThat(classifyGetResponse.parseJobId()).contains("parse_job_id")
         assertThat(classifyGetResponse.result())
             .contains(
-                ClassifyResult.builder().confidence(0.0).reasoning("reasoning").type("type").build()
+                ClassifyResult.builder()
+                    .confidence(0.0)
+                    .reasoning("reasoning")
+                    .type("type")
+                    .truncated(true)
+                    .build()
             )
         assertThat(classifyGetResponse.transactionId()).contains("transaction_id")
         assertThat(classifyGetResponse.updatedAt())
             .contains(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
         assertThat(classifyGetResponse.usage())
-            .contains(ClassifyGetResponse.Usage.builder().credits(30.0).parseCredits(3.0).build())
+            .contains(
+                ClassifyGetResponse.Usage.builder()
+                    .classifyCredits(3.0)
+                    .credits(30.0)
+                    .parseCredits(3.0)
+                    .build()
+            )
+        assertThat(classifyGetResponse.warnings().getOrNull())
+            .containsExactly(
+                ClassifyGetResponse.Warning.builder()
+                    .code(ClassifyGetResponse.Warning.Code.CATCH_ALL_RULE)
+                    .message("message")
+                    .addRuleType("string")
+                    .build()
+            )
     }
 
     @Test
@@ -138,11 +172,25 @@ internal class ClassifyGetResponseTest {
                         .confidence(0.0)
                         .reasoning("reasoning")
                         .type("type")
+                        .truncated(true)
                         .build()
                 )
                 .transactionId("transaction_id")
                 .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
-                .usage(ClassifyGetResponse.Usage.builder().credits(30.0).parseCredits(3.0).build())
+                .usage(
+                    ClassifyGetResponse.Usage.builder()
+                        .classifyCredits(3.0)
+                        .credits(30.0)
+                        .parseCredits(3.0)
+                        .build()
+                )
+                .addWarning(
+                    ClassifyGetResponse.Warning.builder()
+                        .code(ClassifyGetResponse.Warning.Code.CATCH_ALL_RULE)
+                        .message("message")
+                        .addRuleType("string")
+                        .build()
+                )
                 .build()
 
         val roundtrippedClassifyGetResponse =

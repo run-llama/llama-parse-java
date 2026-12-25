@@ -48,7 +48,7 @@ private constructor(
     private val clientName: JsonField<String>,
     private val cropBox: JsonField<CropBox>,
     private val disableCache: JsonField<Boolean>,
-    private val fastOptions: JsonValue,
+    private val fastOptions: JsonField<FastOptions>,
     private val inputOptions: JsonField<InputOptions>,
     private val outputOptions: JsonField<OutputOptions>,
     private val pageRanges: JsonField<PageRanges>,
@@ -74,7 +74,9 @@ private constructor(
         @JsonProperty("disable_cache")
         @ExcludeMissing
         disableCache: JsonField<Boolean> = JsonMissing.of(),
-        @JsonProperty("fast_options") @ExcludeMissing fastOptions: JsonValue = JsonMissing.of(),
+        @JsonProperty("fast_options")
+        @ExcludeMissing
+        fastOptions: JsonField<FastOptions> = JsonMissing.of(),
         @JsonProperty("input_options")
         @ExcludeMissing
         inputOptions: JsonField<InputOptions> = JsonMissing.of(),
@@ -142,9 +144,9 @@ private constructor(
      *
      * Current `latest` by tier:
      * - `fast`: `2026-11-30`
-     * - `cost_effective`: `2026-12-01`
-     * - `agentic`: `2026-12-01`
-     * - `agentic_plus`: `2026-11-30`
+     * - `cost_effective`: `2026-12-15`
+     * - `agentic`: `2026-12-15`
+     * - `agentic_plus`: `2026-12-14`
      *
      * Full list: `GET /api/v2/parse/versions`.
      *
@@ -195,14 +197,12 @@ private constructor(
      *
      * Fast tier uses deterministic algorithms for text extraction without AI enhancement. It's the
      * fastest and most cost-effective option, best suited for simple documents with standard
-     * layouts. Currently has no configurable options but reserved for future expansion.
+     * layouts.
      *
-     * This arbitrary value can be deserialized into a custom type using the `convert` method:
-     * ```java
-     * MyClass myObject = parseV2Parameters.fastOptions().convert(MyClass.class);
-     * ```
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
      */
-    @JsonProperty("fast_options") @ExcludeMissing fun _fastOptions(): JsonValue = fastOptions
+    fun fastOptions(): Optional<FastOptions> = fastOptions.getOptional("fast_options")
 
     /**
      * Format-specific options (HTML, PDF, spreadsheet, presentation). Applied based on detected
@@ -313,6 +313,15 @@ private constructor(
     fun _disableCache(): JsonField<Boolean> = disableCache
 
     /**
+     * Returns the raw JSON value of [fastOptions].
+     *
+     * Unlike [fastOptions], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("fast_options")
+    @ExcludeMissing
+    fun _fastOptions(): JsonField<FastOptions> = fastOptions
+
+    /**
      * Returns the raw JSON value of [inputOptions].
      *
      * Unlike [inputOptions], this method doesn't throw if the JSON field has an unexpected type.
@@ -415,7 +424,7 @@ private constructor(
         private var clientName: JsonField<String> = JsonMissing.of()
         private var cropBox: JsonField<CropBox> = JsonMissing.of()
         private var disableCache: JsonField<Boolean> = JsonMissing.of()
-        private var fastOptions: JsonValue = JsonMissing.of()
+        private var fastOptions: JsonField<FastOptions> = JsonMissing.of()
         private var inputOptions: JsonField<InputOptions> = JsonMissing.of()
         private var outputOptions: JsonField<OutputOptions> = JsonMissing.of()
         private var pageRanges: JsonField<PageRanges> = JsonMissing.of()
@@ -480,9 +489,9 @@ private constructor(
          *
          * Current `latest` by tier:
          * - `fast`: `2026-11-30`
-         * - `cost_effective`: `2026-12-01`
-         * - `agentic`: `2026-12-01`
-         * - `agentic_plus`: `2026-11-30`
+         * - `cost_effective`: `2026-12-15`
+         * - `agentic`: `2026-12-15`
+         * - `agentic_plus`: `2026-12-14`
          *
          * Full list: `GET /api/v2/parse/versions`.
          */
@@ -592,10 +601,23 @@ private constructor(
          *
          * Fast tier uses deterministic algorithms for text extraction without AI enhancement. It's
          * the fastest and most cost-effective option, best suited for simple documents with
-         * standard layouts. Currently has no configurable options but reserved for future
-         * expansion.
+         * standard layouts.
          */
-        fun fastOptions(fastOptions: JsonValue) = apply { this.fastOptions = fastOptions }
+        fun fastOptions(fastOptions: FastOptions?) = fastOptions(JsonField.ofNullable(fastOptions))
+
+        /** Alias for calling [Builder.fastOptions] with `fastOptions.orElse(null)`. */
+        fun fastOptions(fastOptions: Optional<FastOptions>) = fastOptions(fastOptions.getOrNull())
+
+        /**
+         * Sets [Builder.fastOptions] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.fastOptions] with a well-typed [FastOptions] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun fastOptions(fastOptions: JsonField<FastOptions>) = apply {
+            this.fastOptions = fastOptions
+        }
 
         /**
          * Format-specific options (HTML, PDF, spreadsheet, presentation). Applied based on detected
@@ -814,6 +836,7 @@ private constructor(
         clientName()
         cropBox().ifPresent { it.validate() }
         disableCache()
+        fastOptions().ifPresent { it.validate() }
         inputOptions().ifPresent { it.validate() }
         outputOptions().ifPresent { it.validate() }
         pageRanges().ifPresent { it.validate() }
@@ -846,6 +869,7 @@ private constructor(
             (if (clientName.asKnown().isPresent) 1 else 0) +
             (cropBox.asKnown().getOrNull()?.validity() ?: 0) +
             (if (disableCache.asKnown().isPresent) 1 else 0) +
+            (fastOptions.asKnown().getOrNull()?.validity() ?: 0) +
             (inputOptions.asKnown().getOrNull()?.validity() ?: 0) +
             (outputOptions.asKnown().getOrNull()?.validity() ?: 0) +
             (pageRanges.asKnown().getOrNull()?.validity() ?: 0) +
@@ -1011,9 +1035,9 @@ private constructor(
      *
      * Current `latest` by tier:
      * - `fast`: `2026-11-30`
-     * - `cost_effective`: `2026-12-01`
-     * - `agentic`: `2026-12-01`
-     * - `agentic_plus`: `2026-11-30`
+     * - `cost_effective`: `2026-12-15`
+     * - `agentic`: `2026-12-15`
+     * - `agentic_plus`: `2026-12-14`
      *
      * Full list: `GET /api/v2/parse/versions`.
      */
@@ -1033,7 +1057,9 @@ private constructor(
 
             @JvmField val LATEST = of("latest")
 
-            @JvmField val _2026_12_01 = of("2026-12-01")
+            @JvmField val _2026_12_15 = of("2026-12-15")
+
+            @JvmField val _2026_12_14 = of("2026-12-14")
 
             @JvmField val _2026_11_30 = of("2026-11-30")
 
@@ -1043,7 +1069,8 @@ private constructor(
         /** An enum containing [Version]'s known values. */
         enum class Known {
             LATEST,
-            _2026_12_01,
+            _2026_12_15,
+            _2026_12_14,
             _2026_11_30,
         }
 
@@ -1058,7 +1085,8 @@ private constructor(
          */
         enum class Value {
             LATEST,
-            _2026_12_01,
+            _2026_12_15,
+            _2026_12_14,
             _2026_11_30,
             /** An enum member indicating that [Version] was instantiated with an unknown value. */
             _UNKNOWN,
@@ -1074,7 +1102,8 @@ private constructor(
         fun value(): Value =
             when (this) {
                 LATEST -> Value.LATEST
-                _2026_12_01 -> Value._2026_12_01
+                _2026_12_15 -> Value._2026_12_15
+                _2026_12_14 -> Value._2026_12_14
                 _2026_11_30 -> Value._2026_11_30
                 else -> Value._UNKNOWN
             }
@@ -1091,7 +1120,8 @@ private constructor(
         fun known(): Known =
             when (this) {
                 LATEST -> Known.LATEST
-                _2026_12_01 -> Known._2026_12_01
+                _2026_12_15 -> Known._2026_12_15
+                _2026_12_14 -> Known._2026_12_14
                 _2026_11_30 -> Known._2026_11_30
                 else -> throw LlamaCloudInvalidDataException("Unknown Version: $value")
             }
@@ -1649,6 +1679,181 @@ private constructor(
 
         override fun toString() =
             "CropBox{bottom=$bottom, left=$left, right=$right, top=$top, additionalProperties=$additionalProperties}"
+    }
+
+    /**
+     * Options for fast tier parsing (rule-based, no AI).
+     *
+     * Fast tier uses deterministic algorithms for text extraction without AI enhancement. It's the
+     * fastest and most cost-effective option, best suited for simple documents with standard
+     * layouts.
+     */
+    class FastOptions
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+    private constructor(
+        private val preserveTypographicPunctuation: JsonField<Boolean>,
+        private val additionalProperties: MutableMap<String, JsonValue>,
+    ) {
+
+        @JsonCreator
+        private constructor(
+            @JsonProperty("preserve_typographic_punctuation")
+            @ExcludeMissing
+            preserveTypographicPunctuation: JsonField<Boolean> = JsonMissing.of()
+        ) : this(preserveTypographicPunctuation, mutableMapOf())
+
+        /**
+         * Keep curly quotes, dashes and minus signs from the PDF text layer instead of ASCII forms.
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun preserveTypographicPunctuation(): Optional<Boolean> =
+            preserveTypographicPunctuation.getOptional("preserve_typographic_punctuation")
+
+        /**
+         * Returns the raw JSON value of [preserveTypographicPunctuation].
+         *
+         * Unlike [preserveTypographicPunctuation], this method doesn't throw if the JSON field has
+         * an unexpected type.
+         */
+        @JsonProperty("preserve_typographic_punctuation")
+        @ExcludeMissing
+        fun _preserveTypographicPunctuation(): JsonField<Boolean> = preserveTypographicPunctuation
+
+        @JsonAnySetter
+        private fun putAdditionalProperty(key: String, value: JsonValue) {
+            additionalProperties.put(key, value)
+        }
+
+        @JsonAnyGetter
+        @ExcludeMissing
+        fun _additionalProperties(): Map<String, JsonValue> =
+            Collections.unmodifiableMap(additionalProperties)
+
+        fun toBuilder() = Builder().from(this)
+
+        companion object {
+
+            /** Returns a mutable builder for constructing an instance of [FastOptions]. */
+            @JvmStatic fun builder() = Builder()
+        }
+
+        /** A builder for [FastOptions]. */
+        class Builder internal constructor() {
+
+            private var preserveTypographicPunctuation: JsonField<Boolean> = JsonMissing.of()
+            private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+            @JvmSynthetic
+            internal fun from(fastOptions: FastOptions) = apply {
+                preserveTypographicPunctuation = fastOptions.preserveTypographicPunctuation
+                additionalProperties = fastOptions.additionalProperties.toMutableMap()
+            }
+
+            /**
+             * Keep curly quotes, dashes and minus signs from the PDF text layer instead of ASCII
+             * forms.
+             */
+            fun preserveTypographicPunctuation(preserveTypographicPunctuation: Boolean) =
+                preserveTypographicPunctuation(JsonField.of(preserveTypographicPunctuation))
+
+            /**
+             * Sets [Builder.preserveTypographicPunctuation] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.preserveTypographicPunctuation] with a well-typed
+             * [Boolean] value instead. This method is primarily for setting the field to an
+             * undocumented or not yet supported value.
+             */
+            fun preserveTypographicPunctuation(preserveTypographicPunctuation: JsonField<Boolean>) =
+                apply {
+                    this.preserveTypographicPunctuation = preserveTypographicPunctuation
+                }
+
+            fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                additionalProperties.put(key, value)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.putAll(additionalProperties)
+            }
+
+            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+
+            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                keys.forEach(::removeAdditionalProperty)
+            }
+
+            /**
+             * Returns an immutable instance of [FastOptions].
+             *
+             * Further updates to this [Builder] will not mutate the returned instance.
+             */
+            fun build(): FastOptions =
+                FastOptions(preserveTypographicPunctuation, additionalProperties.toMutableMap())
+        }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws LlamaCloudInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): FastOptions = apply {
+            if (validated) {
+                return@apply
+            }
+
+            preserveTypographicPunctuation()
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: LlamaCloudInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        @JvmSynthetic
+        internal fun validity(): Int =
+            (if (preserveTypographicPunctuation.asKnown().isPresent) 1 else 0)
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is FastOptions &&
+                preserveTypographicPunctuation == other.preserveTypographicPunctuation &&
+                additionalProperties == other.additionalProperties
+        }
+
+        private val hashCode: Int by lazy {
+            Objects.hash(preserveTypographicPunctuation, additionalProperties)
+        }
+
+        override fun hashCode(): Int = hashCode
+
+        override fun toString() =
+            "FastOptions{preserveTypographicPunctuation=$preserveTypographicPunctuation, additionalProperties=$additionalProperties}"
     }
 
     /**
@@ -2769,6 +2974,7 @@ private constructor(
         @JsonCreator(mode = JsonCreator.Mode.DISABLED)
         private constructor(
             private val detectSubTablesInSheets: JsonField<Boolean>,
+            private val extractCellStyles: JsonField<Boolean>,
             private val forceFormulaComputationInSheets: JsonField<Boolean>,
             private val includeHiddenSheets: JsonField<Boolean>,
             private val additionalProperties: MutableMap<String, JsonValue>,
@@ -2779,6 +2985,9 @@ private constructor(
                 @JsonProperty("detect_sub_tables_in_sheets")
                 @ExcludeMissing
                 detectSubTablesInSheets: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("extract_cell_styles")
+                @ExcludeMissing
+                extractCellStyles: JsonField<Boolean> = JsonMissing.of(),
                 @JsonProperty("force_formula_computation_in_sheets")
                 @ExcludeMissing
                 forceFormulaComputationInSheets: JsonField<Boolean> = JsonMissing.of(),
@@ -2787,6 +2996,7 @@ private constructor(
                 includeHiddenSheets: JsonField<Boolean> = JsonMissing.of(),
             ) : this(
                 detectSubTablesInSheets,
+                extractCellStyles,
                 forceFormulaComputationInSheets,
                 includeHiddenSheets,
                 mutableMapOf(),
@@ -2801,6 +3011,19 @@ private constructor(
              */
             fun detectSubTablesInSheets(): Optional<Boolean> =
                 detectSubTablesInSheets.getOptional("detect_sub_tables_in_sheets")
+
+            /**
+             * Keep cell styling from .xlsx, .xlsm and .xls sheets. Bold, italic, strikethrough and
+             * underline are marked in table cells: &lt;b&gt;, &lt;i&gt;, &lt;s&gt;, &lt;u&gt; in
+             * HTML tables, which also carry text and background colors as the cell's style, and **,
+             * *, ~~, &lt;u&gt; in Markdown tables. Every styled cell is also listed on table items
+             * as cell_styles
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun extractCellStyles(): Optional<Boolean> =
+                extractCellStyles.getOptional("extract_cell_styles")
 
             /**
              * Compute formula results instead of extracting formula text. Use when you need
@@ -2831,6 +3054,16 @@ private constructor(
             @JsonProperty("detect_sub_tables_in_sheets")
             @ExcludeMissing
             fun _detectSubTablesInSheets(): JsonField<Boolean> = detectSubTablesInSheets
+
+            /**
+             * Returns the raw JSON value of [extractCellStyles].
+             *
+             * Unlike [extractCellStyles], this method doesn't throw if the JSON field has an
+             * unexpected type.
+             */
+            @JsonProperty("extract_cell_styles")
+            @ExcludeMissing
+            fun _extractCellStyles(): JsonField<Boolean> = extractCellStyles
 
             /**
              * Returns the raw JSON value of [forceFormulaComputationInSheets].
@@ -2875,6 +3108,7 @@ private constructor(
             class Builder internal constructor() {
 
                 private var detectSubTablesInSheets: JsonField<Boolean> = JsonMissing.of()
+                private var extractCellStyles: JsonField<Boolean> = JsonMissing.of()
                 private var forceFormulaComputationInSheets: JsonField<Boolean> = JsonMissing.of()
                 private var includeHiddenSheets: JsonField<Boolean> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -2882,6 +3116,7 @@ private constructor(
                 @JvmSynthetic
                 internal fun from(spreadsheet: Spreadsheet) = apply {
                     detectSubTablesInSheets = spreadsheet.detectSubTablesInSheets
+                    extractCellStyles = spreadsheet.extractCellStyles
                     forceFormulaComputationInSheets = spreadsheet.forceFormulaComputationInSheets
                     includeHiddenSheets = spreadsheet.includeHiddenSheets
                     additionalProperties = spreadsheet.additionalProperties.toMutableMap()
@@ -2918,6 +3153,42 @@ private constructor(
                  */
                 fun detectSubTablesInSheets(detectSubTablesInSheets: JsonField<Boolean>) = apply {
                     this.detectSubTablesInSheets = detectSubTablesInSheets
+                }
+
+                /**
+                 * Keep cell styling from .xlsx, .xlsm and .xls sheets. Bold, italic, strikethrough
+                 * and underline are marked in table cells: &lt;b&gt;, &lt;i&gt;, &lt;s&gt;,
+                 * &lt;u&gt; in HTML tables, which also carry text and background colors as the
+                 * cell's style, and **, *, ~~, &lt;u&gt; in Markdown tables. Every styled cell is
+                 * also listed on table items as cell_styles
+                 */
+                fun extractCellStyles(extractCellStyles: Boolean?) =
+                    extractCellStyles(JsonField.ofNullable(extractCellStyles))
+
+                /**
+                 * Alias for [Builder.extractCellStyles].
+                 *
+                 * This unboxed primitive overload exists for backwards compatibility.
+                 */
+                fun extractCellStyles(extractCellStyles: Boolean) =
+                    extractCellStyles(extractCellStyles as Boolean?)
+
+                /**
+                 * Alias for calling [Builder.extractCellStyles] with
+                 * `extractCellStyles.orElse(null)`.
+                 */
+                fun extractCellStyles(extractCellStyles: Optional<Boolean>) =
+                    extractCellStyles(extractCellStyles.getOrNull())
+
+                /**
+                 * Sets [Builder.extractCellStyles] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.extractCellStyles] with a well-typed [Boolean]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun extractCellStyles(extractCellStyles: JsonField<Boolean>) = apply {
+                    this.extractCellStyles = extractCellStyles
                 }
 
                 /**
@@ -3019,6 +3290,7 @@ private constructor(
                 fun build(): Spreadsheet =
                     Spreadsheet(
                         detectSubTablesInSheets,
+                        extractCellStyles,
                         forceFormulaComputationInSheets,
                         includeHiddenSheets,
                         additionalProperties.toMutableMap(),
@@ -3043,6 +3315,7 @@ private constructor(
                 }
 
                 detectSubTablesInSheets()
+                extractCellStyles()
                 forceFormulaComputationInSheets()
                 includeHiddenSheets()
                 validated = true
@@ -3065,6 +3338,7 @@ private constructor(
             @JvmSynthetic
             internal fun validity(): Int =
                 (if (detectSubTablesInSheets.asKnown().isPresent) 1 else 0) +
+                    (if (extractCellStyles.asKnown().isPresent) 1 else 0) +
                     (if (forceFormulaComputationInSheets.asKnown().isPresent) 1 else 0) +
                     (if (includeHiddenSheets.asKnown().isPresent) 1 else 0)
 
@@ -3075,6 +3349,7 @@ private constructor(
 
                 return other is Spreadsheet &&
                     detectSubTablesInSheets == other.detectSubTablesInSheets &&
+                    extractCellStyles == other.extractCellStyles &&
                     forceFormulaComputationInSheets == other.forceFormulaComputationInSheets &&
                     includeHiddenSheets == other.includeHiddenSheets &&
                     additionalProperties == other.additionalProperties
@@ -3083,6 +3358,7 @@ private constructor(
             private val hashCode: Int by lazy {
                 Objects.hash(
                     detectSubTablesInSheets,
+                    extractCellStyles,
                     forceFormulaComputationInSheets,
                     includeHiddenSheets,
                     additionalProperties,
@@ -3092,7 +3368,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "Spreadsheet{detectSubTablesInSheets=$detectSubTablesInSheets, forceFormulaComputationInSheets=$forceFormulaComputationInSheets, includeHiddenSheets=$includeHiddenSheets, additionalProperties=$additionalProperties}"
+                "Spreadsheet{detectSubTablesInSheets=$detectSubTablesInSheets, extractCellStyles=$extractCellStyles, forceFormulaComputationInSheets=$forceFormulaComputationInSheets, includeHiddenSheets=$includeHiddenSheets, additionalProperties=$additionalProperties}"
         }
 
         override fun equals(other: Any?): Boolean {
@@ -4123,6 +4399,8 @@ private constructor(
             private val annotateLineNumbers: JsonField<Boolean>,
             private val annotateLinks: JsonField<Boolean>,
             private val annotateRevisions: JsonField<Boolean>,
+            private val chartsAsImages: JsonField<Boolean>,
+            private val diagramsAsImages: JsonField<Boolean>,
             private val inlineImages: JsonField<Boolean>,
             private val tables: JsonField<Tables>,
             private val additionalProperties: MutableMap<String, JsonValue>,
@@ -4139,6 +4417,12 @@ private constructor(
                 @JsonProperty("annotate_revisions")
                 @ExcludeMissing
                 annotateRevisions: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("charts_as_images")
+                @ExcludeMissing
+                chartsAsImages: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("diagrams_as_images")
+                @ExcludeMissing
+                diagramsAsImages: JsonField<Boolean> = JsonMissing.of(),
                 @JsonProperty("inline_images")
                 @ExcludeMissing
                 inlineImages: JsonField<Boolean> = JsonMissing.of(),
@@ -4147,6 +4431,8 @@ private constructor(
                 annotateLineNumbers,
                 annotateLinks,
                 annotateRevisions,
+                chartsAsImages,
+                diagramsAsImages,
                 inlineImages,
                 tables,
                 mutableMapOf(),
@@ -4180,8 +4466,26 @@ private constructor(
                 annotateRevisions.getOptional("annotate_revisions")
 
             /**
-             * Embed images directly in markdown as base64 data URIs instead of extracting them as
-             * separate files. Useful for self-contained markdown output
+             * Show each chart as a Markdown image of its `layout` crop, with its description as alt
+             * text
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun chartsAsImages(): Optional<Boolean> = chartsAsImages.getOptional("charts_as_images")
+
+            /**
+             * Show transcribed diagrams as Markdown images with their descriptions as alt text
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun diagramsAsImages(): Optional<Boolean> =
+                diagramsAsImages.getOptional("diagrams_as_images")
+
+            /**
+             * Include Markdown image tags that reference the saved image files. The files are saved
+             * as `layout` images; get their download URLs with `expand=images_content_metadata`
              *
              * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
              *   if the server responded with an unexpected value).
@@ -4227,6 +4531,26 @@ private constructor(
             fun _annotateRevisions(): JsonField<Boolean> = annotateRevisions
 
             /**
+             * Returns the raw JSON value of [chartsAsImages].
+             *
+             * Unlike [chartsAsImages], this method doesn't throw if the JSON field has an
+             * unexpected type.
+             */
+            @JsonProperty("charts_as_images")
+            @ExcludeMissing
+            fun _chartsAsImages(): JsonField<Boolean> = chartsAsImages
+
+            /**
+             * Returns the raw JSON value of [diagramsAsImages].
+             *
+             * Unlike [diagramsAsImages], this method doesn't throw if the JSON field has an
+             * unexpected type.
+             */
+            @JsonProperty("diagrams_as_images")
+            @ExcludeMissing
+            fun _diagramsAsImages(): JsonField<Boolean> = diagramsAsImages
+
+            /**
              * Returns the raw JSON value of [inlineImages].
              *
              * Unlike [inlineImages], this method doesn't throw if the JSON field has an unexpected
@@ -4267,6 +4591,8 @@ private constructor(
                 private var annotateLineNumbers: JsonField<Boolean> = JsonMissing.of()
                 private var annotateLinks: JsonField<Boolean> = JsonMissing.of()
                 private var annotateRevisions: JsonField<Boolean> = JsonMissing.of()
+                private var chartsAsImages: JsonField<Boolean> = JsonMissing.of()
+                private var diagramsAsImages: JsonField<Boolean> = JsonMissing.of()
                 private var inlineImages: JsonField<Boolean> = JsonMissing.of()
                 private var tables: JsonField<Tables> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -4276,6 +4602,8 @@ private constructor(
                     annotateLineNumbers = markdown.annotateLineNumbers
                     annotateLinks = markdown.annotateLinks
                     annotateRevisions = markdown.annotateRevisions
+                    chartsAsImages = markdown.chartsAsImages
+                    diagramsAsImages = markdown.diagramsAsImages
                     inlineImages = markdown.inlineImages
                     tables = markdown.tables
                     additionalProperties = markdown.additionalProperties.toMutableMap()
@@ -4371,8 +4699,73 @@ private constructor(
                 }
 
                 /**
-                 * Embed images directly in markdown as base64 data URIs instead of extracting them
-                 * as separate files. Useful for self-contained markdown output
+                 * Show each chart as a Markdown image of its `layout` crop, with its description as
+                 * alt text
+                 */
+                fun chartsAsImages(chartsAsImages: Boolean?) =
+                    chartsAsImages(JsonField.ofNullable(chartsAsImages))
+
+                /**
+                 * Alias for [Builder.chartsAsImages].
+                 *
+                 * This unboxed primitive overload exists for backwards compatibility.
+                 */
+                fun chartsAsImages(chartsAsImages: Boolean) =
+                    chartsAsImages(chartsAsImages as Boolean?)
+
+                /**
+                 * Alias for calling [Builder.chartsAsImages] with `chartsAsImages.orElse(null)`.
+                 */
+                fun chartsAsImages(chartsAsImages: Optional<Boolean>) =
+                    chartsAsImages(chartsAsImages.getOrNull())
+
+                /**
+                 * Sets [Builder.chartsAsImages] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.chartsAsImages] with a well-typed [Boolean]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun chartsAsImages(chartsAsImages: JsonField<Boolean>) = apply {
+                    this.chartsAsImages = chartsAsImages
+                }
+
+                /**
+                 * Show transcribed diagrams as Markdown images with their descriptions as alt text
+                 */
+                fun diagramsAsImages(diagramsAsImages: Boolean?) =
+                    diagramsAsImages(JsonField.ofNullable(diagramsAsImages))
+
+                /**
+                 * Alias for [Builder.diagramsAsImages].
+                 *
+                 * This unboxed primitive overload exists for backwards compatibility.
+                 */
+                fun diagramsAsImages(diagramsAsImages: Boolean) =
+                    diagramsAsImages(diagramsAsImages as Boolean?)
+
+                /**
+                 * Alias for calling [Builder.diagramsAsImages] with
+                 * `diagramsAsImages.orElse(null)`.
+                 */
+                fun diagramsAsImages(diagramsAsImages: Optional<Boolean>) =
+                    diagramsAsImages(diagramsAsImages.getOrNull())
+
+                /**
+                 * Sets [Builder.diagramsAsImages] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.diagramsAsImages] with a well-typed [Boolean]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun diagramsAsImages(diagramsAsImages: JsonField<Boolean>) = apply {
+                    this.diagramsAsImages = diagramsAsImages
+                }
+
+                /**
+                 * Include Markdown image tags that reference the saved image files. The files are
+                 * saved as `layout` images; get their download URLs with
+                 * `expand=images_content_metadata`
                  */
                 fun inlineImages(inlineImages: Boolean?) =
                     inlineImages(JsonField.ofNullable(inlineImages))
@@ -4445,6 +4838,8 @@ private constructor(
                         annotateLineNumbers,
                         annotateLinks,
                         annotateRevisions,
+                        chartsAsImages,
+                        diagramsAsImages,
                         inlineImages,
                         tables,
                         additionalProperties.toMutableMap(),
@@ -4471,6 +4866,8 @@ private constructor(
                 annotateLineNumbers()
                 annotateLinks()
                 annotateRevisions()
+                chartsAsImages()
+                diagramsAsImages()
                 inlineImages()
                 tables().ifPresent { it.validate() }
                 validated = true
@@ -4495,6 +4892,8 @@ private constructor(
                 (if (annotateLineNumbers.asKnown().isPresent) 1 else 0) +
                     (if (annotateLinks.asKnown().isPresent) 1 else 0) +
                     (if (annotateRevisions.asKnown().isPresent) 1 else 0) +
+                    (if (chartsAsImages.asKnown().isPresent) 1 else 0) +
+                    (if (diagramsAsImages.asKnown().isPresent) 1 else 0) +
                     (if (inlineImages.asKnown().isPresent) 1 else 0) +
                     (tables.asKnown().getOrNull()?.validity() ?: 0)
 
@@ -4565,7 +4964,9 @@ private constructor(
                 /**
                  * Output tables as markdown pipe tables instead of HTML &lt;table&gt; tags.
                  * Markdown tables are simpler but cannot represent complex structures like merged
-                 * cells
+                 * cells. On the `fast` tier and for uploaded Markdown files, tables can be pipe
+                 * tables even when this is `false` or unset. Ignored when `tables_as_spreadsheet`
+                 * is enabled
                  *
                  * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type
                  *   (e.g. if the server responded with an unexpected value).
@@ -4750,7 +5151,9 @@ private constructor(
                     /**
                      * Output tables as markdown pipe tables instead of HTML &lt;table&gt; tags.
                      * Markdown tables are simpler but cannot represent complex structures like
-                     * merged cells
+                     * merged cells. On the `fast` tier and for uploaded Markdown files, tables can
+                     * be pipe tables even when this is `false` or unset. Ignored when
+                     * `tables_as_spreadsheet` is enabled
                      */
                     fun outputTablesAsMarkdown(outputTablesAsMarkdown: Boolean?) =
                         outputTablesAsMarkdown(JsonField.ofNullable(outputTablesAsMarkdown))
@@ -4901,6 +5304,8 @@ private constructor(
                     annotateLineNumbers == other.annotateLineNumbers &&
                     annotateLinks == other.annotateLinks &&
                     annotateRevisions == other.annotateRevisions &&
+                    chartsAsImages == other.chartsAsImages &&
+                    diagramsAsImages == other.diagramsAsImages &&
                     inlineImages == other.inlineImages &&
                     tables == other.tables &&
                     additionalProperties == other.additionalProperties
@@ -4911,6 +5316,8 @@ private constructor(
                     annotateLineNumbers,
                     annotateLinks,
                     annotateRevisions,
+                    chartsAsImages,
+                    diagramsAsImages,
                     inlineImages,
                     tables,
                     additionalProperties,
@@ -4920,7 +5327,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "Markdown{annotateLineNumbers=$annotateLineNumbers, annotateLinks=$annotateLinks, annotateRevisions=$annotateRevisions, inlineImages=$inlineImages, tables=$tables, additionalProperties=$additionalProperties}"
+                "Markdown{annotateLineNumbers=$annotateLineNumbers, annotateLinks=$annotateLinks, annotateRevisions=$annotateRevisions, chartsAsImages=$chartsAsImages, diagramsAsImages=$diagramsAsImages, inlineImages=$inlineImages, tables=$tables, additionalProperties=$additionalProperties}"
         }
 
         /** Spatial text output options for preserving document layout structure */
@@ -6590,7 +6997,7 @@ private constructor(
 
             /**
              * Base timeout for the job in seconds (max 7200 = 2 hours). This is the minimum time
-             * allowed regardless of document size
+             * allowed regardless of document size. A value below 120 is treated as 120
              *
              * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
              *   if the server responded with an unexpected value).
@@ -6599,7 +7006,7 @@ private constructor(
 
             /**
              * Additional timeout per page in seconds (max 300 = 5 minutes). Total timeout = base +
-             * (this value × page count)
+             * (this value × page count). Applies only when base_in_seconds is set
              *
              * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
              *   if the server responded with an unexpected value).
@@ -6661,7 +7068,7 @@ private constructor(
 
                 /**
                  * Base timeout for the job in seconds (max 7200 = 2 hours). This is the minimum
-                 * time allowed regardless of document size
+                 * time allowed regardless of document size. A value below 120 is treated as 120
                  */
                 fun baseInSeconds(baseInSeconds: Long?) =
                     baseInSeconds(JsonField.ofNullable(baseInSeconds))
@@ -6690,7 +7097,7 @@ private constructor(
 
                 /**
                  * Additional timeout per page in seconds (max 300 = 5 minutes). Total timeout =
-                 * base + (this value × page count)
+                 * base + (this value × page count). Applies only when base_in_seconds is set
                  */
                 fun extraTimePerPageInSeconds(extraTimePerPageInSeconds: Long?) =
                     extraTimePerPageInSeconds(JsonField.ofNullable(extraTimePerPageInSeconds))
@@ -10275,9 +10682,9 @@ private constructor(
                  *
                  * Current `latest` by tier:
                  * - `fast`: `2026-11-30`
-                 * - `cost_effective`: `2026-12-01`
-                 * - `agentic`: `2026-12-01`
-                 * - `agentic_plus`: `2026-11-30`
+                 * - `cost_effective`: `2026-12-15`
+                 * - `agentic`: `2026-12-15`
+                 * - `agentic_plus`: `2026-12-14`
                  *
                  * Full list: `GET /api/v2/parse/versions`.
                  *
@@ -10779,9 +11186,9 @@ private constructor(
                      *
                      * Current `latest` by tier:
                      * - `fast`: `2026-11-30`
-                     * - `cost_effective`: `2026-12-01`
-                     * - `agentic`: `2026-12-01`
-                     * - `agentic_plus`: `2026-11-30`
+                     * - `cost_effective`: `2026-12-15`
+                     * - `agentic`: `2026-12-15`
+                     * - `agentic_plus`: `2026-12-14`
                      *
                      * Full list: `GET /api/v2/parse/versions`.
                      */
@@ -12393,9 +12800,9 @@ private constructor(
                  *
                  * Current `latest` by tier:
                  * - `fast`: `2026-11-30`
-                 * - `cost_effective`: `2026-12-01`
-                 * - `agentic`: `2026-12-01`
-                 * - `agentic_plus`: `2026-11-30`
+                 * - `cost_effective`: `2026-12-15`
+                 * - `agentic`: `2026-12-15`
+                 * - `agentic_plus`: `2026-12-14`
                  *
                  * Full list: `GET /api/v2/parse/versions`.
                  */
@@ -12418,7 +12825,9 @@ private constructor(
 
                         @JvmField val LATEST = of("latest")
 
-                        @JvmField val _2026_12_01 = of("2026-12-01")
+                        @JvmField val _2026_12_15 = of("2026-12-15")
+
+                        @JvmField val _2026_12_14 = of("2026-12-14")
 
                         @JvmField val _2026_11_30 = of("2026-11-30")
 
@@ -12428,7 +12837,8 @@ private constructor(
                     /** An enum containing [Version]'s known values. */
                     enum class Known {
                         LATEST,
-                        _2026_12_01,
+                        _2026_12_15,
+                        _2026_12_14,
                         _2026_11_30,
                     }
 
@@ -12443,7 +12853,8 @@ private constructor(
                      */
                     enum class Value {
                         LATEST,
-                        _2026_12_01,
+                        _2026_12_15,
+                        _2026_12_14,
                         _2026_11_30,
                         /**
                          * An enum member indicating that [Version] was instantiated with an unknown
@@ -12462,7 +12873,8 @@ private constructor(
                     fun value(): Value =
                         when (this) {
                             LATEST -> Value.LATEST
-                            _2026_12_01 -> Value._2026_12_01
+                            _2026_12_15 -> Value._2026_12_15
+                            _2026_12_14 -> Value._2026_12_14
                             _2026_11_30 -> Value._2026_11_30
                             else -> Value._UNKNOWN
                         }
@@ -12479,7 +12891,8 @@ private constructor(
                     fun known(): Known =
                         when (this) {
                             LATEST -> Known.LATEST
-                            _2026_12_01 -> Known._2026_12_01
+                            _2026_12_15 -> Known._2026_12_15
+                            _2026_12_14 -> Known._2026_12_14
                             _2026_11_30 -> Known._2026_11_30
                             else -> throw LlamaCloudInvalidDataException("Unknown Version: $value")
                         }

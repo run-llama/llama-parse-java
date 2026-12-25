@@ -16,6 +16,7 @@ import kotlin.jvm.optionals.getOrNull
 class FileListParams
 private constructor(
     private val directoryId: String?,
+    private val directoryFileIds: List<String>?,
     private val displayName: String?,
     private val displayNameContains: String?,
     private val expand: List<String>?,
@@ -33,6 +34,9 @@ private constructor(
 ) : Params {
 
     fun directoryId(): Optional<String> = Optional.ofNullable(directoryId)
+
+    /** Filter by specific directory file IDs (max 200). */
+    fun directoryFileIds(): Optional<List<String>> = Optional.ofNullable(directoryFileIds)
 
     fun displayName(): Optional<String> = Optional.ofNullable(displayName)
 
@@ -81,6 +85,7 @@ private constructor(
     class Builder internal constructor() {
 
         private var directoryId: String? = null
+        private var directoryFileIds: MutableList<String>? = null
         private var displayName: String? = null
         private var displayNameContains: String? = null
         private var expand: MutableList<String>? = null
@@ -99,6 +104,7 @@ private constructor(
         @JvmSynthetic
         internal fun from(fileListParams: FileListParams) = apply {
             directoryId = fileListParams.directoryId
+            directoryFileIds = fileListParams.directoryFileIds?.toMutableList()
             displayName = fileListParams.displayName
             displayNameContains = fileListParams.displayNameContains
             expand = fileListParams.expand?.toMutableList()
@@ -119,6 +125,24 @@ private constructor(
 
         /** Alias for calling [Builder.directoryId] with `directoryId.orElse(null)`. */
         fun directoryId(directoryId: Optional<String>) = directoryId(directoryId.getOrNull())
+
+        /** Filter by specific directory file IDs (max 200). */
+        fun directoryFileIds(directoryFileIds: List<String>?) = apply {
+            this.directoryFileIds = directoryFileIds?.toMutableList()
+        }
+
+        /** Alias for calling [Builder.directoryFileIds] with `directoryFileIds.orElse(null)`. */
+        fun directoryFileIds(directoryFileIds: Optional<List<String>>) =
+            directoryFileIds(directoryFileIds.getOrNull())
+
+        /**
+         * Adds a single [String] to [directoryFileIds].
+         *
+         * @throws IllegalStateException if the field was previously set to a non-list.
+         */
+        fun addDirectoryFileId(directoryFileId: String) = apply {
+            directoryFileIds = (directoryFileIds ?: mutableListOf()).apply { add(directoryFileId) }
+        }
 
         fun displayName(displayName: String?) = apply { this.displayName = displayName }
 
@@ -331,6 +355,7 @@ private constructor(
         fun build(): FileListParams =
             FileListParams(
                 directoryId,
+                directoryFileIds?.toImmutable(),
                 displayName,
                 displayNameContains,
                 expand?.toImmutable(),
@@ -359,6 +384,7 @@ private constructor(
     override fun _queryParams(): QueryParams =
         QueryParams.builder()
             .apply {
+                directoryFileIds?.forEach { put("directory_file_ids", it) }
                 displayName?.let { put("display_name", it) }
                 displayNameContains?.let { put("display_name_contains", it) }
                 expand?.forEach { put("expand", it) }
@@ -389,6 +415,7 @@ private constructor(
 
         return other is FileListParams &&
             directoryId == other.directoryId &&
+            directoryFileIds == other.directoryFileIds &&
             displayName == other.displayName &&
             displayNameContains == other.displayNameContains &&
             expand == other.expand &&
@@ -408,6 +435,7 @@ private constructor(
     override fun hashCode(): Int =
         Objects.hash(
             directoryId,
+            directoryFileIds,
             displayName,
             displayNameContains,
             expand,
@@ -425,5 +453,5 @@ private constructor(
         )
 
     override fun toString() =
-        "FileListParams{directoryId=$directoryId, displayName=$displayName, displayNameContains=$displayNameContains, expand=$expand, fileId=$fileId, includeDeleted=$includeDeleted, organizationId=$organizationId, pageSize=$pageSize, pageToken=$pageToken, projectId=$projectId, uniqueId=$uniqueId, updatedAtOnOrAfter=$updatedAtOnOrAfter, updatedAtOnOrBefore=$updatedAtOnOrBefore, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "FileListParams{directoryId=$directoryId, directoryFileIds=$directoryFileIds, displayName=$displayName, displayNameContains=$displayNameContains, expand=$expand, fileId=$fileId, includeDeleted=$includeDeleted, organizationId=$organizationId, pageSize=$pageSize, pageToken=$pageToken, projectId=$projectId, uniqueId=$uniqueId, updatedAtOnOrAfter=$updatedAtOnOrAfter, updatedAtOnOrBefore=$updatedAtOnOrBefore, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

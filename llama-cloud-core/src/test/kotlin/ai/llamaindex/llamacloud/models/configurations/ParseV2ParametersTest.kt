@@ -31,7 +31,11 @@ internal class ParseV2ParametersTest {
                         .build()
                 )
                 .disableCache(true)
-                .fastOptions(JsonValue.from(mapOf<String, Any>()))
+                .fastOptions(
+                    ParseV2Parameters.FastOptions.builder()
+                        .preserveTypographicPunctuation(true)
+                        .build()
+                )
                 .inputOptions(
                     ParseV2Parameters.InputOptions.builder()
                         .html(
@@ -57,6 +61,7 @@ internal class ParseV2ParametersTest {
                         .spreadsheet(
                             ParseV2Parameters.InputOptions.Spreadsheet.builder()
                                 .detectSubTablesInSheets(true)
+                                .extractCellStyles(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
                                 .build()
@@ -82,6 +87,8 @@ internal class ParseV2ParametersTest {
                                 .annotateLineNumbers(true)
                                 .annotateLinks(true)
                                 .annotateRevisions(true)
+                                .chartsAsImages(true)
+                                .diagramsAsImages(true)
                                 .inlineImages(true)
                                 .tables(
                                     ParseV2Parameters.OutputOptions.Markdown.Tables.builder()
@@ -329,7 +336,10 @@ internal class ParseV2ParametersTest {
                     .build()
             )
         assertThat(parseV2Parameters.disableCache()).contains(true)
-        assertThat(parseV2Parameters._fastOptions()).isEqualTo(JsonValue.from(mapOf<String, Any>()))
+        assertThat(parseV2Parameters.fastOptions())
+            .contains(
+                ParseV2Parameters.FastOptions.builder().preserveTypographicPunctuation(true).build()
+            )
         assertThat(parseV2Parameters.inputOptions())
             .contains(
                 ParseV2Parameters.InputOptions.builder()
@@ -356,6 +366,7 @@ internal class ParseV2ParametersTest {
                     .spreadsheet(
                         ParseV2Parameters.InputOptions.Spreadsheet.builder()
                             .detectSubTablesInSheets(true)
+                            .extractCellStyles(true)
                             .forceFormulaComputationInSheets(true)
                             .includeHiddenSheets(true)
                             .build()
@@ -382,6 +393,8 @@ internal class ParseV2ParametersTest {
                             .annotateLineNumbers(true)
                             .annotateLinks(true)
                             .annotateRevisions(true)
+                            .chartsAsImages(true)
+                            .diagramsAsImages(true)
                             .inlineImages(true)
                             .tables(
                                 ParseV2Parameters.OutputOptions.Markdown.Tables.builder()
@@ -629,7 +642,11 @@ internal class ParseV2ParametersTest {
                         .build()
                 )
                 .disableCache(true)
-                .fastOptions(JsonValue.from(mapOf<String, Any>()))
+                .fastOptions(
+                    ParseV2Parameters.FastOptions.builder()
+                        .preserveTypographicPunctuation(true)
+                        .build()
+                )
                 .inputOptions(
                     ParseV2Parameters.InputOptions.builder()
                         .html(
@@ -655,6 +672,7 @@ internal class ParseV2ParametersTest {
                         .spreadsheet(
                             ParseV2Parameters.InputOptions.Spreadsheet.builder()
                                 .detectSubTablesInSheets(true)
+                                .extractCellStyles(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
                                 .build()
@@ -680,6 +698,8 @@ internal class ParseV2ParametersTest {
                                 .annotateLineNumbers(true)
                                 .annotateLinks(true)
                                 .annotateRevisions(true)
+                                .chartsAsImages(true)
+                                .diagramsAsImages(true)
                                 .inlineImages(true)
                                 .tables(
                                     ParseV2Parameters.OutputOptions.Markdown.Tables.builder()

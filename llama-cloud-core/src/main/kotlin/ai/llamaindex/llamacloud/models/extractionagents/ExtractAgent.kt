@@ -604,11 +604,13 @@ private constructor(
             extractionMode.getOptional("extraction_mode")
 
         /**
-         * The extraction target specified.
+         * Deprecated. Define repeating items as an array in data_schema instead of using PER_PAGE
+         * or PER_TABLE_ROW.
          *
          * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
          */
+        @Deprecated("deprecated")
         fun extractionTarget(): Optional<ExtractionTarget> =
             extractionTarget.getOptional("extraction_target")
 
@@ -635,6 +637,7 @@ private constructor(
          * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
          */
+        @Deprecated("deprecated")
         fun multimodalFastMode(): Optional<Boolean> =
             multimodalFastMode.getOptional("multimodal_fast_mode")
 
@@ -753,6 +756,7 @@ private constructor(
          * Unlike [extractionTarget], this method doesn't throw if the JSON field has an unexpected
          * type.
          */
+        @Deprecated("deprecated")
         @JsonProperty("extraction_target")
         @ExcludeMissing
         fun _extractionTarget(): JsonField<ExtractionTarget> = extractionTarget
@@ -783,6 +787,7 @@ private constructor(
          * Unlike [multimodalFastMode], this method doesn't throw if the JSON field has an
          * unexpected type.
          */
+        @Deprecated("deprecated")
         @JsonProperty("multimodal_fast_mode")
         @ExcludeMissing
         fun _multimodalFastMode(): JsonField<Boolean> = multimodalFastMode
@@ -1006,7 +1011,11 @@ private constructor(
                 this.extractionMode = extractionMode
             }
 
-            /** The extraction target specified. */
+            /**
+             * Deprecated. Define repeating items as an array in data_schema instead of using
+             * PER_PAGE or PER_TABLE_ROW.
+             */
+            @Deprecated("deprecated")
             fun extractionTarget(extractionTarget: ExtractionTarget) =
                 extractionTarget(JsonField.of(extractionTarget))
 
@@ -1017,6 +1026,7 @@ private constructor(
              * [ExtractionTarget] value instead. This method is primarily for setting the field to
              * an undocumented or not yet supported value.
              */
+            @Deprecated("deprecated")
             fun extractionTarget(extractionTarget: JsonField<ExtractionTarget>) = apply {
                 this.extractionTarget = extractionTarget
             }
@@ -1052,6 +1062,7 @@ private constructor(
             }
 
             /** DEPRECATED: Whether to use fast mode for multimodal extraction. */
+            @Deprecated("deprecated")
             fun multimodalFastMode(multimodalFastMode: Boolean) =
                 multimodalFastMode(JsonField.of(multimodalFastMode))
 
@@ -1062,6 +1073,7 @@ private constructor(
              * value instead. This method is primarily for setting the field to an undocumented or
              * not yet supported value.
              */
+            @Deprecated("deprecated")
             fun multimodalFastMode(multimodalFastMode: JsonField<Boolean>) = apply {
                 this.multimodalFastMode = multimodalFastMode
             }
@@ -1785,7 +1797,11 @@ private constructor(
             override fun toString() = value.toString()
         }
 
-        /** The extraction target specified. */
+        /**
+         * Deprecated. Define repeating items as an array in data_schema instead of using PER_PAGE
+         * or PER_TABLE_ROW.
+         */
+        @Deprecated("deprecated")
         class ExtractionTarget
         @JsonCreator
         private constructor(private val value: JsonField<String>) : Enum {

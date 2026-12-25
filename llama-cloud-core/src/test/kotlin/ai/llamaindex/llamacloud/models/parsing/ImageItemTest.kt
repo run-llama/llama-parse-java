@@ -31,6 +31,7 @@ internal class ImageItemTest {
                         .startIndex(0L)
                         .build()
                 )
+                .description("description")
                 .type(ImageItem.Type.IMAGE)
                 .build()
 
@@ -52,6 +53,7 @@ internal class ImageItemTest {
                     .startIndex(0L)
                     .build()
             )
+        assertThat(imageItem.description()).contains("description")
         assertThat(imageItem.type()).contains(ImageItem.Type.IMAGE)
     }
 
@@ -77,6 +79,7 @@ internal class ImageItemTest {
                         .startIndex(0L)
                         .build()
                 )
+                .description("description")
                 .type(ImageItem.Type.IMAGE)
                 .build()
 

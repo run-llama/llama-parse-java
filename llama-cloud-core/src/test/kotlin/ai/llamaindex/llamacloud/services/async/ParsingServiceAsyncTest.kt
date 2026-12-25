@@ -44,7 +44,11 @@ internal class ParsingServiceAsyncTest {
                             .build()
                     )
                     .disableCache(true)
-                    .fastOptions(JsonValue.from(mapOf<String, Any>()))
+                    .fastOptions(
+                        ParsingCreateParams.FastOptions.builder()
+                            .preserveTypographicPunctuation(true)
+                            .build()
+                    )
                     .fileId("file_id")
                     .httpProxy("https:")
                     .inputOptions(
@@ -72,6 +76,7 @@ internal class ParsingServiceAsyncTest {
                             .spreadsheet(
                                 ParsingCreateParams.InputOptions.Spreadsheet.builder()
                                     .detectSubTablesInSheets(true)
+                                    .extractCellStyles(true)
                                     .forceFormulaComputationInSheets(true)
                                     .includeHiddenSheets(true)
                                     .build()
@@ -99,6 +104,8 @@ internal class ParsingServiceAsyncTest {
                                     .annotateLineNumbers(true)
                                     .annotateLinks(true)
                                     .annotateRevisions(true)
+                                    .chartsAsImages(true)
+                                    .diagramsAsImages(true)
                                     .inlineImages(true)
                                     .tables(
                                         ParsingCreateParams.OutputOptions.Markdown.Tables.builder()

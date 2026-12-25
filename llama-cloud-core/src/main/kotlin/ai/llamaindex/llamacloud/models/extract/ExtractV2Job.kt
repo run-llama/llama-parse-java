@@ -183,8 +183,8 @@ private constructor(
         extractMetadata.getOptional("extract_metadata")
 
     /**
-     * Extracted data conforming to the data_schema. Returns a single object for per_doc, or an
-     * array for per_page / per_table_row.
+     * Extracted data conforming to the data_schema. Returns a single object by default, or an array
+     * for deprecated per_page / per_table_row targets.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -202,8 +202,8 @@ private constructor(
     /**
      * Usage recorded against an extract job.
      *
-     * A parse job can back several extract jobs, so each of them reports that same parse cost in
-     * its total.
+     * A parse reused from an earlier job is billed once, on that job, so a job that reuses it
+     * reports 0 parse credits.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -533,8 +533,8 @@ private constructor(
         }
 
         /**
-         * Extracted data conforming to the data_schema. Returns a single object for per_doc, or an
-         * array for per_page / per_table_row.
+         * Extracted data conforming to the data_schema. Returns a single object by default, or an
+         * array for deprecated per_page / per_table_row targets.
          */
         fun extractResult(extractResult: ExtractResult?) =
             extractResult(JsonField.ofNullable(extractResult))
@@ -587,8 +587,8 @@ private constructor(
         /**
          * Usage recorded against an extract job.
          *
-         * A parse job can back several extract jobs, so each of them reports that same parse cost
-         * in its total.
+         * A parse reused from an earlier job is billed once, on that job, so a job that reuses it
+         * reports 0 parse credits.
          */
         fun usage(usage: Usage?) = usage(JsonField.ofNullable(usage))
 
@@ -719,8 +719,8 @@ private constructor(
             (usage.asKnown().getOrNull()?.validity() ?: 0)
 
     /**
-     * Extracted data conforming to the data_schema. Returns a single object for per_doc, or an
-     * array for per_page / per_table_row.
+     * Extracted data conforming to the data_schema. Returns a single object by default, or an array
+     * for deprecated per_page / per_table_row targets.
      */
     @JsonDeserialize(using = ExtractResult.Deserializer::class)
     @JsonSerialize(using = ExtractResult.Serializer::class)
@@ -1351,8 +1351,8 @@ private constructor(
     /**
      * Usage recorded against an extract job.
      *
-     * A parse job can back several extract jobs, so each of them reports that same parse cost in
-     * its total.
+     * A parse reused from an earlier job is billed once, on that job, so a job that reuses it
+     * reports 0 parse credits.
      */
     class Usage
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
@@ -1391,7 +1391,7 @@ private constructor(
         fun extractCredits(): Optional<Double> = extractCredits.getOptional("extract_credits")
 
         /**
-         * Credits billed against the parse job backing this extract job
+         * Credits billed for the parse this job ran; 0 when it reused an earlier job's parse
          *
          * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -1507,7 +1507,9 @@ private constructor(
                 this.extractCredits = extractCredits
             }
 
-            /** Credits billed against the parse job backing this extract job */
+            /**
+             * Credits billed for the parse this job ran; 0 when it reused an earlier job's parse
+             */
             fun parseCredits(parseCredits: Double?) =
                 parseCredits(JsonField.ofNullable(parseCredits))
 
