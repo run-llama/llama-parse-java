@@ -129,8 +129,8 @@ private constructor(
     fun advancedCitations(): Optional<Boolean> = advancedCitations.getOptional("advanced_citations")
 
     /**
-     * Include citations in results. Returned under `extract_metadata` (auto-included when set).
-     * Text-level on `turbo` (no bounding boxes).
+     * Include citations in results. Returned under `extract_metadata` when you read the job with
+     * `expand=extract_metadata`. Text-level on `turbo` (no bounding boxes).
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -138,8 +138,8 @@ private constructor(
     fun citeSources(): Optional<Boolean> = citeSources.getOptional("cite_sources")
 
     /**
-     * Include confidence scores in results. Returned under `extract_metadata` (auto-included when
-     * set).
+     * Include confidence scores in results. Returned under `extract_metadata` when you read the job
+     * with `expand=extract_metadata`.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -517,8 +517,8 @@ private constructor(
         }
 
         /**
-         * Include citations in results. Returned under `extract_metadata` (auto-included when set).
-         * Text-level on `turbo` (no bounding boxes).
+         * Include citations in results. Returned under `extract_metadata` when you read the job
+         * with `expand=extract_metadata`. Text-level on `turbo` (no bounding boxes).
          */
         fun citeSources(citeSources: Boolean) = citeSources(JsonField.of(citeSources))
 
@@ -532,8 +532,8 @@ private constructor(
         fun citeSources(citeSources: JsonField<Boolean>) = apply { this.citeSources = citeSources }
 
         /**
-         * Include confidence scores in results. Returned under `extract_metadata` (auto-included
-         * when set).
+         * Include confidence scores in results. Returned under `extract_metadata` when you read the
+         * job with `expand=extract_metadata`.
          */
         fun confidenceScores(confidenceScores: Boolean) =
             confidenceScores(JsonField.of(confidenceScores))
