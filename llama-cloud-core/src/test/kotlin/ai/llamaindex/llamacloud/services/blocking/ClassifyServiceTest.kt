@@ -39,6 +39,7 @@ internal class ClassifyServiceTest {
                                             .type("invoice")
                                             .build()
                                     )
+                                    .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
                                     .mode(ClassifyConfiguration.Mode.FAST)
                                     .parsingConfiguration(
                                         ClassifyConfiguration.ParsingConfiguration.builder()

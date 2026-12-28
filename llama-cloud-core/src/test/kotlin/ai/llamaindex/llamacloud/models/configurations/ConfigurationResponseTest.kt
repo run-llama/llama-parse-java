@@ -26,6 +26,7 @@ internal class ConfigurationResponseTest {
                                 .type("invoice")
                                 .build()
                         )
+                        .allowNoMatch(ClassifyV2Parameters.AllowNoMatch.FORBID)
                         .mode(ClassifyV2Parameters.Mode.FAST)
                         .parsingConfiguration(
                             ClassifyV2Parameters.ParsingConfiguration.builder()
@@ -57,6 +58,7 @@ internal class ConfigurationResponseTest {
                                 .type("invoice")
                                 .build()
                         )
+                        .allowNoMatch(ClassifyV2Parameters.AllowNoMatch.FORBID)
                         .mode(ClassifyV2Parameters.Mode.FAST)
                         .parsingConfiguration(
                             ClassifyV2Parameters.ParsingConfiguration.builder()
@@ -95,6 +97,7 @@ internal class ConfigurationResponseTest {
                                 .type("invoice")
                                 .build()
                         )
+                        .allowNoMatch(ClassifyV2Parameters.AllowNoMatch.FORBID)
                         .mode(ClassifyV2Parameters.Mode.FAST)
                         .parsingConfiguration(
                             ClassifyV2Parameters.ParsingConfiguration.builder()

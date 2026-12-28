@@ -19,6 +19,7 @@ internal class ClassifyV2ParametersTest {
                         .type("invoice")
                         .build()
                 )
+                .allowNoMatch(ClassifyV2Parameters.AllowNoMatch.FORBID)
                 .mode(ClassifyV2Parameters.Mode.FAST)
                 .parsingConfiguration(
                     ClassifyV2Parameters.ParsingConfiguration.builder()
@@ -37,6 +38,8 @@ internal class ClassifyV2ParametersTest {
                     .type("invoice")
                     .build()
             )
+        assertThat(classifyV2Parameters.allowNoMatch())
+            .contains(ClassifyV2Parameters.AllowNoMatch.FORBID)
         assertThat(classifyV2Parameters.mode()).contains(ClassifyV2Parameters.Mode.FAST)
         assertThat(classifyV2Parameters.parsingConfiguration())
             .contains(
@@ -60,6 +63,7 @@ internal class ClassifyV2ParametersTest {
                         .type("invoice")
                         .build()
                 )
+                .allowNoMatch(ClassifyV2Parameters.AllowNoMatch.FORBID)
                 .mode(ClassifyV2Parameters.Mode.FAST)
                 .parsingConfiguration(
                     ClassifyV2Parameters.ParsingConfiguration.builder()

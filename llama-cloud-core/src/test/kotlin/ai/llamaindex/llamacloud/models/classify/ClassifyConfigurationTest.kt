@@ -19,6 +19,7 @@ internal class ClassifyConfigurationTest {
                         .type("invoice")
                         .build()
                 )
+                .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
                 .mode(ClassifyConfiguration.Mode.FAST)
                 .parsingConfiguration(
                     ClassifyConfiguration.ParsingConfiguration.builder()
@@ -37,6 +38,8 @@ internal class ClassifyConfigurationTest {
                     .type("invoice")
                     .build()
             )
+        assertThat(classifyConfiguration.allowNoMatch())
+            .contains(ClassifyConfiguration.AllowNoMatch.FORBID)
         assertThat(classifyConfiguration.mode()).contains(ClassifyConfiguration.Mode.FAST)
         assertThat(classifyConfiguration.parsingConfiguration())
             .contains(
@@ -60,6 +63,7 @@ internal class ClassifyConfigurationTest {
                         .type("invoice")
                         .build()
                 )
+                .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
                 .mode(ClassifyConfiguration.Mode.FAST)
                 .parsingConfiguration(
                     ClassifyConfiguration.ParsingConfiguration.builder()

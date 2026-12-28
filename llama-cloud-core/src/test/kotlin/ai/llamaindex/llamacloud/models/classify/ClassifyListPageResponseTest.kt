@@ -27,6 +27,7 @@ internal class ClassifyListPageResponseTest {
                                         .type("invoice")
                                         .build()
                                 )
+                                .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
                                 .mode(ClassifyConfiguration.Mode.FAST)
                                 .parsingConfiguration(
                                     ClassifyConfiguration.ParsingConfiguration.builder()
@@ -91,6 +92,7 @@ internal class ClassifyListPageResponseTest {
                                     .type("invoice")
                                     .build()
                             )
+                            .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
                             .mode(ClassifyConfiguration.Mode.FAST)
                             .parsingConfiguration(
                                 ClassifyConfiguration.ParsingConfiguration.builder()
@@ -159,6 +161,7 @@ internal class ClassifyListPageResponseTest {
                                         .type("invoice")
                                         .build()
                                 )
+                                .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
                                 .mode(ClassifyConfiguration.Mode.FAST)
                                 .parsingConfiguration(
                                     ClassifyConfiguration.ParsingConfiguration.builder()
