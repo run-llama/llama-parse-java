@@ -16,6 +16,7 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
 import java.util.Collections
 import java.util.Objects
+import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
 /** A segment of the split document. */
@@ -25,6 +26,7 @@ private constructor(
     private val category: JsonField<String>,
     private val confidenceCategory: JsonField<String>,
     private val pages: JsonField<List<Long>>,
+    private val confidence: JsonField<Double>,
     private val additionalProperties: MutableMap<String, JsonValue>,
 ) {
 
@@ -35,7 +37,8 @@ private constructor(
         @ExcludeMissing
         confidenceCategory: JsonField<String> = JsonMissing.of(),
         @JsonProperty("pages") @ExcludeMissing pages: JsonField<List<Long>> = JsonMissing.of(),
-    ) : this(category, confidenceCategory, pages, mutableMapOf())
+        @JsonProperty("confidence") @ExcludeMissing confidence: JsonField<Double> = JsonMissing.of(),
+    ) : this(category, confidenceCategory, pages, confidence, mutableMapOf())
 
     /**
      * Category name this split belongs to.
@@ -64,6 +67,14 @@ private constructor(
     fun pages(): List<Long> = pages.getRequired("pages")
 
     /**
+     * Beta: 0-1 confidence, lower means review first. Not a probability. Null if not computed.
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun confidence(): Optional<Double> = confidence.getOptional("confidence")
+
+    /**
      * Returns the raw JSON value of [category].
      *
      * Unlike [category], this method doesn't throw if the JSON field has an unexpected type.
@@ -86,6 +97,13 @@ private constructor(
      * Unlike [pages], this method doesn't throw if the JSON field has an unexpected type.
      */
     @JsonProperty("pages") @ExcludeMissing fun _pages(): JsonField<List<Long>> = pages
+
+    /**
+     * Returns the raw JSON value of [confidence].
+     *
+     * Unlike [confidence], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("confidence") @ExcludeMissing fun _confidence(): JsonField<Double> = confidence
 
     @JsonAnySetter
     private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -120,6 +138,7 @@ private constructor(
         private var category: JsonField<String>? = null
         private var confidenceCategory: JsonField<String>? = null
         private var pages: JsonField<MutableList<Long>>? = null
+        private var confidence: JsonField<Double> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
@@ -127,6 +146,7 @@ private constructor(
             category = splitSegmentResponse.category
             confidenceCategory = splitSegmentResponse.confidenceCategory
             pages = splitSegmentResponse.pages.map { it.toMutableList() }
+            confidence = splitSegmentResponse.confidence
             additionalProperties = splitSegmentResponse.additionalProperties.toMutableMap()
         }
 
@@ -184,6 +204,30 @@ private constructor(
                 (pages ?: JsonField.of(mutableListOf())).also { checkKnown("pages", it).add(page) }
         }
 
+        /**
+         * Beta: 0-1 confidence, lower means review first. Not a probability. Null if not computed.
+         */
+        fun confidence(confidence: Double?) = confidence(JsonField.ofNullable(confidence))
+
+        /**
+         * Alias for [Builder.confidence].
+         *
+         * This unboxed primitive overload exists for backwards compatibility.
+         */
+        fun confidence(confidence: Double) = confidence(confidence as Double?)
+
+        /** Alias for calling [Builder.confidence] with `confidence.orElse(null)`. */
+        fun confidence(confidence: Optional<Double>) = confidence(confidence.getOrNull())
+
+        /**
+         * Sets [Builder.confidence] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.confidence] with a well-typed [Double] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun confidence(confidence: JsonField<Double>) = apply { this.confidence = confidence }
+
         fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
             this.additionalProperties.clear()
             putAllAdditionalProperties(additionalProperties)
@@ -222,6 +266,7 @@ private constructor(
                 checkRequired("category", category),
                 checkRequired("confidenceCategory", confidenceCategory),
                 checkRequired("pages", pages).map { it.toImmutable() },
+                confidence,
                 additionalProperties.toMutableMap(),
             )
     }
@@ -244,6 +289,7 @@ private constructor(
         category()
         confidenceCategory()
         pages()
+        confidence()
         validated = true
     }
 
@@ -264,7 +310,8 @@ private constructor(
     internal fun validity(): Int =
         (if (category.asKnown().isPresent) 1 else 0) +
             (if (confidenceCategory.asKnown().isPresent) 1 else 0) +
-            (pages.asKnown().getOrNull()?.size ?: 0)
+            (pages.asKnown().getOrNull()?.size ?: 0) +
+            (if (confidence.asKnown().isPresent) 1 else 0)
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {
@@ -275,15 +322,16 @@ private constructor(
             category == other.category &&
             confidenceCategory == other.confidenceCategory &&
             pages == other.pages &&
+            confidence == other.confidence &&
             additionalProperties == other.additionalProperties
     }
 
     private val hashCode: Int by lazy {
-        Objects.hash(category, confidenceCategory, pages, additionalProperties)
+        Objects.hash(category, confidenceCategory, pages, confidence, additionalProperties)
     }
 
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "SplitSegmentResponse{category=$category, confidenceCategory=$confidenceCategory, pages=$pages, additionalProperties=$additionalProperties}"
+        "SplitSegmentResponse{category=$category, confidenceCategory=$confidenceCategory, pages=$pages, confidence=$confidence, additionalProperties=$additionalProperties}"
 }

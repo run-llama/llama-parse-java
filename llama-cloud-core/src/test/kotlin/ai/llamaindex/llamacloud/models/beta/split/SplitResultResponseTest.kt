@@ -18,6 +18,7 @@ internal class SplitResultResponseTest {
                         .category("category")
                         .confidenceCategory("confidence_category")
                         .addPage(0L)
+                        .confidence(0.0)
                         .build()
                 )
                 .build()
@@ -28,6 +29,7 @@ internal class SplitResultResponseTest {
                     .category("category")
                     .confidenceCategory("confidence_category")
                     .addPage(0L)
+                    .confidence(0.0)
                     .build()
             )
     }
@@ -42,6 +44,7 @@ internal class SplitResultResponseTest {
                         .category("category")
                         .confidenceCategory("confidence_category")
                         .addPage(0L)
+                        .confidence(0.0)
                         .build()
                 )
                 .build()
