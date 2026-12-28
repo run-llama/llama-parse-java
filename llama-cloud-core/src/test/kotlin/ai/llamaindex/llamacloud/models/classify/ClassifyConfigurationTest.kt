@@ -27,6 +27,7 @@ internal class ClassifyConfigurationTest {
                         .targetPages("1,3,5-7")
                         .build()
                 )
+                .version("latest")
                 .build()
 
         assertThat(classifyConfiguration.rules())
@@ -45,6 +46,7 @@ internal class ClassifyConfigurationTest {
                     .targetPages("1,3,5-7")
                     .build()
             )
+        assertThat(classifyConfiguration.version()).contains("latest")
     }
 
     @Test
@@ -66,6 +68,7 @@ internal class ClassifyConfigurationTest {
                         .targetPages("1,3,5-7")
                         .build()
                 )
+                .version("latest")
                 .build()
 
         val roundtrippedClassifyConfiguration =

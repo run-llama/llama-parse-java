@@ -27,6 +27,7 @@ internal class ClassifyV2ParametersTest {
                         .targetPages("1,3,5-7")
                         .build()
                 )
+                .version("latest")
                 .build()
 
         assertThat(classifyV2Parameters.rules())
@@ -45,6 +46,7 @@ internal class ClassifyV2ParametersTest {
                     .targetPages("1,3,5-7")
                     .build()
             )
+        assertThat(classifyV2Parameters.version()).contains("latest")
     }
 
     @Test
@@ -66,6 +68,7 @@ internal class ClassifyV2ParametersTest {
                         .targetPages("1,3,5-7")
                         .build()
                 )
+                .version("latest")
                 .build()
 
         val roundtrippedClassifyV2Parameters =

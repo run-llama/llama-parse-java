@@ -27,6 +27,7 @@ private constructor(
     private val rules: JsonField<List<Rule>>,
     private val mode: JsonField<Mode>,
     private val parsingConfiguration: JsonField<ParsingConfiguration>,
+    private val version: JsonField<String>,
     private val additionalProperties: MutableMap<String, JsonValue>,
 ) {
 
@@ -37,7 +38,8 @@ private constructor(
         @JsonProperty("parsing_configuration")
         @ExcludeMissing
         parsingConfiguration: JsonField<ParsingConfiguration> = JsonMissing.of(),
-    ) : this(rules, mode, parsingConfiguration, mutableMapOf())
+        @JsonProperty("version") @ExcludeMissing version: JsonField<String> = JsonMissing.of(),
+    ) : this(rules, mode, parsingConfiguration, version, mutableMapOf())
 
     /**
      * Classify rules to evaluate against the document (at least one required)
@@ -65,6 +67,14 @@ private constructor(
         parsingConfiguration.getOptional("parsing_configuration")
 
     /**
+     * Classify version to run, such as '1.0.1'. Omit or use 'latest' for the newest release.
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun version(): Optional<String> = version.getOptional("version")
+
+    /**
      * Returns the raw JSON value of [rules].
      *
      * Unlike [rules], this method doesn't throw if the JSON field has an unexpected type.
@@ -87,6 +97,13 @@ private constructor(
     @JsonProperty("parsing_configuration")
     @ExcludeMissing
     fun _parsingConfiguration(): JsonField<ParsingConfiguration> = parsingConfiguration
+
+    /**
+     * Returns the raw JSON value of [version].
+     *
+     * Unlike [version], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("version") @ExcludeMissing fun _version(): JsonField<String> = version
 
     @JsonAnySetter
     private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -119,6 +136,7 @@ private constructor(
         private var rules: JsonField<MutableList<Rule>>? = null
         private var mode: JsonField<Mode> = JsonMissing.of()
         private var parsingConfiguration: JsonField<ParsingConfiguration> = JsonMissing.of()
+        private var version: JsonField<String> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
@@ -126,6 +144,7 @@ private constructor(
             rules = classifyConfiguration.rules.map { it.toMutableList() }
             mode = classifyConfiguration.mode
             parsingConfiguration = classifyConfiguration.parsingConfiguration
+            version = classifyConfiguration.version
             additionalProperties = classifyConfiguration.additionalProperties.toMutableMap()
         }
 
@@ -186,6 +205,22 @@ private constructor(
             this.parsingConfiguration = parsingConfiguration
         }
 
+        /**
+         * Classify version to run, such as '1.0.1'. Omit or use 'latest' for the newest release.
+         */
+        fun version(version: String?) = version(JsonField.ofNullable(version))
+
+        /** Alias for calling [Builder.version] with `version.orElse(null)`. */
+        fun version(version: Optional<String>) = version(version.getOrNull())
+
+        /**
+         * Sets [Builder.version] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.version] with a well-typed [String] value instead. This
+         * method is primarily for setting the field to an undocumented or not yet supported value.
+         */
+        fun version(version: JsonField<String>) = apply { this.version = version }
+
         fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
             this.additionalProperties.clear()
             putAllAdditionalProperties(additionalProperties)
@@ -222,6 +257,7 @@ private constructor(
                 checkRequired("rules", rules).map { it.toImmutable() },
                 mode,
                 parsingConfiguration,
+                version,
                 additionalProperties.toMutableMap(),
             )
     }
@@ -244,6 +280,7 @@ private constructor(
         rules().forEach { it.validate() }
         mode().ifPresent { it.validate() }
         parsingConfiguration().ifPresent { it.validate() }
+        version()
         validated = true
     }
 
@@ -264,7 +301,8 @@ private constructor(
     internal fun validity(): Int =
         (rules.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
             (mode.asKnown().getOrNull()?.validity() ?: 0) +
-            (parsingConfiguration.asKnown().getOrNull()?.validity() ?: 0)
+            (parsingConfiguration.asKnown().getOrNull()?.validity() ?: 0) +
+            (if (version.asKnown().isPresent) 1 else 0)
 
     /** A rule for classifying documents. */
     class Rule
@@ -871,15 +909,16 @@ private constructor(
             rules == other.rules &&
             mode == other.mode &&
             parsingConfiguration == other.parsingConfiguration &&
+            version == other.version &&
             additionalProperties == other.additionalProperties
     }
 
     private val hashCode: Int by lazy {
-        Objects.hash(rules, mode, parsingConfiguration, additionalProperties)
+        Objects.hash(rules, mode, parsingConfiguration, version, additionalProperties)
     }
 
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "ClassifyConfiguration{rules=$rules, mode=$mode, parsingConfiguration=$parsingConfiguration, additionalProperties=$additionalProperties}"
+        "ClassifyConfiguration{rules=$rules, mode=$mode, parsingConfiguration=$parsingConfiguration, version=$version, additionalProperties=$additionalProperties}"
 }
