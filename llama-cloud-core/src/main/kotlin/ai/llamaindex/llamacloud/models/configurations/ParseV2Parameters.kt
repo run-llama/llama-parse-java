@@ -2461,6 +2461,7 @@ private constructor(
         @JsonCreator(mode = JsonCreator.Mode.DISABLED)
         private constructor(
             private val cameraPhotoCorrection: JsonField<Boolean>,
+            private val pageDewarp: JsonField<Boolean>,
             private val additionalProperties: MutableMap<String, JsonValue>,
         ) {
 
@@ -2468,8 +2469,11 @@ private constructor(
             private constructor(
                 @JsonProperty("camera_photo_correction")
                 @ExcludeMissing
-                cameraPhotoCorrection: JsonField<Boolean> = JsonMissing.of()
-            ) : this(cameraPhotoCorrection, mutableMapOf())
+                cameraPhotoCorrection: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("page_dewarp")
+                @ExcludeMissing
+                pageDewarp: JsonField<Boolean> = JsonMissing.of(),
+            ) : this(cameraPhotoCorrection, pageDewarp, mutableMapOf())
 
             /**
              * Detect documents photographed with a camera (e.g. phone scans of receipts or forms),
@@ -2485,6 +2489,15 @@ private constructor(
                 cameraPhotoCorrection.getOptional("camera_photo_correction")
 
             /**
+             * Flatten curled, tilted or small photo and scan pages before parsing (`cost_effective`
+             * and `agentic` only)
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun pageDewarp(): Optional<Boolean> = pageDewarp.getOptional("page_dewarp")
+
+            /**
              * Returns the raw JSON value of [cameraPhotoCorrection].
              *
              * Unlike [cameraPhotoCorrection], this method doesn't throw if the JSON field has an
@@ -2493,6 +2506,16 @@ private constructor(
             @JsonProperty("camera_photo_correction")
             @ExcludeMissing
             fun _cameraPhotoCorrection(): JsonField<Boolean> = cameraPhotoCorrection
+
+            /**
+             * Returns the raw JSON value of [pageDewarp].
+             *
+             * Unlike [pageDewarp], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("page_dewarp")
+            @ExcludeMissing
+            fun _pageDewarp(): JsonField<Boolean> = pageDewarp
 
             @JsonAnySetter
             private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -2516,11 +2539,13 @@ private constructor(
             class Builder internal constructor() {
 
                 private var cameraPhotoCorrection: JsonField<Boolean> = JsonMissing.of()
+                private var pageDewarp: JsonField<Boolean> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
                 @JvmSynthetic
                 internal fun from(image: Image) = apply {
                     cameraPhotoCorrection = image.cameraPhotoCorrection
+                    pageDewarp = image.pageDewarp
                     additionalProperties = image.additionalProperties.toMutableMap()
                 }
 
@@ -2560,6 +2585,33 @@ private constructor(
                     this.cameraPhotoCorrection = cameraPhotoCorrection
                 }
 
+                /**
+                 * Flatten curled, tilted or small photo and scan pages before parsing
+                 * (`cost_effective` and `agentic` only)
+                 */
+                fun pageDewarp(pageDewarp: Boolean?) = pageDewarp(JsonField.ofNullable(pageDewarp))
+
+                /**
+                 * Alias for [Builder.pageDewarp].
+                 *
+                 * This unboxed primitive overload exists for backwards compatibility.
+                 */
+                fun pageDewarp(pageDewarp: Boolean) = pageDewarp(pageDewarp as Boolean?)
+
+                /** Alias for calling [Builder.pageDewarp] with `pageDewarp.orElse(null)`. */
+                fun pageDewarp(pageDewarp: Optional<Boolean>) = pageDewarp(pageDewarp.getOrNull())
+
+                /**
+                 * Sets [Builder.pageDewarp] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.pageDewarp] with a well-typed [Boolean] value
+                 * instead. This method is primarily for setting the field to an undocumented or not
+                 * yet supported value.
+                 */
+                fun pageDewarp(pageDewarp: JsonField<Boolean>) = apply {
+                    this.pageDewarp = pageDewarp
+                }
+
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
                     putAllAdditionalProperties(additionalProperties)
@@ -2588,7 +2640,7 @@ private constructor(
                  * Further updates to this [Builder] will not mutate the returned instance.
                  */
                 fun build(): Image =
-                    Image(cameraPhotoCorrection, additionalProperties.toMutableMap())
+                    Image(cameraPhotoCorrection, pageDewarp, additionalProperties.toMutableMap())
             }
 
             private var validated: Boolean = false
@@ -2609,6 +2661,7 @@ private constructor(
                 }
 
                 cameraPhotoCorrection()
+                pageDewarp()
                 validated = true
             }
 
@@ -2627,7 +2680,9 @@ private constructor(
              * Used for best match union deserialization.
              */
             @JvmSynthetic
-            internal fun validity(): Int = (if (cameraPhotoCorrection.asKnown().isPresent) 1 else 0)
+            internal fun validity(): Int =
+                (if (cameraPhotoCorrection.asKnown().isPresent) 1 else 0) +
+                    (if (pageDewarp.asKnown().isPresent) 1 else 0)
 
             override fun equals(other: Any?): Boolean {
                 if (this === other) {
@@ -2636,17 +2691,18 @@ private constructor(
 
                 return other is Image &&
                     cameraPhotoCorrection == other.cameraPhotoCorrection &&
+                    pageDewarp == other.pageDewarp &&
                     additionalProperties == other.additionalProperties
             }
 
             private val hashCode: Int by lazy {
-                Objects.hash(cameraPhotoCorrection, additionalProperties)
+                Objects.hash(cameraPhotoCorrection, pageDewarp, additionalProperties)
             }
 
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "Image{cameraPhotoCorrection=$cameraPhotoCorrection, additionalProperties=$additionalProperties}"
+                "Image{cameraPhotoCorrection=$cameraPhotoCorrection, pageDewarp=$pageDewarp, additionalProperties=$additionalProperties}"
         }
 
         /** Presentation parsing options (applies to .pptx, .ppt, .odp, .key files) */

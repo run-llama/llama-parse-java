@@ -107,6 +107,7 @@ internal class ServiceParamsTest {
                         .image(
                             ParsingCreateParams.InputOptions.Image.builder()
                                 .cameraPhotoCorrection(true)
+                                .pageDewarp(true)
                                 .build()
                         )
                         .pdf(JsonValue.from(mapOf<String, Any>()))

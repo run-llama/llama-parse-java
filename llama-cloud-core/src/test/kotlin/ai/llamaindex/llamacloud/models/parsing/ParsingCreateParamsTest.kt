@@ -50,6 +50,7 @@ internal class ParsingCreateParamsTest {
                     .image(
                         ParsingCreateParams.InputOptions.Image.builder()
                             .cameraPhotoCorrection(true)
+                            .pageDewarp(true)
                             .build()
                     )
                     .pdf(JsonValue.from(mapOf<String, Any>()))
@@ -364,6 +365,7 @@ internal class ParsingCreateParamsTest {
                         .image(
                             ParsingCreateParams.InputOptions.Image.builder()
                                 .cameraPhotoCorrection(true)
+                                .pageDewarp(true)
                                 .build()
                         )
                         .pdf(JsonValue.from(mapOf<String, Any>()))
@@ -710,6 +712,7 @@ internal class ParsingCreateParamsTest {
                         .image(
                             ParsingCreateParams.InputOptions.Image.builder()
                                 .cameraPhotoCorrection(true)
+                                .pageDewarp(true)
                                 .build()
                         )
                         .pdf(JsonValue.from(mapOf<String, Any>()))
@@ -1030,6 +1033,7 @@ internal class ParsingCreateParamsTest {
                     .image(
                         ParsingCreateParams.InputOptions.Image.builder()
                             .cameraPhotoCorrection(true)
+                            .pageDewarp(true)
                             .build()
                     )
                     .pdf(JsonValue.from(mapOf<String, Any>()))
