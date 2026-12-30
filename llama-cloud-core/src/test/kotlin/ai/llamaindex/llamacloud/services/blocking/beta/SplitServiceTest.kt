@@ -27,6 +27,7 @@ internal class SplitServiceTest {
                     .configuration(
                         SplitCreateParams.Configuration.builder()
                             .addCategory(SplitCategory.builder().name("x").description("x").build())
+                            .disableCache(true)
                             .splittingStrategy(
                                 SplitCreateParams.Configuration.SplittingStrategy.builder()
                                     .allowUncategorized(

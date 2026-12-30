@@ -30,6 +30,7 @@ internal class SplitServiceAsyncTest {
                     .configuration(
                         SplitCreateParams.Configuration.builder()
                             .addCategory(SplitCategory.builder().name("x").description("x").build())
+                            .disableCache(true)
                             .parseConfigId("cfg-11111111-2222-3333-4444-555555555555")
                             .parseTier(SplitCreateParams.Configuration.ParseTier.FAST)
                             .splittingStrategy(

@@ -15,6 +15,7 @@ internal class SplitV1ParametersTest {
         val splitV1Parameters =
             SplitV1Parameters.builder()
                 .addCategory(SplitCategory.builder().name("x").description("x").build())
+                .disableCache(true)
                 .parseConfigId("cfg-11111111-2222-3333-4444-555555555555")
                 .parseTier(SplitV1Parameters.ParseTier.FAST)
                 .splittingStrategy(
@@ -35,6 +36,7 @@ internal class SplitV1ParametersTest {
 
         assertThat(splitV1Parameters.categories())
             .containsExactly(SplitCategory.builder().name("x").description("x").build())
+        assertThat(splitV1Parameters.disableCache()).contains(true)
         assertThat(splitV1Parameters.parseConfigId())
             .contains("cfg-11111111-2222-3333-4444-555555555555")
         assertThat(splitV1Parameters.parseTier()).contains(SplitV1Parameters.ParseTier.FAST)
@@ -59,6 +61,7 @@ internal class SplitV1ParametersTest {
         val splitV1Parameters =
             SplitV1Parameters.builder()
                 .addCategory(SplitCategory.builder().name("x").description("x").build())
+                .disableCache(true)
                 .parseConfigId("cfg-11111111-2222-3333-4444-555555555555")
                 .parseTier(SplitV1Parameters.ParseTier.FAST)
                 .splittingStrategy(

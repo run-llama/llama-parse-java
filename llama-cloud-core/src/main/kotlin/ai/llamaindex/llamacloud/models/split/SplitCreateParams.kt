@@ -981,6 +981,7 @@ private constructor(
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
         private val categories: JsonField<List<SplitCategory>>,
+        private val disableCache: JsonField<Boolean>,
         private val parseConfigId: JsonField<String>,
         private val parseTier: JsonField<ParseTier>,
         private val splittingStrategy: JsonField<SplittingStrategy>,
@@ -994,6 +995,9 @@ private constructor(
             @JsonProperty("categories")
             @ExcludeMissing
             categories: JsonField<List<SplitCategory>> = JsonMissing.of(),
+            @JsonProperty("disable_cache")
+            @ExcludeMissing
+            disableCache: JsonField<Boolean> = JsonMissing.of(),
             @JsonProperty("parse_config_id")
             @ExcludeMissing
             parseConfigId: JsonField<String> = JsonMissing.of(),
@@ -1009,6 +1013,7 @@ private constructor(
             @JsonProperty("version") @ExcludeMissing version: JsonField<String> = JsonMissing.of(),
         ) : this(
             categories,
+            disableCache,
             parseConfigId,
             parseTier,
             splittingStrategy,
@@ -1025,6 +1030,14 @@ private constructor(
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
          */
         fun categories(): List<SplitCategory> = categories.getRequired("categories")
+
+        /**
+         * Disable reuse and storage of Split results.
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun disableCache(): Optional<Boolean> = disableCache.getOptional("disable_cache")
 
         /**
          * Saved parse configuration ID to control how the document is parsed before splitting.
@@ -1081,6 +1094,16 @@ private constructor(
         @JsonProperty("categories")
         @ExcludeMissing
         fun _categories(): JsonField<List<SplitCategory>> = categories
+
+        /**
+         * Returns the raw JSON value of [disableCache].
+         *
+         * Unlike [disableCache], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("disable_cache")
+        @ExcludeMissing
+        fun _disableCache(): JsonField<Boolean> = disableCache
 
         /**
          * Returns the raw JSON value of [parseConfigId].
@@ -1156,6 +1179,7 @@ private constructor(
         class Builder internal constructor() {
 
             private var categories: JsonField<MutableList<SplitCategory>>? = null
+            private var disableCache: JsonField<Boolean> = JsonMissing.of()
             private var parseConfigId: JsonField<String> = JsonMissing.of()
             private var parseTier: JsonField<ParseTier> = JsonMissing.of()
             private var splittingStrategy: JsonField<SplittingStrategy> = JsonMissing.of()
@@ -1166,6 +1190,7 @@ private constructor(
             @JvmSynthetic
             internal fun from(configuration: Configuration) = apply {
                 categories = configuration.categories.map { it.toMutableList() }
+                disableCache = configuration.disableCache
                 parseConfigId = configuration.parseConfigId
                 parseTier = configuration.parseTier
                 splittingStrategy = configuration.splittingStrategy
@@ -1201,6 +1226,20 @@ private constructor(
                     (categories ?: JsonField.of(mutableListOf())).also {
                         checkKnown("categories", it).add(category)
                     }
+            }
+
+            /** Disable reuse and storage of Split results. */
+            fun disableCache(disableCache: Boolean) = disableCache(JsonField.of(disableCache))
+
+            /**
+             * Sets [Builder.disableCache] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.disableCache] with a well-typed [Boolean] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun disableCache(disableCache: JsonField<Boolean>) = apply {
+                this.disableCache = disableCache
             }
 
             /**
@@ -1333,6 +1372,7 @@ private constructor(
             fun build(): Configuration =
                 Configuration(
                     checkRequired("categories", categories).map { it.toImmutable() },
+                    disableCache,
                     parseConfigId,
                     parseTier,
                     splittingStrategy,
@@ -1359,6 +1399,7 @@ private constructor(
             }
 
             categories().forEach { it.validate() }
+            disableCache()
             parseConfigId()
             parseTier().ifPresent { it.validate() }
             splittingStrategy().ifPresent { it.validate() }
@@ -1384,6 +1425,7 @@ private constructor(
         @JvmSynthetic
         internal fun validity(): Int =
             (categories.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+                (if (disableCache.asKnown().isPresent) 1 else 0) +
                 (if (parseConfigId.asKnown().isPresent) 1 else 0) +
                 (parseTier.asKnown().getOrNull()?.validity() ?: 0) +
                 (splittingStrategy.asKnown().getOrNull()?.validity() ?: 0) +
@@ -2209,6 +2251,7 @@ private constructor(
 
             return other is Configuration &&
                 categories == other.categories &&
+                disableCache == other.disableCache &&
                 parseConfigId == other.parseConfigId &&
                 parseTier == other.parseTier &&
                 splittingStrategy == other.splittingStrategy &&
@@ -2220,6 +2263,7 @@ private constructor(
         private val hashCode: Int by lazy {
             Objects.hash(
                 categories,
+                disableCache,
                 parseConfigId,
                 parseTier,
                 splittingStrategy,
@@ -2232,7 +2276,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Configuration{categories=$categories, parseConfigId=$parseConfigId, parseTier=$parseTier, splittingStrategy=$splittingStrategy, targetPages=$targetPages, version=$version, additionalProperties=$additionalProperties}"
+            "Configuration{categories=$categories, disableCache=$disableCache, parseConfigId=$parseConfigId, parseTier=$parseTier, splittingStrategy=$splittingStrategy, targetPages=$targetPages, version=$version, additionalProperties=$additionalProperties}"
     }
 
     /** Configuration for a single outbound webhook endpoint. */
