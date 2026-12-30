@@ -27,6 +27,7 @@ internal class ConfigurationResponseTest {
                                 .build()
                         )
                         .allowNoMatch(ClassifyV2Parameters.AllowNoMatch.FORBID)
+                        .disableCache(true)
                         .mode(ClassifyV2Parameters.Mode.FAST)
                         .parsingConfiguration(
                             ClassifyV2Parameters.ParsingConfiguration.builder()
@@ -59,6 +60,7 @@ internal class ConfigurationResponseTest {
                                 .build()
                         )
                         .allowNoMatch(ClassifyV2Parameters.AllowNoMatch.FORBID)
+                        .disableCache(true)
                         .mode(ClassifyV2Parameters.Mode.FAST)
                         .parsingConfiguration(
                             ClassifyV2Parameters.ParsingConfiguration.builder()
@@ -98,6 +100,7 @@ internal class ConfigurationResponseTest {
                                 .build()
                         )
                         .allowNoMatch(ClassifyV2Parameters.AllowNoMatch.FORBID)
+                        .disableCache(true)
                         .mode(ClassifyV2Parameters.Mode.FAST)
                         .parsingConfiguration(
                             ClassifyV2Parameters.ParsingConfiguration.builder()

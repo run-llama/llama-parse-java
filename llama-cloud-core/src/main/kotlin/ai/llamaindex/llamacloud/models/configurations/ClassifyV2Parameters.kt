@@ -27,6 +27,7 @@ private constructor(
     private val productType: JsonValue,
     private val rules: JsonField<List<Rule>>,
     private val allowNoMatch: JsonField<AllowNoMatch>,
+    private val disableCache: JsonField<Boolean>,
     private val mode: JsonField<Mode>,
     private val parsingConfiguration: JsonField<ParsingConfiguration>,
     private val version: JsonField<String>,
@@ -40,12 +41,24 @@ private constructor(
         @JsonProperty("allow_no_match")
         @ExcludeMissing
         allowNoMatch: JsonField<AllowNoMatch> = JsonMissing.of(),
+        @JsonProperty("disable_cache")
+        @ExcludeMissing
+        disableCache: JsonField<Boolean> = JsonMissing.of(),
         @JsonProperty("mode") @ExcludeMissing mode: JsonField<Mode> = JsonMissing.of(),
         @JsonProperty("parsing_configuration")
         @ExcludeMissing
         parsingConfiguration: JsonField<ParsingConfiguration> = JsonMissing.of(),
         @JsonProperty("version") @ExcludeMissing version: JsonField<String> = JsonMissing.of(),
-    ) : this(productType, rules, allowNoMatch, mode, parsingConfiguration, version, mutableMapOf())
+    ) : this(
+        productType,
+        rules,
+        allowNoMatch,
+        disableCache,
+        mode,
+        parsingConfiguration,
+        version,
+        mutableMapOf(),
+    )
 
     /**
      * Product type.
@@ -76,6 +89,14 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun allowNoMatch(): Optional<AllowNoMatch> = allowNoMatch.getOptional("allow_no_match")
+
+    /**
+     * Disable reuse and storage of Classify results
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun disableCache(): Optional<Boolean> = disableCache.getOptional("disable_cache")
 
     /**
      * Classify execution mode
@@ -117,6 +138,15 @@ private constructor(
     @JsonProperty("allow_no_match")
     @ExcludeMissing
     fun _allowNoMatch(): JsonField<AllowNoMatch> = allowNoMatch
+
+    /**
+     * Returns the raw JSON value of [disableCache].
+     *
+     * Unlike [disableCache], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("disable_cache")
+    @ExcludeMissing
+    fun _disableCache(): JsonField<Boolean> = disableCache
 
     /**
      * Returns the raw JSON value of [mode].
@@ -173,6 +203,7 @@ private constructor(
         private var productType: JsonValue = JsonValue.from("classify_v2")
         private var rules: JsonField<MutableList<Rule>>? = null
         private var allowNoMatch: JsonField<AllowNoMatch> = JsonMissing.of()
+        private var disableCache: JsonField<Boolean> = JsonMissing.of()
         private var mode: JsonField<Mode> = JsonMissing.of()
         private var parsingConfiguration: JsonField<ParsingConfiguration> = JsonMissing.of()
         private var version: JsonField<String> = JsonMissing.of()
@@ -183,6 +214,7 @@ private constructor(
             productType = classifyV2Parameters.productType
             rules = classifyV2Parameters.rules.map { it.toMutableList() }
             allowNoMatch = classifyV2Parameters.allowNoMatch
+            disableCache = classifyV2Parameters.disableCache
             mode = classifyV2Parameters.mode
             parsingConfiguration = classifyV2Parameters.parsingConfiguration
             version = classifyV2Parameters.version
@@ -247,6 +279,20 @@ private constructor(
          */
         fun allowNoMatch(allowNoMatch: JsonField<AllowNoMatch>) = apply {
             this.allowNoMatch = allowNoMatch
+        }
+
+        /** Disable reuse and storage of Classify results */
+        fun disableCache(disableCache: Boolean) = disableCache(JsonField.of(disableCache))
+
+        /**
+         * Sets [Builder.disableCache] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.disableCache] with a well-typed [Boolean] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun disableCache(disableCache: JsonField<Boolean>) = apply {
+            this.disableCache = disableCache
         }
 
         /** Classify execution mode */
@@ -334,6 +380,7 @@ private constructor(
                 productType,
                 checkRequired("rules", rules).map { it.toImmutable() },
                 allowNoMatch,
+                disableCache,
                 mode,
                 parsingConfiguration,
                 version,
@@ -363,6 +410,7 @@ private constructor(
         }
         rules().forEach { it.validate() }
         allowNoMatch().ifPresent { it.validate() }
+        disableCache()
         mode().ifPresent { it.validate() }
         parsingConfiguration().ifPresent { it.validate() }
         version()
@@ -387,6 +435,7 @@ private constructor(
         productType.let { if (it == JsonValue.from("classify_v2")) 1 else 0 } +
             (rules.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
             (allowNoMatch.asKnown().getOrNull()?.validity() ?: 0) +
+            (if (disableCache.asKnown().isPresent) 1 else 0) +
             (mode.asKnown().getOrNull()?.validity() ?: 0) +
             (parsingConfiguration.asKnown().getOrNull()?.validity() ?: 0) +
             (if (version.asKnown().isPresent) 1 else 0)
@@ -1139,6 +1188,7 @@ private constructor(
             productType == other.productType &&
             rules == other.rules &&
             allowNoMatch == other.allowNoMatch &&
+            disableCache == other.disableCache &&
             mode == other.mode &&
             parsingConfiguration == other.parsingConfiguration &&
             version == other.version &&
@@ -1150,6 +1200,7 @@ private constructor(
             productType,
             rules,
             allowNoMatch,
+            disableCache,
             mode,
             parsingConfiguration,
             version,
@@ -1160,5 +1211,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "ClassifyV2Parameters{productType=$productType, rules=$rules, allowNoMatch=$allowNoMatch, mode=$mode, parsingConfiguration=$parsingConfiguration, version=$version, additionalProperties=$additionalProperties}"
+        "ClassifyV2Parameters{productType=$productType, rules=$rules, allowNoMatch=$allowNoMatch, disableCache=$disableCache, mode=$mode, parsingConfiguration=$parsingConfiguration, version=$version, additionalProperties=$additionalProperties}"
 }

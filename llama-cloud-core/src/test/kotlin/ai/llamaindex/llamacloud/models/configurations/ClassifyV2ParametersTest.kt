@@ -20,6 +20,7 @@ internal class ClassifyV2ParametersTest {
                         .build()
                 )
                 .allowNoMatch(ClassifyV2Parameters.AllowNoMatch.FORBID)
+                .disableCache(true)
                 .mode(ClassifyV2Parameters.Mode.FAST)
                 .parsingConfiguration(
                     ClassifyV2Parameters.ParsingConfiguration.builder()
@@ -40,6 +41,7 @@ internal class ClassifyV2ParametersTest {
             )
         assertThat(classifyV2Parameters.allowNoMatch())
             .contains(ClassifyV2Parameters.AllowNoMatch.FORBID)
+        assertThat(classifyV2Parameters.disableCache()).contains(true)
         assertThat(classifyV2Parameters.mode()).contains(ClassifyV2Parameters.Mode.FAST)
         assertThat(classifyV2Parameters.parsingConfiguration())
             .contains(
@@ -64,6 +66,7 @@ internal class ClassifyV2ParametersTest {
                         .build()
                 )
                 .allowNoMatch(ClassifyV2Parameters.AllowNoMatch.FORBID)
+                .disableCache(true)
                 .mode(ClassifyV2Parameters.Mode.FAST)
                 .parsingConfiguration(
                     ClassifyV2Parameters.ParsingConfiguration.builder()

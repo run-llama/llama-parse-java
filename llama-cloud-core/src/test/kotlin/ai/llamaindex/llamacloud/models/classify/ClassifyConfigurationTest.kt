@@ -20,6 +20,7 @@ internal class ClassifyConfigurationTest {
                         .build()
                 )
                 .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
+                .disableCache(true)
                 .mode(ClassifyConfiguration.Mode.FAST)
                 .parsingConfiguration(
                     ClassifyConfiguration.ParsingConfiguration.builder()
@@ -40,6 +41,7 @@ internal class ClassifyConfigurationTest {
             )
         assertThat(classifyConfiguration.allowNoMatch())
             .contains(ClassifyConfiguration.AllowNoMatch.FORBID)
+        assertThat(classifyConfiguration.disableCache()).contains(true)
         assertThat(classifyConfiguration.mode()).contains(ClassifyConfiguration.Mode.FAST)
         assertThat(classifyConfiguration.parsingConfiguration())
             .contains(
@@ -64,6 +66,7 @@ internal class ClassifyConfigurationTest {
                         .build()
                 )
                 .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
+                .disableCache(true)
                 .mode(ClassifyConfiguration.Mode.FAST)
                 .parsingConfiguration(
                     ClassifyConfiguration.ParsingConfiguration.builder()

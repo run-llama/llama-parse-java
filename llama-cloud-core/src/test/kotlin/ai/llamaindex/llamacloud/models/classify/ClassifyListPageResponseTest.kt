@@ -28,6 +28,7 @@ internal class ClassifyListPageResponseTest {
                                         .build()
                                 )
                                 .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
+                                .disableCache(true)
                                 .mode(ClassifyConfiguration.Mode.FAST)
                                 .parsingConfiguration(
                                     ClassifyConfiguration.ParsingConfiguration.builder()
@@ -93,6 +94,7 @@ internal class ClassifyListPageResponseTest {
                                     .build()
                             )
                             .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
+                            .disableCache(true)
                             .mode(ClassifyConfiguration.Mode.FAST)
                             .parsingConfiguration(
                                 ClassifyConfiguration.ParsingConfiguration.builder()
@@ -162,6 +164,7 @@ internal class ClassifyListPageResponseTest {
                                         .build()
                                 )
                                 .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
+                                .disableCache(true)
                                 .mode(ClassifyConfiguration.Mode.FAST)
                                 .parsingConfiguration(
                                     ClassifyConfiguration.ParsingConfiguration.builder()
