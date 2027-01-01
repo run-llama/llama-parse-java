@@ -12,18 +12,29 @@ internal class ClassifyResultTest {
     @Test
     fun create() {
         val classifyResult =
-            ClassifyResult.builder().confidence(0.0).reasoning("reasoning").type("type").build()
+            ClassifyResult.builder()
+                .confidence(0.0)
+                .reasoning("reasoning")
+                .type("type")
+                .truncated(true)
+                .build()
 
         assertThat(classifyResult.confidence()).isEqualTo(0.0)
         assertThat(classifyResult.reasoning()).isEqualTo("reasoning")
         assertThat(classifyResult.type()).contains("type")
+        assertThat(classifyResult.truncated()).contains(true)
     }
 
     @Test
     fun roundtrip() {
         val jsonMapper = jsonMapper()
         val classifyResult =
-            ClassifyResult.builder().confidence(0.0).reasoning("reasoning").type("type").build()
+            ClassifyResult.builder()
+                .confidence(0.0)
+                .reasoning("reasoning")
+                .type("type")
+                .truncated(true)
+                .build()
 
         val roundtrippedClassifyResult =
             jsonMapper.readValue(

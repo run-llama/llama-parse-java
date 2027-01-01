@@ -633,6 +633,7 @@ private constructor(
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
         private val categories: JsonField<List<SplitCategory>>,
+        private val disableCache: JsonField<Boolean>,
         private val splittingStrategy: JsonField<SplittingStrategy>,
         private val version: JsonField<String>,
         private val additionalProperties: MutableMap<String, JsonValue>,
@@ -643,11 +644,14 @@ private constructor(
             @JsonProperty("categories")
             @ExcludeMissing
             categories: JsonField<List<SplitCategory>> = JsonMissing.of(),
+            @JsonProperty("disable_cache")
+            @ExcludeMissing
+            disableCache: JsonField<Boolean> = JsonMissing.of(),
             @JsonProperty("splitting_strategy")
             @ExcludeMissing
             splittingStrategy: JsonField<SplittingStrategy> = JsonMissing.of(),
             @JsonProperty("version") @ExcludeMissing version: JsonField<String> = JsonMissing.of(),
-        ) : this(categories, splittingStrategy, version, mutableMapOf())
+        ) : this(categories, disableCache, splittingStrategy, version, mutableMapOf())
 
         /**
          * Categories to split documents into. Names must be unique; 'uncategorized' is reserved
@@ -657,6 +661,14 @@ private constructor(
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
          */
         fun categories(): List<SplitCategory> = categories.getRequired("categories")
+
+        /**
+         * Disable reuse and storage of Split results.
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun disableCache(): Optional<Boolean> = disableCache.getOptional("disable_cache")
 
         /**
          * Strategy for splitting documents.
@@ -684,6 +696,16 @@ private constructor(
         @JsonProperty("categories")
         @ExcludeMissing
         fun _categories(): JsonField<List<SplitCategory>> = categories
+
+        /**
+         * Returns the raw JSON value of [disableCache].
+         *
+         * Unlike [disableCache], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("disable_cache")
+        @ExcludeMissing
+        fun _disableCache(): JsonField<Boolean> = disableCache
 
         /**
          * Returns the raw JSON value of [splittingStrategy].
@@ -731,6 +753,7 @@ private constructor(
         class Builder internal constructor() {
 
             private var categories: JsonField<MutableList<SplitCategory>>? = null
+            private var disableCache: JsonField<Boolean> = JsonMissing.of()
             private var splittingStrategy: JsonField<SplittingStrategy> = JsonMissing.of()
             private var version: JsonField<String> = JsonMissing.of()
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -738,6 +761,7 @@ private constructor(
             @JvmSynthetic
             internal fun from(configuration: Configuration) = apply {
                 categories = configuration.categories.map { it.toMutableList() }
+                disableCache = configuration.disableCache
                 splittingStrategy = configuration.splittingStrategy
                 version = configuration.version
                 additionalProperties = configuration.additionalProperties.toMutableMap()
@@ -770,6 +794,20 @@ private constructor(
                     (categories ?: JsonField.of(mutableListOf())).also {
                         checkKnown("categories", it).add(category)
                     }
+            }
+
+            /** Disable reuse and storage of Split results. */
+            fun disableCache(disableCache: Boolean) = disableCache(JsonField.of(disableCache))
+
+            /**
+             * Sets [Builder.disableCache] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.disableCache] with a well-typed [Boolean] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun disableCache(disableCache: JsonField<Boolean>) = apply {
+                this.disableCache = disableCache
             }
 
             /** Strategy for splitting documents. */
@@ -839,6 +877,7 @@ private constructor(
             fun build(): Configuration =
                 Configuration(
                     checkRequired("categories", categories).map { it.toImmutable() },
+                    disableCache,
                     splittingStrategy,
                     version,
                     additionalProperties.toMutableMap(),
@@ -862,6 +901,7 @@ private constructor(
             }
 
             categories().forEach { it.validate() }
+            disableCache()
             splittingStrategy().ifPresent { it.validate() }
             version()
             validated = true
@@ -884,6 +924,7 @@ private constructor(
         @JvmSynthetic
         internal fun validity(): Int =
             (categories.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+                (if (disableCache.asKnown().isPresent) 1 else 0) +
                 (splittingStrategy.asKnown().getOrNull()?.validity() ?: 0) +
                 (if (version.asKnown().isPresent) 1 else 0)
 
@@ -1549,19 +1590,20 @@ private constructor(
 
             return other is Configuration &&
                 categories == other.categories &&
+                disableCache == other.disableCache &&
                 splittingStrategy == other.splittingStrategy &&
                 version == other.version &&
                 additionalProperties == other.additionalProperties
         }
 
         private val hashCode: Int by lazy {
-            Objects.hash(categories, splittingStrategy, version, additionalProperties)
+            Objects.hash(categories, disableCache, splittingStrategy, version, additionalProperties)
         }
 
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Configuration{categories=$categories, splittingStrategy=$splittingStrategy, version=$version, additionalProperties=$additionalProperties}"
+            "Configuration{categories=$categories, disableCache=$disableCache, splittingStrategy=$splittingStrategy, version=$version, additionalProperties=$additionalProperties}"
     }
 
     override fun equals(other: Any?): Boolean {

@@ -11,7 +11,12 @@ import java.util.Objects
 import java.util.Optional
 import kotlin.jvm.optionals.getOrNull
 
-/** Delete a product configuration. */
+/**
+ * Delete a product configuration.
+ *
+ * Returns 409 and deletes nothing while the configuration is in use; the response lists what uses
+ * it.
+ */
 class ConfigurationDeleteParams
 private constructor(
     private val configId: String?,

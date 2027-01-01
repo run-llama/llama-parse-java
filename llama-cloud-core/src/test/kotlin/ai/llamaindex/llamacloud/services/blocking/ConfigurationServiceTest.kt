@@ -38,6 +38,8 @@ internal class ConfigurationServiceTest {
                                             .type("invoice")
                                             .build()
                                     )
+                                    .allowNoMatch(ClassifyV2Parameters.AllowNoMatch.FORBID)
+                                    .disableCache(true)
                                     .mode(ClassifyV2Parameters.Mode.FAST)
                                     .parsingConfiguration(
                                         ClassifyV2Parameters.ParsingConfiguration.builder()
@@ -46,6 +48,7 @@ internal class ConfigurationServiceTest {
                                             .targetPages("1,3,5-7")
                                             .build()
                                     )
+                                    .version("latest")
                                     .build()
                             )
                             .build()
@@ -97,6 +100,8 @@ internal class ConfigurationServiceTest {
                                     .type("invoice")
                                     .build()
                             )
+                            .allowNoMatch(ClassifyV2Parameters.AllowNoMatch.FORBID)
+                            .disableCache(true)
                             .mode(ClassifyV2Parameters.Mode.FAST)
                             .parsingConfiguration(
                                 ClassifyV2Parameters.ParsingConfiguration.builder()
@@ -105,6 +110,7 @@ internal class ConfigurationServiceTest {
                                     .targetPages("1,3,5-7")
                                     .build()
                             )
+                            .version("latest")
                             .build()
                     )
                     .build()

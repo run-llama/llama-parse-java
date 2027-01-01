@@ -12,8 +12,6 @@ import ai.llamaindex.llamacloud.services.blocking.BetaService
 import ai.llamaindex.llamacloud.services.blocking.BetaServiceImpl
 import ai.llamaindex.llamacloud.services.blocking.ChatService
 import ai.llamaindex.llamacloud.services.blocking.ChatServiceImpl
-import ai.llamaindex.llamacloud.services.blocking.ClassifierService
-import ai.llamaindex.llamacloud.services.blocking.ClassifierServiceImpl
 import ai.llamaindex.llamacloud.services.blocking.ClassifyService
 import ai.llamaindex.llamacloud.services.blocking.ClassifyServiceImpl
 import ai.llamaindex.llamacloud.services.blocking.ConfigurationService
@@ -30,6 +28,8 @@ import ai.llamaindex.llamacloud.services.blocking.FileService
 import ai.llamaindex.llamacloud.services.blocking.FileServiceImpl
 import ai.llamaindex.llamacloud.services.blocking.IndexService
 import ai.llamaindex.llamacloud.services.blocking.IndexServiceImpl
+import ai.llamaindex.llamacloud.services.blocking.OrganizationService
+import ai.llamaindex.llamacloud.services.blocking.OrganizationServiceImpl
 import ai.llamaindex.llamacloud.services.blocking.ParsingService
 import ai.llamaindex.llamacloud.services.blocking.ParsingServiceImpl
 import ai.llamaindex.llamacloud.services.blocking.PipelineService
@@ -40,6 +40,8 @@ import ai.llamaindex.llamacloud.services.blocking.RetrievalService
 import ai.llamaindex.llamacloud.services.blocking.RetrievalServiceImpl
 import ai.llamaindex.llamacloud.services.blocking.RetrieverService
 import ai.llamaindex.llamacloud.services.blocking.RetrieverServiceImpl
+import ai.llamaindex.llamacloud.services.blocking.RoleService
+import ai.llamaindex.llamacloud.services.blocking.RoleServiceImpl
 import ai.llamaindex.llamacloud.services.blocking.SplitService
 import ai.llamaindex.llamacloud.services.blocking.SplitServiceImpl
 import ai.llamaindex.llamacloud.services.blocking.V2ProjectService
@@ -73,10 +75,6 @@ class LlamaCloudClientImpl(private val clientOptions: ClientOptions) : LlamaClou
 
     private val extract: ExtractService by lazy { ExtractServiceImpl(clientOptionsWithUserAgent) }
 
-    private val classifier: ClassifierService by lazy {
-        ClassifierServiceImpl(clientOptionsWithUserAgent)
-    }
-
     private val batches: BatchService by lazy { BatchServiceImpl(clientOptionsWithUserAgent) }
 
     private val classify: ClassifyService by lazy {
@@ -96,6 +94,12 @@ class LlamaCloudClientImpl(private val clientOptions: ClientOptions) : LlamaClou
     private val v2Projects: V2ProjectService by lazy {
         V2ProjectServiceImpl(clientOptionsWithUserAgent)
     }
+
+    private val organizations: OrganizationService by lazy {
+        OrganizationServiceImpl(clientOptionsWithUserAgent)
+    }
+
+    private val roles: RoleService by lazy { RoleServiceImpl(clientOptionsWithUserAgent) }
 
     private val dataSinks: DataSinkService by lazy {
         DataSinkServiceImpl(clientOptionsWithUserAgent)
@@ -144,8 +148,6 @@ class LlamaCloudClientImpl(private val clientOptions: ClientOptions) : LlamaClou
 
     override fun extract(): ExtractService = extract
 
-    override fun classifier(): ClassifierService = classifier
-
     override fun batches(): BatchService = batches
 
     override fun classify(): ClassifyService = classify
@@ -157,6 +159,10 @@ class LlamaCloudClientImpl(private val clientOptions: ClientOptions) : LlamaClou
     override fun projects(): ProjectService = projects
 
     override fun v2Projects(): V2ProjectService = v2Projects
+
+    override fun organizations(): OrganizationService = organizations
+
+    override fun roles(): RoleService = roles
 
     override fun dataSinks(): DataSinkService = dataSinks
 
@@ -199,10 +205,6 @@ class LlamaCloudClientImpl(private val clientOptions: ClientOptions) : LlamaClou
             ExtractServiceImpl.WithRawResponseImpl(clientOptions)
         }
 
-        private val classifier: ClassifierService.WithRawResponse by lazy {
-            ClassifierServiceImpl.WithRawResponseImpl(clientOptions)
-        }
-
         private val batches: BatchService.WithRawResponse by lazy {
             BatchServiceImpl.WithRawResponseImpl(clientOptions)
         }
@@ -225,6 +227,14 @@ class LlamaCloudClientImpl(private val clientOptions: ClientOptions) : LlamaClou
 
         private val v2Projects: V2ProjectService.WithRawResponse by lazy {
             V2ProjectServiceImpl.WithRawResponseImpl(clientOptions)
+        }
+
+        private val organizations: OrganizationService.WithRawResponse by lazy {
+            OrganizationServiceImpl.WithRawResponseImpl(clientOptions)
+        }
+
+        private val roles: RoleService.WithRawResponse by lazy {
+            RoleServiceImpl.WithRawResponseImpl(clientOptions)
         }
 
         private val dataSinks: DataSinkService.WithRawResponse by lazy {
@@ -282,8 +292,6 @@ class LlamaCloudClientImpl(private val clientOptions: ClientOptions) : LlamaClou
 
         override fun extract(): ExtractService.WithRawResponse = extract
 
-        override fun classifier(): ClassifierService.WithRawResponse = classifier
-
         override fun batches(): BatchService.WithRawResponse = batches
 
         override fun classify(): ClassifyService.WithRawResponse = classify
@@ -295,6 +303,10 @@ class LlamaCloudClientImpl(private val clientOptions: ClientOptions) : LlamaClou
         override fun projects(): ProjectService.WithRawResponse = projects
 
         override fun v2Projects(): V2ProjectService.WithRawResponse = v2Projects
+
+        override fun organizations(): OrganizationService.WithRawResponse = organizations
+
+        override fun roles(): RoleService.WithRawResponse = roles
 
         override fun dataSinks(): DataSinkService.WithRawResponse = dataSinks
 

@@ -77,6 +77,12 @@ internal class PipelineListItemTest {
                         .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .build()
                 )
+                .deletionStatus(
+                    PipelineListItem.DeletionStatus.builder()
+                        .state(PipelineListItem.DeletionStatus.State.DELETING)
+                        .reason(PipelineListItem.DeletionStatus.Reason.STORE_ACCESS)
+                        .build()
+                )
                 .embeddingModelConfig(
                     PipelineListItem.EmbeddingModelConfig.builder()
                         .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -401,6 +407,13 @@ internal class PipelineListItemTest {
                     .sinkType(DataSink.SinkType.ASTRA_DB)
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                    .build()
+            )
+        assertThat(pipelineListItem.deletionStatus())
+            .contains(
+                PipelineListItem.DeletionStatus.builder()
+                    .state(PipelineListItem.DeletionStatus.State.DELETING)
+                    .reason(PipelineListItem.DeletionStatus.Reason.STORE_ACCESS)
                     .build()
             )
         assertThat(pipelineListItem.embeddingModelConfig())
@@ -730,6 +743,12 @@ internal class PipelineListItemTest {
                         .sinkType(DataSink.SinkType.ASTRA_DB)
                         .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                        .build()
+                )
+                .deletionStatus(
+                    PipelineListItem.DeletionStatus.builder()
+                        .state(PipelineListItem.DeletionStatus.State.DELETING)
+                        .reason(PipelineListItem.DeletionStatus.Reason.STORE_ACCESS)
                         .build()
                 )
                 .embeddingModelConfig(

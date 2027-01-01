@@ -129,12 +129,12 @@ private constructor(
     fun sparseModelConfig(): Optional<SparseModelConfig> = body.sparseModelConfig()
 
     /**
-     * Status of the pipeline deployment.
+     * Ignored; the server sets the pipeline's status.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
-    fun status(): Optional<String> = body.status()
+    @Deprecated("deprecated") fun status(): Optional<String> = body.status()
 
     /**
      * Configuration for the transformation.
@@ -226,7 +226,7 @@ private constructor(
      *
      * Unlike [status], this method doesn't throw if the JSON field has an unexpected type.
      */
-    fun _status(): JsonField<String> = body._status()
+    @Deprecated("deprecated") fun _status(): JsonField<String> = body._status()
 
     /**
      * Returns the raw JSON value of [transformConfig].
@@ -563,11 +563,11 @@ private constructor(
             body.sparseModelConfig(sparseModelConfig)
         }
 
-        /** Status of the pipeline deployment. */
-        fun status(status: String?) = apply { body.status(status) }
+        /** Ignored; the server sets the pipeline's status. */
+        @Deprecated("deprecated") fun status(status: String?) = apply { body.status(status) }
 
         /** Alias for calling [Builder.status] with `status.orElse(null)`. */
-        fun status(status: Optional<String>) = status(status.getOrNull())
+        @Deprecated("deprecated") fun status(status: Optional<String>) = status(status.getOrNull())
 
         /**
          * Sets [Builder.status] to an arbitrary JSON value.
@@ -575,6 +575,7 @@ private constructor(
          * You should usually call [Builder.status] with a well-typed [String] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
+        @Deprecated("deprecated")
         fun status(status: JsonField<String>) = apply { body.status(status) }
 
         /** Configuration for the transformation. */
@@ -917,12 +918,12 @@ private constructor(
             sparseModelConfig.getOptional("sparse_model_config")
 
         /**
-         * Status of the pipeline deployment.
+         * Ignored; the server sets the pipeline's status.
          *
          * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
          */
-        fun status(): Optional<String> = status.getOptional("status")
+        @Deprecated("deprecated") fun status(): Optional<String> = status.getOptional("status")
 
         /**
          * Configuration for the transformation.
@@ -1035,7 +1036,10 @@ private constructor(
          *
          * Unlike [status], this method doesn't throw if the JSON field has an unexpected type.
          */
-        @JsonProperty("status") @ExcludeMissing fun _status(): JsonField<String> = status
+        @Deprecated("deprecated")
+        @JsonProperty("status")
+        @ExcludeMissing
+        fun _status(): JsonField<String> = status
 
         /**
          * Returns the raw JSON value of [transformConfig].
@@ -1360,10 +1364,12 @@ private constructor(
                 this.sparseModelConfig = sparseModelConfig
             }
 
-            /** Status of the pipeline deployment. */
+            /** Ignored; the server sets the pipeline's status. */
+            @Deprecated("deprecated")
             fun status(status: String?) = status(JsonField.ofNullable(status))
 
             /** Alias for calling [Builder.status] with `status.orElse(null)`. */
+            @Deprecated("deprecated")
             fun status(status: Optional<String>) = status(status.getOrNull())
 
             /**
@@ -1373,6 +1379,7 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
+            @Deprecated("deprecated")
             fun status(status: JsonField<String>) = apply { this.status = status }
 
             /** Configuration for the transformation. */

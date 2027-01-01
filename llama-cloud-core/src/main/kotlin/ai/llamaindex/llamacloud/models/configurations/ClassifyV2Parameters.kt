@@ -26,8 +26,11 @@ class ClassifyV2Parameters
 private constructor(
     private val productType: JsonValue,
     private val rules: JsonField<List<Rule>>,
+    private val allowNoMatch: JsonField<AllowNoMatch>,
+    private val disableCache: JsonField<Boolean>,
     private val mode: JsonField<Mode>,
     private val parsingConfiguration: JsonField<ParsingConfiguration>,
+    private val version: JsonField<String>,
     private val additionalProperties: MutableMap<String, JsonValue>,
 ) {
 
@@ -35,11 +38,27 @@ private constructor(
     private constructor(
         @JsonProperty("product_type") @ExcludeMissing productType: JsonValue = JsonMissing.of(),
         @JsonProperty("rules") @ExcludeMissing rules: JsonField<List<Rule>> = JsonMissing.of(),
+        @JsonProperty("allow_no_match")
+        @ExcludeMissing
+        allowNoMatch: JsonField<AllowNoMatch> = JsonMissing.of(),
+        @JsonProperty("disable_cache")
+        @ExcludeMissing
+        disableCache: JsonField<Boolean> = JsonMissing.of(),
         @JsonProperty("mode") @ExcludeMissing mode: JsonField<Mode> = JsonMissing.of(),
         @JsonProperty("parsing_configuration")
         @ExcludeMissing
         parsingConfiguration: JsonField<ParsingConfiguration> = JsonMissing.of(),
-    ) : this(productType, rules, mode, parsingConfiguration, mutableMapOf())
+        @JsonProperty("version") @ExcludeMissing version: JsonField<String> = JsonMissing.of(),
+    ) : this(
+        productType,
+        rules,
+        allowNoMatch,
+        disableCache,
+        mode,
+        parsingConfiguration,
+        version,
+        mutableMapOf(),
+    )
 
     /**
      * Product type.
@@ -63,6 +82,23 @@ private constructor(
     fun rules(): List<Rule> = rules.getRequired("rules")
 
     /**
+     * Whether the result type may be null. 'include' (default) allows it; 'forbid' requires a rule
+     * type.
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun allowNoMatch(): Optional<AllowNoMatch> = allowNoMatch.getOptional("allow_no_match")
+
+    /**
+     * Disable reuse and storage of Classify results
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun disableCache(): Optional<Boolean> = disableCache.getOptional("disable_cache")
+
+    /**
      * Classify execution mode
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
@@ -80,11 +116,37 @@ private constructor(
         parsingConfiguration.getOptional("parsing_configuration")
 
     /**
+     * Classify version to run, such as '1.0.1'. Omit or use 'latest' for the newest release.
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun version(): Optional<String> = version.getOptional("version")
+
+    /**
      * Returns the raw JSON value of [rules].
      *
      * Unlike [rules], this method doesn't throw if the JSON field has an unexpected type.
      */
     @JsonProperty("rules") @ExcludeMissing fun _rules(): JsonField<List<Rule>> = rules
+
+    /**
+     * Returns the raw JSON value of [allowNoMatch].
+     *
+     * Unlike [allowNoMatch], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("allow_no_match")
+    @ExcludeMissing
+    fun _allowNoMatch(): JsonField<AllowNoMatch> = allowNoMatch
+
+    /**
+     * Returns the raw JSON value of [disableCache].
+     *
+     * Unlike [disableCache], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("disable_cache")
+    @ExcludeMissing
+    fun _disableCache(): JsonField<Boolean> = disableCache
 
     /**
      * Returns the raw JSON value of [mode].
@@ -102,6 +164,13 @@ private constructor(
     @JsonProperty("parsing_configuration")
     @ExcludeMissing
     fun _parsingConfiguration(): JsonField<ParsingConfiguration> = parsingConfiguration
+
+    /**
+     * Returns the raw JSON value of [version].
+     *
+     * Unlike [version], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("version") @ExcludeMissing fun _version(): JsonField<String> = version
 
     @JsonAnySetter
     private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -133,16 +202,22 @@ private constructor(
 
         private var productType: JsonValue = JsonValue.from("classify_v2")
         private var rules: JsonField<MutableList<Rule>>? = null
+        private var allowNoMatch: JsonField<AllowNoMatch> = JsonMissing.of()
+        private var disableCache: JsonField<Boolean> = JsonMissing.of()
         private var mode: JsonField<Mode> = JsonMissing.of()
         private var parsingConfiguration: JsonField<ParsingConfiguration> = JsonMissing.of()
+        private var version: JsonField<String> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
         internal fun from(classifyV2Parameters: ClassifyV2Parameters) = apply {
             productType = classifyV2Parameters.productType
             rules = classifyV2Parameters.rules.map { it.toMutableList() }
+            allowNoMatch = classifyV2Parameters.allowNoMatch
+            disableCache = classifyV2Parameters.disableCache
             mode = classifyV2Parameters.mode
             parsingConfiguration = classifyV2Parameters.parsingConfiguration
+            version = classifyV2Parameters.version
             additionalProperties = classifyV2Parameters.additionalProperties.toMutableMap()
         }
 
@@ -184,6 +259,42 @@ private constructor(
                 (rules ?: JsonField.of(mutableListOf())).also { checkKnown("rules", it).add(rule) }
         }
 
+        /**
+         * Whether the result type may be null. 'include' (default) allows it; 'forbid' requires a
+         * rule type.
+         */
+        fun allowNoMatch(allowNoMatch: AllowNoMatch?) =
+            allowNoMatch(JsonField.ofNullable(allowNoMatch))
+
+        /** Alias for calling [Builder.allowNoMatch] with `allowNoMatch.orElse(null)`. */
+        fun allowNoMatch(allowNoMatch: Optional<AllowNoMatch>) =
+            allowNoMatch(allowNoMatch.getOrNull())
+
+        /**
+         * Sets [Builder.allowNoMatch] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.allowNoMatch] with a well-typed [AllowNoMatch] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun allowNoMatch(allowNoMatch: JsonField<AllowNoMatch>) = apply {
+            this.allowNoMatch = allowNoMatch
+        }
+
+        /** Disable reuse and storage of Classify results */
+        fun disableCache(disableCache: Boolean) = disableCache(JsonField.of(disableCache))
+
+        /**
+         * Sets [Builder.disableCache] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.disableCache] with a well-typed [Boolean] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun disableCache(disableCache: JsonField<Boolean>) = apply {
+            this.disableCache = disableCache
+        }
+
         /** Classify execution mode */
         fun mode(mode: Mode) = mode(JsonField.of(mode))
 
@@ -216,6 +327,22 @@ private constructor(
         fun parsingConfiguration(parsingConfiguration: JsonField<ParsingConfiguration>) = apply {
             this.parsingConfiguration = parsingConfiguration
         }
+
+        /**
+         * Classify version to run, such as '1.0.1'. Omit or use 'latest' for the newest release.
+         */
+        fun version(version: String?) = version(JsonField.ofNullable(version))
+
+        /** Alias for calling [Builder.version] with `version.orElse(null)`. */
+        fun version(version: Optional<String>) = version(version.getOrNull())
+
+        /**
+         * Sets [Builder.version] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.version] with a well-typed [String] value instead. This
+         * method is primarily for setting the field to an undocumented or not yet supported value.
+         */
+        fun version(version: JsonField<String>) = apply { this.version = version }
 
         fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
             this.additionalProperties.clear()
@@ -252,8 +379,11 @@ private constructor(
             ClassifyV2Parameters(
                 productType,
                 checkRequired("rules", rules).map { it.toImmutable() },
+                allowNoMatch,
+                disableCache,
                 mode,
                 parsingConfiguration,
+                version,
                 additionalProperties.toMutableMap(),
             )
     }
@@ -279,8 +409,11 @@ private constructor(
             }
         }
         rules().forEach { it.validate() }
+        allowNoMatch().ifPresent { it.validate() }
+        disableCache()
         mode().ifPresent { it.validate() }
         parsingConfiguration().ifPresent { it.validate() }
+        version()
         validated = true
     }
 
@@ -301,8 +434,11 @@ private constructor(
     internal fun validity(): Int =
         productType.let { if (it == JsonValue.from("classify_v2")) 1 else 0 } +
             (rules.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+            (allowNoMatch.asKnown().getOrNull()?.validity() ?: 0) +
+            (if (disableCache.asKnown().isPresent) 1 else 0) +
             (mode.asKnown().getOrNull()?.validity() ?: 0) +
-            (parsingConfiguration.asKnown().getOrNull()?.validity() ?: 0)
+            (parsingConfiguration.asKnown().getOrNull()?.validity() ?: 0) +
+            (if (version.asKnown().isPresent) 1 else 0)
 
     /** A rule for classifying documents. */
     class Rule
@@ -516,6 +652,149 @@ private constructor(
 
         override fun toString() =
             "Rule{description=$description, type=$type, additionalProperties=$additionalProperties}"
+    }
+
+    /**
+     * Whether the result type may be null. 'include' (default) allows it; 'forbid' requires a rule
+     * type.
+     */
+    class AllowNoMatch @JsonCreator private constructor(private val value: JsonField<String>) :
+        Enum {
+
+        /**
+         * Returns this class instance's raw value.
+         *
+         * This is usually only useful if this instance was deserialized from data that doesn't
+         * match any known member, and you want to know that value. For example, if the SDK is on an
+         * older version than the API, then the API may respond with new members that the SDK is
+         * unaware of.
+         */
+        @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+        companion object {
+
+            @JvmField val FORBID = of("forbid")
+
+            @JvmField val INCLUDE = of("include")
+
+            @JvmStatic fun of(value: String) = AllowNoMatch(JsonField.of(value))
+        }
+
+        /** An enum containing [AllowNoMatch]'s known values. */
+        enum class Known {
+            FORBID,
+            INCLUDE,
+        }
+
+        /**
+         * An enum containing [AllowNoMatch]'s known values, as well as an [_UNKNOWN] member.
+         *
+         * An instance of [AllowNoMatch] can contain an unknown value in a couple of cases:
+         * - It was deserialized from data that doesn't match any known member. For example, if the
+         *   SDK is on an older version than the API, then the API may respond with new members that
+         *   the SDK is unaware of.
+         * - It was constructed with an arbitrary value using the [of] method.
+         */
+        enum class Value {
+            FORBID,
+            INCLUDE,
+            /**
+             * An enum member indicating that [AllowNoMatch] was instantiated with an unknown value.
+             */
+            _UNKNOWN,
+        }
+
+        /**
+         * Returns an enum member corresponding to this class instance's value, or [Value._UNKNOWN]
+         * if the class was instantiated with an unknown value.
+         *
+         * Use the [known] method instead if you're certain the value is always known or if you want
+         * to throw for the unknown case.
+         */
+        fun value(): Value =
+            when (this) {
+                FORBID -> Value.FORBID
+                INCLUDE -> Value.INCLUDE
+                else -> Value._UNKNOWN
+            }
+
+        /**
+         * Returns an enum member corresponding to this class instance's value.
+         *
+         * Use the [value] method instead if you're uncertain the value is always known and don't
+         * want to throw for the unknown case.
+         *
+         * @throws LlamaCloudInvalidDataException if this class instance's value is a not a known
+         *   member.
+         */
+        fun known(): Known =
+            when (this) {
+                FORBID -> Known.FORBID
+                INCLUDE -> Known.INCLUDE
+                else -> throw LlamaCloudInvalidDataException("Unknown AllowNoMatch: $value")
+            }
+
+        /**
+         * Returns this class instance's primitive wire representation.
+         *
+         * This differs from the [toString] method because that method is primarily for debugging
+         * and generally doesn't throw.
+         *
+         * @throws LlamaCloudInvalidDataException if this class instance's value does not have the
+         *   expected primitive type.
+         */
+        fun asString(): String =
+            _value().asString().orElseThrow {
+                LlamaCloudInvalidDataException("Value is not a String")
+            }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws LlamaCloudInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): AllowNoMatch = apply {
+            if (validated) {
+                return@apply
+            }
+
+            known()
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: LlamaCloudInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        @JvmSynthetic internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is AllowNoMatch && value == other.value
+        }
+
+        override fun hashCode() = value.hashCode()
+
+        override fun toString() = value.toString()
     }
 
     /** Classify execution mode */
@@ -908,17 +1187,29 @@ private constructor(
         return other is ClassifyV2Parameters &&
             productType == other.productType &&
             rules == other.rules &&
+            allowNoMatch == other.allowNoMatch &&
+            disableCache == other.disableCache &&
             mode == other.mode &&
             parsingConfiguration == other.parsingConfiguration &&
+            version == other.version &&
             additionalProperties == other.additionalProperties
     }
 
     private val hashCode: Int by lazy {
-        Objects.hash(productType, rules, mode, parsingConfiguration, additionalProperties)
+        Objects.hash(
+            productType,
+            rules,
+            allowNoMatch,
+            disableCache,
+            mode,
+            parsingConfiguration,
+            version,
+            additionalProperties,
+        )
     }
 
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "ClassifyV2Parameters{productType=$productType, rules=$rules, mode=$mode, parsingConfiguration=$parsingConfiguration, additionalProperties=$additionalProperties}"
+        "ClassifyV2Parameters{productType=$productType, rules=$rules, allowNoMatch=$allowNoMatch, disableCache=$disableCache, mode=$mode, parsingConfiguration=$parsingConfiguration, version=$version, additionalProperties=$additionalProperties}"
 }

@@ -19,6 +19,8 @@ internal class ClassifyConfigurationTest {
                         .type("invoice")
                         .build()
                 )
+                .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
+                .disableCache(true)
                 .mode(ClassifyConfiguration.Mode.FAST)
                 .parsingConfiguration(
                     ClassifyConfiguration.ParsingConfiguration.builder()
@@ -27,6 +29,7 @@ internal class ClassifyConfigurationTest {
                         .targetPages("1,3,5-7")
                         .build()
                 )
+                .version("latest")
                 .build()
 
         assertThat(classifyConfiguration.rules())
@@ -36,6 +39,9 @@ internal class ClassifyConfigurationTest {
                     .type("invoice")
                     .build()
             )
+        assertThat(classifyConfiguration.allowNoMatch())
+            .contains(ClassifyConfiguration.AllowNoMatch.FORBID)
+        assertThat(classifyConfiguration.disableCache()).contains(true)
         assertThat(classifyConfiguration.mode()).contains(ClassifyConfiguration.Mode.FAST)
         assertThat(classifyConfiguration.parsingConfiguration())
             .contains(
@@ -45,6 +51,7 @@ internal class ClassifyConfigurationTest {
                     .targetPages("1,3,5-7")
                     .build()
             )
+        assertThat(classifyConfiguration.version()).contains("latest")
     }
 
     @Test
@@ -58,6 +65,8 @@ internal class ClassifyConfigurationTest {
                         .type("invoice")
                         .build()
                 )
+                .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
+                .disableCache(true)
                 .mode(ClassifyConfiguration.Mode.FAST)
                 .parsingConfiguration(
                     ClassifyConfiguration.ParsingConfiguration.builder()
@@ -66,6 +75,7 @@ internal class ClassifyConfigurationTest {
                         .targetPages("1,3,5-7")
                         .build()
                 )
+                .version("latest")
                 .build()
 
         val roundtrippedClassifyConfiguration =

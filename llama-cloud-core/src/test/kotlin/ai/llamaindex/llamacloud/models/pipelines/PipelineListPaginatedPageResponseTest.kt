@@ -21,6 +21,14 @@ internal class PipelineListPaginatedPageResponseTest {
                         .pipelineType(PipelineListPaginatedResponse.PipelineType.MANAGED)
                         .projectId("project_id")
                         .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                        .deletionStatus(
+                            PipelineListPaginatedResponse.DeletionStatus.builder()
+                                .state(PipelineListPaginatedResponse.DeletionStatus.State.DELETING)
+                                .reason(
+                                    PipelineListPaginatedResponse.DeletionStatus.Reason.STORE_ACCESS
+                                )
+                                .build()
+                        )
                         .status(PipelineListPaginatedResponse.Status.CREATED)
                         .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .build()
@@ -37,6 +45,14 @@ internal class PipelineListPaginatedPageResponseTest {
                     .pipelineType(PipelineListPaginatedResponse.PipelineType.MANAGED)
                     .projectId("project_id")
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                    .deletionStatus(
+                        PipelineListPaginatedResponse.DeletionStatus.builder()
+                            .state(PipelineListPaginatedResponse.DeletionStatus.State.DELETING)
+                            .reason(
+                                PipelineListPaginatedResponse.DeletionStatus.Reason.STORE_ACCESS
+                            )
+                            .build()
+                    )
                     .status(PipelineListPaginatedResponse.Status.CREATED)
                     .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .build()
@@ -57,6 +73,14 @@ internal class PipelineListPaginatedPageResponseTest {
                         .pipelineType(PipelineListPaginatedResponse.PipelineType.MANAGED)
                         .projectId("project_id")
                         .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                        .deletionStatus(
+                            PipelineListPaginatedResponse.DeletionStatus.builder()
+                                .state(PipelineListPaginatedResponse.DeletionStatus.State.DELETING)
+                                .reason(
+                                    PipelineListPaginatedResponse.DeletionStatus.Reason.STORE_ACCESS
+                                )
+                                .build()
+                        )
                         .status(PipelineListPaginatedResponse.Status.CREATED)
                         .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .build()

@@ -31,7 +31,11 @@ internal class ParsingCreateParamsTest {
                     .build()
             )
             .disableCache(true)
-            .fastOptions(JsonValue.from(mapOf<String, Any>()))
+            .fastOptions(
+                ParsingCreateParams.FastOptions.builder()
+                    .preserveTypographicPunctuation(true)
+                    .build()
+            )
             .fileId("file_id")
             .httpProxy("https:")
             .inputOptions(
@@ -46,6 +50,7 @@ internal class ParsingCreateParamsTest {
                     .image(
                         ParsingCreateParams.InputOptions.Image.builder()
                             .cameraPhotoCorrection(true)
+                            .pageDewarp(true)
                             .build()
                     )
                     .pdf(JsonValue.from(mapOf<String, Any>()))
@@ -59,6 +64,7 @@ internal class ParsingCreateParamsTest {
                     .spreadsheet(
                         ParsingCreateParams.InputOptions.Spreadsheet.builder()
                             .detectSubTablesInSheets(true)
+                            .extractCellStyles(true)
                             .forceFormulaComputationInSheets(true)
                             .includeHiddenSheets(true)
                             .build()
@@ -84,6 +90,8 @@ internal class ParsingCreateParamsTest {
                             .annotateLineNumbers(true)
                             .annotateLinks(true)
                             .annotateRevisions(true)
+                            .chartsAsImages(true)
+                            .diagramsAsImages(true)
                             .inlineImages(true)
                             .tables(
                                 ParsingCreateParams.OutputOptions.Markdown.Tables.builder()
@@ -338,7 +346,11 @@ internal class ParsingCreateParamsTest {
                         .build()
                 )
                 .disableCache(true)
-                .fastOptions(JsonValue.from(mapOf<String, Any>()))
+                .fastOptions(
+                    ParsingCreateParams.FastOptions.builder()
+                        .preserveTypographicPunctuation(true)
+                        .build()
+                )
                 .fileId("file_id")
                 .httpProxy("https:")
                 .inputOptions(
@@ -353,6 +365,7 @@ internal class ParsingCreateParamsTest {
                         .image(
                             ParsingCreateParams.InputOptions.Image.builder()
                                 .cameraPhotoCorrection(true)
+                                .pageDewarp(true)
                                 .build()
                         )
                         .pdf(JsonValue.from(mapOf<String, Any>()))
@@ -366,6 +379,7 @@ internal class ParsingCreateParamsTest {
                         .spreadsheet(
                             ParsingCreateParams.InputOptions.Spreadsheet.builder()
                                 .detectSubTablesInSheets(true)
+                                .extractCellStyles(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
                                 .build()
@@ -391,6 +405,8 @@ internal class ParsingCreateParamsTest {
                                 .annotateLineNumbers(true)
                                 .annotateLinks(true)
                                 .annotateRevisions(true)
+                                .chartsAsImages(true)
+                                .diagramsAsImages(true)
                                 .inlineImages(true)
                                 .tables(
                                     ParsingCreateParams.OutputOptions.Markdown.Tables.builder()
@@ -677,7 +693,11 @@ internal class ParsingCreateParamsTest {
                         .build()
                 )
                 .disableCache(true)
-                .fastOptions(JsonValue.from(mapOf<String, Any>()))
+                .fastOptions(
+                    ParsingCreateParams.FastOptions.builder()
+                        .preserveTypographicPunctuation(true)
+                        .build()
+                )
                 .fileId("file_id")
                 .httpProxy("https:")
                 .inputOptions(
@@ -692,6 +712,7 @@ internal class ParsingCreateParamsTest {
                         .image(
                             ParsingCreateParams.InputOptions.Image.builder()
                                 .cameraPhotoCorrection(true)
+                                .pageDewarp(true)
                                 .build()
                         )
                         .pdf(JsonValue.from(mapOf<String, Any>()))
@@ -705,6 +726,7 @@ internal class ParsingCreateParamsTest {
                         .spreadsheet(
                             ParsingCreateParams.InputOptions.Spreadsheet.builder()
                                 .detectSubTablesInSheets(true)
+                                .extractCellStyles(true)
                                 .forceFormulaComputationInSheets(true)
                                 .includeHiddenSheets(true)
                                 .build()
@@ -730,6 +752,8 @@ internal class ParsingCreateParamsTest {
                                 .annotateLineNumbers(true)
                                 .annotateLinks(true)
                                 .annotateRevisions(true)
+                                .chartsAsImages(true)
+                                .diagramsAsImages(true)
                                 .inlineImages(true)
                                 .tables(
                                     ParsingCreateParams.OutputOptions.Markdown.Tables.builder()
@@ -988,7 +1012,12 @@ internal class ParsingCreateParamsTest {
                     .build()
             )
         assertThat(body.disableCache()).contains(true)
-        assertThat(body._fastOptions()).isEqualTo(JsonValue.from(mapOf<String, Any>()))
+        assertThat(body.fastOptions())
+            .contains(
+                ParsingCreateParams.FastOptions.builder()
+                    .preserveTypographicPunctuation(true)
+                    .build()
+            )
         assertThat(body.fileId()).contains("file_id")
         assertThat(body.httpProxy()).contains("https:")
         assertThat(body.inputOptions())
@@ -1004,6 +1033,7 @@ internal class ParsingCreateParamsTest {
                     .image(
                         ParsingCreateParams.InputOptions.Image.builder()
                             .cameraPhotoCorrection(true)
+                            .pageDewarp(true)
                             .build()
                     )
                     .pdf(JsonValue.from(mapOf<String, Any>()))
@@ -1017,6 +1047,7 @@ internal class ParsingCreateParamsTest {
                     .spreadsheet(
                         ParsingCreateParams.InputOptions.Spreadsheet.builder()
                             .detectSubTablesInSheets(true)
+                            .extractCellStyles(true)
                             .forceFormulaComputationInSheets(true)
                             .includeHiddenSheets(true)
                             .build()
@@ -1043,6 +1074,8 @@ internal class ParsingCreateParamsTest {
                             .annotateLineNumbers(true)
                             .annotateLinks(true)
                             .annotateRevisions(true)
+                            .chartsAsImages(true)
+                            .diagramsAsImages(true)
                             .inlineImages(true)
                             .tables(
                                 ParsingCreateParams.OutputOptions.Markdown.Tables.builder()

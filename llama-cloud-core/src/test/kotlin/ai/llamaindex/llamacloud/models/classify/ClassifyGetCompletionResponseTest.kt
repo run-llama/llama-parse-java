@@ -5,6 +5,7 @@ package ai.llamaindex.llamacloud.models.classify
 import ai.llamaindex.llamacloud.core.jsonMapper
 import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
 import java.time.OffsetDateTime
+import kotlin.jvm.optionals.getOrNull
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -25,6 +26,8 @@ internal class ClassifyGetCompletionResponseTest {
                                 .type("invoice")
                                 .build()
                         )
+                        .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
+                        .disableCache(true)
                         .mode(ClassifyConfiguration.Mode.FAST)
                         .parsingConfiguration(
                             ClassifyConfiguration.ParsingConfiguration.builder()
@@ -33,6 +36,7 @@ internal class ClassifyGetCompletionResponseTest {
                                 .targetPages("1,3,5-7")
                                 .build()
                         )
+                        .version("latest")
                         .build()
                 )
                 .documentInputType(ClassifyGetCompletionResponse.DocumentInputType.FILE_ID)
@@ -49,14 +53,23 @@ internal class ClassifyGetCompletionResponseTest {
                         .confidence(0.0)
                         .reasoning("reasoning")
                         .type("type")
+                        .truncated(true)
                         .build()
                 )
                 .transactionId("transaction_id")
                 .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .usage(
                     ClassifyGetCompletionResponse.Usage.builder()
+                        .classifyCredits(3.0)
                         .credits(30.0)
                         .parseCredits(3.0)
+                        .build()
+                )
+                .addWarning(
+                    ClassifyGetCompletionResponse.Warning.builder()
+                        .code(ClassifyGetCompletionResponse.Warning.Code.CATCH_ALL_RULE)
+                        .message("message")
+                        .addRuleType("string")
                         .build()
                 )
                 .build()
@@ -71,6 +84,8 @@ internal class ClassifyGetCompletionResponseTest {
                             .type("invoice")
                             .build()
                     )
+                    .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
+                    .disableCache(true)
                     .mode(ClassifyConfiguration.Mode.FAST)
                     .parsingConfiguration(
                         ClassifyConfiguration.ParsingConfiguration.builder()
@@ -79,6 +94,7 @@ internal class ClassifyGetCompletionResponseTest {
                             .targetPages("1,3,5-7")
                             .build()
                     )
+                    .version("latest")
                     .build()
             )
         assertThat(classifyGetCompletionResponse.documentInputType())
@@ -95,7 +111,12 @@ internal class ClassifyGetCompletionResponseTest {
         assertThat(classifyGetCompletionResponse.parseJobId()).contains("parse_job_id")
         assertThat(classifyGetCompletionResponse.result())
             .contains(
-                ClassifyResult.builder().confidence(0.0).reasoning("reasoning").type("type").build()
+                ClassifyResult.builder()
+                    .confidence(0.0)
+                    .reasoning("reasoning")
+                    .type("type")
+                    .truncated(true)
+                    .build()
             )
         assertThat(classifyGetCompletionResponse.transactionId()).contains("transaction_id")
         assertThat(classifyGetCompletionResponse.updatedAt())
@@ -103,8 +124,17 @@ internal class ClassifyGetCompletionResponseTest {
         assertThat(classifyGetCompletionResponse.usage())
             .contains(
                 ClassifyGetCompletionResponse.Usage.builder()
+                    .classifyCredits(3.0)
                     .credits(30.0)
                     .parseCredits(3.0)
+                    .build()
+            )
+        assertThat(classifyGetCompletionResponse.warnings().getOrNull())
+            .containsExactly(
+                ClassifyGetCompletionResponse.Warning.builder()
+                    .code(ClassifyGetCompletionResponse.Warning.Code.CATCH_ALL_RULE)
+                    .message("message")
+                    .addRuleType("string")
                     .build()
             )
     }
@@ -125,6 +155,8 @@ internal class ClassifyGetCompletionResponseTest {
                                 .type("invoice")
                                 .build()
                         )
+                        .allowNoMatch(ClassifyConfiguration.AllowNoMatch.FORBID)
+                        .disableCache(true)
                         .mode(ClassifyConfiguration.Mode.FAST)
                         .parsingConfiguration(
                             ClassifyConfiguration.ParsingConfiguration.builder()
@@ -133,6 +165,7 @@ internal class ClassifyGetCompletionResponseTest {
                                 .targetPages("1,3,5-7")
                                 .build()
                         )
+                        .version("latest")
                         .build()
                 )
                 .documentInputType(ClassifyGetCompletionResponse.DocumentInputType.FILE_ID)
@@ -149,14 +182,23 @@ internal class ClassifyGetCompletionResponseTest {
                         .confidence(0.0)
                         .reasoning("reasoning")
                         .type("type")
+                        .truncated(true)
                         .build()
                 )
                 .transactionId("transaction_id")
                 .updatedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .usage(
                     ClassifyGetCompletionResponse.Usage.builder()
+                        .classifyCredits(3.0)
                         .credits(30.0)
                         .parseCredits(3.0)
+                        .build()
+                )
+                .addWarning(
+                    ClassifyGetCompletionResponse.Warning.builder()
+                        .code(ClassifyGetCompletionResponse.Warning.Code.CATCH_ALL_RULE)
+                        .message("message")
+                        .addRuleType("string")
                         .build()
                 )
                 .build()

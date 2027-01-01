@@ -16,11 +16,13 @@ internal class SplitSegmentResponseTest {
                 .category("category")
                 .confidenceCategory("confidence_category")
                 .addPage(0L)
+                .confidence(0.0)
                 .build()
 
         assertThat(splitSegmentResponse.category()).isEqualTo("category")
         assertThat(splitSegmentResponse.confidenceCategory()).isEqualTo("confidence_category")
         assertThat(splitSegmentResponse.pages()).containsExactly(0L)
+        assertThat(splitSegmentResponse.confidence()).contains(0.0)
     }
 
     @Test
@@ -31,6 +33,7 @@ internal class SplitSegmentResponseTest {
                 .category("category")
                 .confidenceCategory("confidence_category")
                 .addPage(0L)
+                .confidence(0.0)
                 .build()
 
         val roundtrippedSplitSegmentResponse =

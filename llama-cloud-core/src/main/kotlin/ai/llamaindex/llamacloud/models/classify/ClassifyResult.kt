@@ -24,6 +24,7 @@ private constructor(
     private val confidence: JsonField<Double>,
     private val reasoning: JsonField<String>,
     private val type: JsonField<String>,
+    private val truncated: JsonField<Boolean>,
     private val additionalProperties: MutableMap<String, JsonValue>,
 ) {
 
@@ -34,7 +35,8 @@ private constructor(
         confidence: JsonField<Double> = JsonMissing.of(),
         @JsonProperty("reasoning") @ExcludeMissing reasoning: JsonField<String> = JsonMissing.of(),
         @JsonProperty("type") @ExcludeMissing type: JsonField<String> = JsonMissing.of(),
-    ) : this(confidence, reasoning, type, mutableMapOf())
+        @JsonProperty("truncated") @ExcludeMissing truncated: JsonField<Boolean> = JsonMissing.of(),
+    ) : this(confidence, reasoning, type, truncated, mutableMapOf())
 
     /**
      * Confidence score between 0.0 and 1.0
@@ -61,6 +63,14 @@ private constructor(
     fun type(): Optional<String> = type.getOptional("type")
 
     /**
+     * True if the document was too long to read in full. Null if not recorded.
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun truncated(): Optional<Boolean> = truncated.getOptional("truncated")
+
+    /**
      * Returns the raw JSON value of [confidence].
      *
      * Unlike [confidence], this method doesn't throw if the JSON field has an unexpected type.
@@ -80,6 +90,13 @@ private constructor(
      * Unlike [type], this method doesn't throw if the JSON field has an unexpected type.
      */
     @JsonProperty("type") @ExcludeMissing fun _type(): JsonField<String> = type
+
+    /**
+     * Returns the raw JSON value of [truncated].
+     *
+     * Unlike [truncated], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("truncated") @ExcludeMissing fun _truncated(): JsonField<Boolean> = truncated
 
     @JsonAnySetter
     private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -114,6 +131,7 @@ private constructor(
         private var confidence: JsonField<Double>? = null
         private var reasoning: JsonField<String>? = null
         private var type: JsonField<String>? = null
+        private var truncated: JsonField<Boolean> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         @JvmSynthetic
@@ -121,6 +139,7 @@ private constructor(
             confidence = classifyResult.confidence
             reasoning = classifyResult.reasoning
             type = classifyResult.type
+            truncated = classifyResult.truncated
             additionalProperties = classifyResult.additionalProperties.toMutableMap()
         }
 
@@ -162,6 +181,28 @@ private constructor(
          */
         fun type(type: JsonField<String>) = apply { this.type = type }
 
+        /** True if the document was too long to read in full. Null if not recorded. */
+        fun truncated(truncated: Boolean?) = truncated(JsonField.ofNullable(truncated))
+
+        /**
+         * Alias for [Builder.truncated].
+         *
+         * This unboxed primitive overload exists for backwards compatibility.
+         */
+        fun truncated(truncated: Boolean) = truncated(truncated as Boolean?)
+
+        /** Alias for calling [Builder.truncated] with `truncated.orElse(null)`. */
+        fun truncated(truncated: Optional<Boolean>) = truncated(truncated.getOrNull())
+
+        /**
+         * Sets [Builder.truncated] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.truncated] with a well-typed [Boolean] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun truncated(truncated: JsonField<Boolean>) = apply { this.truncated = truncated }
+
         fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
             this.additionalProperties.clear()
             putAllAdditionalProperties(additionalProperties)
@@ -200,6 +241,7 @@ private constructor(
                 checkRequired("confidence", confidence),
                 checkRequired("reasoning", reasoning),
                 checkRequired("type", type),
+                truncated,
                 additionalProperties.toMutableMap(),
             )
     }
@@ -222,6 +264,7 @@ private constructor(
         confidence()
         reasoning()
         type()
+        truncated()
         validated = true
     }
 
@@ -242,7 +285,8 @@ private constructor(
     internal fun validity(): Int =
         (if (confidence.asKnown().isPresent) 1 else 0) +
             (if (reasoning.asKnown().isPresent) 1 else 0) +
-            (if (type.asKnown().isPresent) 1 else 0)
+            (if (type.asKnown().isPresent) 1 else 0) +
+            (if (truncated.asKnown().isPresent) 1 else 0)
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {
@@ -253,15 +297,16 @@ private constructor(
             confidence == other.confidence &&
             reasoning == other.reasoning &&
             type == other.type &&
+            truncated == other.truncated &&
             additionalProperties == other.additionalProperties
     }
 
     private val hashCode: Int by lazy {
-        Objects.hash(confidence, reasoning, type, additionalProperties)
+        Objects.hash(confidence, reasoning, type, truncated, additionalProperties)
     }
 
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "ClassifyResult{confidence=$confidence, reasoning=$reasoning, type=$type, additionalProperties=$additionalProperties}"
+        "ClassifyResult{confidence=$confidence, reasoning=$reasoning, type=$type, truncated=$truncated, additionalProperties=$additionalProperties}"
 }

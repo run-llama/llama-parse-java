@@ -26,6 +26,7 @@ private constructor(
     private val md: JsonField<String>,
     private val value: JsonField<String>,
     private val bbox: JsonField<List<BBox>>,
+    private val description: JsonField<String>,
     private val language: JsonField<String>,
     private val type: JsonField<Type>,
     private val additionalProperties: MutableMap<String, JsonValue>,
@@ -36,9 +37,12 @@ private constructor(
         @JsonProperty("md") @ExcludeMissing md: JsonField<String> = JsonMissing.of(),
         @JsonProperty("value") @ExcludeMissing value: JsonField<String> = JsonMissing.of(),
         @JsonProperty("bbox") @ExcludeMissing bbox: JsonField<List<BBox>> = JsonMissing.of(),
+        @JsonProperty("description")
+        @ExcludeMissing
+        description: JsonField<String> = JsonMissing.of(),
         @JsonProperty("language") @ExcludeMissing language: JsonField<String> = JsonMissing.of(),
         @JsonProperty("type") @ExcludeMissing type: JsonField<Type> = JsonMissing.of(),
-    ) : this(md, value, bbox, language, type, mutableMapOf())
+    ) : this(md, value, bbox, description, language, type, mutableMapOf())
 
     /**
      * Markdown representation preserving formatting
@@ -63,6 +67,15 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun bbox(): Optional<List<BBox>> = bbox.getOptional("bbox")
+
+    /**
+     * Agentic Max: a short generated description of the Mermaid diagram this code block holds, when
+     * no image item surrounds it. Model-written, not printed on the page; absent when not generated
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun description(): Optional<String> = description.getOptional("description")
 
     /**
      * Programming language identifier
@@ -100,6 +113,13 @@ private constructor(
      * Unlike [bbox], this method doesn't throw if the JSON field has an unexpected type.
      */
     @JsonProperty("bbox") @ExcludeMissing fun _bbox(): JsonField<List<BBox>> = bbox
+
+    /**
+     * Returns the raw JSON value of [description].
+     *
+     * Unlike [description], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("description") @ExcludeMissing fun _description(): JsonField<String> = description
 
     /**
      * Returns the raw JSON value of [language].
@@ -147,6 +167,7 @@ private constructor(
         private var md: JsonField<String>? = null
         private var value: JsonField<String>? = null
         private var bbox: JsonField<MutableList<BBox>>? = null
+        private var description: JsonField<String> = JsonMissing.of()
         private var language: JsonField<String> = JsonMissing.of()
         private var type: JsonField<Type> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -156,6 +177,7 @@ private constructor(
             md = codeItem.md
             value = codeItem.value
             bbox = codeItem.bbox.map { it.toMutableList() }
+            description = codeItem.description
             language = codeItem.language
             type = codeItem.type
             additionalProperties = codeItem.additionalProperties.toMutableMap()
@@ -210,6 +232,25 @@ private constructor(
                     checkKnown("bbox", it).add(bbox)
                 }
         }
+
+        /**
+         * Agentic Max: a short generated description of the Mermaid diagram this code block holds,
+         * when no image item surrounds it. Model-written, not printed on the page; absent when not
+         * generated
+         */
+        fun description(description: String?) = description(JsonField.ofNullable(description))
+
+        /** Alias for calling [Builder.description] with `description.orElse(null)`. */
+        fun description(description: Optional<String>) = description(description.getOrNull())
+
+        /**
+         * Sets [Builder.description] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.description] with a well-typed [String] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun description(description: JsonField<String>) = apply { this.description = description }
 
         /** Programming language identifier */
         fun language(language: String?) = language(JsonField.ofNullable(language))
@@ -273,6 +314,7 @@ private constructor(
                 checkRequired("md", md),
                 checkRequired("value", value),
                 (bbox ?: JsonMissing.of()).map { it.toImmutable() },
+                description,
                 language,
                 type,
                 additionalProperties.toMutableMap(),
@@ -297,6 +339,7 @@ private constructor(
         md()
         value()
         bbox().ifPresent { it.forEach { it.validate() } }
+        description()
         language()
         type().ifPresent { it.validate() }
         validated = true
@@ -320,6 +363,7 @@ private constructor(
         (if (md.asKnown().isPresent) 1 else 0) +
             (if (value.asKnown().isPresent) 1 else 0) +
             (bbox.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+            (if (description.asKnown().isPresent) 1 else 0) +
             (if (language.asKnown().isPresent) 1 else 0) +
             (type.asKnown().getOrNull()?.validity() ?: 0)
 
@@ -463,17 +507,18 @@ private constructor(
             md == other.md &&
             value == other.value &&
             bbox == other.bbox &&
+            description == other.description &&
             language == other.language &&
             type == other.type &&
             additionalProperties == other.additionalProperties
     }
 
     private val hashCode: Int by lazy {
-        Objects.hash(md, value, bbox, language, type, additionalProperties)
+        Objects.hash(md, value, bbox, description, language, type, additionalProperties)
     }
 
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "CodeItem{md=$md, value=$value, bbox=$bbox, language=$language, type=$type, additionalProperties=$additionalProperties}"
+        "CodeItem{md=$md, value=$value, bbox=$bbox, description=$description, language=$language, type=$type, additionalProperties=$additionalProperties}"
 }

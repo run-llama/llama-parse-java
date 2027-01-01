@@ -27,6 +27,7 @@ class SplitV1Parameters
 private constructor(
     private val categories: JsonField<List<SplitCategory>>,
     private val productType: JsonValue,
+    private val disableCache: JsonField<Boolean>,
     private val parseConfigId: JsonField<String>,
     private val parseTier: JsonField<ParseTier>,
     private val splittingStrategy: JsonField<SplittingStrategy>,
@@ -41,6 +42,9 @@ private constructor(
         @ExcludeMissing
         categories: JsonField<List<SplitCategory>> = JsonMissing.of(),
         @JsonProperty("product_type") @ExcludeMissing productType: JsonValue = JsonMissing.of(),
+        @JsonProperty("disable_cache")
+        @ExcludeMissing
+        disableCache: JsonField<Boolean> = JsonMissing.of(),
         @JsonProperty("parse_config_id")
         @ExcludeMissing
         parseConfigId: JsonField<String> = JsonMissing.of(),
@@ -57,6 +61,7 @@ private constructor(
     ) : this(
         categories,
         productType,
+        disableCache,
         parseConfigId,
         parseTier,
         splittingStrategy,
@@ -86,6 +91,14 @@ private constructor(
      * with an unexpected value).
      */
     @JsonProperty("product_type") @ExcludeMissing fun _productType(): JsonValue = productType
+
+    /**
+     * Disable reuse and storage of Split results.
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun disableCache(): Optional<Boolean> = disableCache.getOptional("disable_cache")
 
     /**
      * Saved parse configuration ID to control how the document is parsed before splitting. Takes
@@ -142,6 +155,15 @@ private constructor(
     @JsonProperty("categories")
     @ExcludeMissing
     fun _categories(): JsonField<List<SplitCategory>> = categories
+
+    /**
+     * Returns the raw JSON value of [disableCache].
+     *
+     * Unlike [disableCache], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("disable_cache")
+    @ExcludeMissing
+    fun _disableCache(): JsonField<Boolean> = disableCache
 
     /**
      * Returns the raw JSON value of [parseConfigId].
@@ -215,6 +237,7 @@ private constructor(
 
         private var categories: JsonField<MutableList<SplitCategory>>? = null
         private var productType: JsonValue = JsonValue.from("split_v1")
+        private var disableCache: JsonField<Boolean> = JsonMissing.of()
         private var parseConfigId: JsonField<String> = JsonMissing.of()
         private var parseTier: JsonField<ParseTier> = JsonMissing.of()
         private var splittingStrategy: JsonField<SplittingStrategy> = JsonMissing.of()
@@ -226,6 +249,7 @@ private constructor(
         internal fun from(splitV1Parameters: SplitV1Parameters) = apply {
             categories = splitV1Parameters.categories.map { it.toMutableList() }
             productType = splitV1Parameters.productType
+            disableCache = splitV1Parameters.disableCache
             parseConfigId = splitV1Parameters.parseConfigId
             parseTier = splitV1Parameters.parseTier
             splittingStrategy = splitV1Parameters.splittingStrategy
@@ -276,6 +300,20 @@ private constructor(
          * value.
          */
         fun productType(productType: JsonValue) = apply { this.productType = productType }
+
+        /** Disable reuse and storage of Split results. */
+        fun disableCache(disableCache: Boolean) = disableCache(JsonField.of(disableCache))
+
+        /**
+         * Sets [Builder.disableCache] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.disableCache] with a well-typed [Boolean] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun disableCache(disableCache: JsonField<Boolean>) = apply {
+            this.disableCache = disableCache
+        }
 
         /**
          * Saved parse configuration ID to control how the document is parsed before splitting.
@@ -404,6 +442,7 @@ private constructor(
             SplitV1Parameters(
                 checkRequired("categories", categories).map { it.toImmutable() },
                 productType,
+                disableCache,
                 parseConfigId,
                 parseTier,
                 splittingStrategy,
@@ -434,6 +473,7 @@ private constructor(
                 throw LlamaCloudInvalidDataException("'productType' is invalid, received $it")
             }
         }
+        disableCache()
         parseConfigId()
         parseTier().ifPresent { it.validate() }
         splittingStrategy().ifPresent { it.validate() }
@@ -459,6 +499,7 @@ private constructor(
     internal fun validity(): Int =
         (categories.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
             productType.let { if (it == JsonValue.from("split_v1")) 1 else 0 } +
+            (if (disableCache.asKnown().isPresent) 1 else 0) +
             (if (parseConfigId.asKnown().isPresent) 1 else 0) +
             (parseTier.asKnown().getOrNull()?.validity() ?: 0) +
             (splittingStrategy.asKnown().getOrNull()?.validity() ?: 0) +
@@ -1268,6 +1309,7 @@ private constructor(
         return other is SplitV1Parameters &&
             categories == other.categories &&
             productType == other.productType &&
+            disableCache == other.disableCache &&
             parseConfigId == other.parseConfigId &&
             parseTier == other.parseTier &&
             splittingStrategy == other.splittingStrategy &&
@@ -1280,6 +1322,7 @@ private constructor(
         Objects.hash(
             categories,
             productType,
+            disableCache,
             parseConfigId,
             parseTier,
             splittingStrategy,
@@ -1292,5 +1335,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "SplitV1Parameters{categories=$categories, productType=$productType, parseConfigId=$parseConfigId, parseTier=$parseTier, splittingStrategy=$splittingStrategy, targetPages=$targetPages, version=$version, additionalProperties=$additionalProperties}"
+        "SplitV1Parameters{categories=$categories, productType=$productType, disableCache=$disableCache, parseConfigId=$parseConfigId, parseTier=$parseTier, splittingStrategy=$splittingStrategy, targetPages=$targetPages, version=$version, additionalProperties=$additionalProperties}"
 }

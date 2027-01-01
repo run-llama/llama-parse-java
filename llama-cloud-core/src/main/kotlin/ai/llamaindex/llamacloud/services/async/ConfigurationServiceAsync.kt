@@ -146,7 +146,12 @@ interface ConfigurationServiceAsync {
     fun list(requestOptions: RequestOptions): CompletableFuture<ConfigurationListPageAsync> =
         list(ConfigurationListParams.none(), requestOptions)
 
-    /** Delete a product configuration. */
+    /**
+     * Delete a product configuration.
+     *
+     * Returns 409 and deletes nothing while the configuration is in use; the response lists what
+     * uses it.
+     */
     fun delete(configId: String): CompletableFuture<Void?> =
         delete(configId, ConfigurationDeleteParams.none())
 

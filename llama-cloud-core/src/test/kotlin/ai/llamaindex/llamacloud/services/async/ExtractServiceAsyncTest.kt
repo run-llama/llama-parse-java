@@ -61,6 +61,7 @@ internal class ExtractServiceAsyncTest {
                                     .disableCache(true)
                                     .effort(ExtractConfiguration.Effort.MAX)
                                     .extractionTarget(ExtractConfiguration.ExtractionTarget.PER_DOC)
+                                    .maxCreditsPerPage(300L)
                                     .maxPages(10L)
                                     .parseConfigId("cfg-11111111-2222-3333-4444-555555555555")
                                     .parseTier(ExtractConfiguration.ParseTier.FAST)

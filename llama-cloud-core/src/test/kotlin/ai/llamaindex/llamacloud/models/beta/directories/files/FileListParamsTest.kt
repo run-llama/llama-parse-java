@@ -13,6 +13,7 @@ internal class FileListParamsTest {
     fun create() {
         FileListParams.builder()
             .directoryId("directory_id")
+            .addDirectoryFileId("string")
             .displayName("display_name")
             .displayNameContains("display_name_contains")
             .addExpand("string")
@@ -43,6 +44,7 @@ internal class FileListParamsTest {
         val params =
             FileListParams.builder()
                 .directoryId("directory_id")
+                .addDirectoryFileId("string")
                 .displayName("display_name")
                 .displayNameContains("display_name_contains")
                 .addExpand("string")
@@ -63,6 +65,7 @@ internal class FileListParamsTest {
         assertThat(queryParams)
             .isEqualTo(
                 QueryParams.builder()
+                    .put("directory_file_ids", "string")
                     .put("display_name", "display_name")
                     .put("display_name_contains", "display_name_contains")
                     .put("expand", "string")

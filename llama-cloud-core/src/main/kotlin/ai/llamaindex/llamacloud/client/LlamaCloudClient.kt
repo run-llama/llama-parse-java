@@ -7,7 +7,6 @@ import ai.llamaindex.llamacloud.services.blocking.AlphaService
 import ai.llamaindex.llamacloud.services.blocking.BatchService
 import ai.llamaindex.llamacloud.services.blocking.BetaService
 import ai.llamaindex.llamacloud.services.blocking.ChatService
-import ai.llamaindex.llamacloud.services.blocking.ClassifierService
 import ai.llamaindex.llamacloud.services.blocking.ClassifyService
 import ai.llamaindex.llamacloud.services.blocking.ConfigurationService
 import ai.llamaindex.llamacloud.services.blocking.DataSinkService
@@ -16,11 +15,13 @@ import ai.llamaindex.llamacloud.services.blocking.ExtractService
 import ai.llamaindex.llamacloud.services.blocking.ExtractionAgentService
 import ai.llamaindex.llamacloud.services.blocking.FileService
 import ai.llamaindex.llamacloud.services.blocking.IndexService
+import ai.llamaindex.llamacloud.services.blocking.OrganizationService
 import ai.llamaindex.llamacloud.services.blocking.ParsingService
 import ai.llamaindex.llamacloud.services.blocking.PipelineService
 import ai.llamaindex.llamacloud.services.blocking.ProjectService
 import ai.llamaindex.llamacloud.services.blocking.RetrievalService
 import ai.llamaindex.llamacloud.services.blocking.RetrieverService
+import ai.llamaindex.llamacloud.services.blocking.RoleService
 import ai.llamaindex.llamacloud.services.blocking.SplitService
 import ai.llamaindex.llamacloud.services.blocking.V2ProjectService
 import ai.llamaindex.llamacloud.services.blocking.WebhookConfigService
@@ -70,8 +71,6 @@ interface LlamaCloudClient {
 
     fun extract(): ExtractService
 
-    fun classifier(): ClassifierService
-
     fun batches(): BatchService
 
     fun classify(): ClassifyService
@@ -83,6 +82,10 @@ interface LlamaCloudClient {
     fun projects(): ProjectService
 
     fun v2Projects(): V2ProjectService
+
+    fun organizations(): OrganizationService
+
+    fun roles(): RoleService
 
     fun dataSinks(): DataSinkService
 
@@ -135,8 +138,6 @@ interface LlamaCloudClient {
 
         fun extract(): ExtractService.WithRawResponse
 
-        fun classifier(): ClassifierService.WithRawResponse
-
         fun batches(): BatchService.WithRawResponse
 
         fun classify(): ClassifyService.WithRawResponse
@@ -148,6 +149,10 @@ interface LlamaCloudClient {
         fun projects(): ProjectService.WithRawResponse
 
         fun v2Projects(): V2ProjectService.WithRawResponse
+
+        fun organizations(): OrganizationService.WithRawResponse
+
+        fun roles(): RoleService.WithRawResponse
 
         fun dataSinks(): DataSinkService.WithRawResponse
 

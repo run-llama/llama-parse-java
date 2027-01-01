@@ -82,7 +82,7 @@ private constructor(
     fun storeAttachments(): Optional<List<String>> = body.storeAttachments()
 
     /**
-     * How often to re-run the sync. One of: manual, daily, on_source_change. Defaults to manual.
+     * How often to re-run the sync. One of: manual, on_source_change. Defaults to manual.
      *
      * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -323,10 +323,7 @@ private constructor(
             body.addStoreAttachment(storeAttachment)
         }
 
-        /**
-         * How often to re-run the sync. One of: manual, daily, on_source_change. Defaults to
-         * manual.
-         */
+        /** How often to re-run the sync. One of: manual, on_source_change. Defaults to manual. */
         fun syncFrequency(syncFrequency: String) = apply { body.syncFrequency(syncFrequency) }
 
         /**
@@ -611,8 +608,7 @@ private constructor(
             storeAttachments.getOptional("store_attachments")
 
         /**
-         * How often to re-run the sync. One of: manual, daily, on_source_change. Defaults to
-         * manual.
+         * How often to re-run the sync. One of: manual, on_source_change. Defaults to manual.
          *
          * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -865,8 +861,7 @@ private constructor(
             }
 
             /**
-             * How often to re-run the sync. One of: manual, daily, on_source_change. Defaults to
-             * manual.
+             * How often to re-run the sync. One of: manual, on_source_change. Defaults to manual.
              */
             fun syncFrequency(syncFrequency: String) = syncFrequency(JsonField.of(syncFrequency))
 

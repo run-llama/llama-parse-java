@@ -39,6 +39,8 @@ private constructor(
     private val md: JsonField<String>,
     private val rows: JsonField<List<List<Row?>>>,
     private val bbox: JsonField<List<BBox>>,
+    private val cellStyles: JsonField<List<CellStyle>>,
+    private val description: JsonField<String>,
     private val mergedFromPages: JsonField<List<Long>>,
     private val mergedIntoPage: JsonField<Long>,
     private val parseConcerns: JsonField<List<ParseConcern>>,
@@ -53,6 +55,12 @@ private constructor(
         @JsonProperty("md") @ExcludeMissing md: JsonField<String> = JsonMissing.of(),
         @JsonProperty("rows") @ExcludeMissing rows: JsonField<List<List<Row?>>> = JsonMissing.of(),
         @JsonProperty("bbox") @ExcludeMissing bbox: JsonField<List<BBox>> = JsonMissing.of(),
+        @JsonProperty("cell_styles")
+        @ExcludeMissing
+        cellStyles: JsonField<List<CellStyle>> = JsonMissing.of(),
+        @JsonProperty("description")
+        @ExcludeMissing
+        description: JsonField<String> = JsonMissing.of(),
         @JsonProperty("merged_from_pages")
         @ExcludeMissing
         mergedFromPages: JsonField<List<Long>> = JsonMissing.of(),
@@ -69,6 +77,8 @@ private constructor(
         md,
         rows,
         bbox,
+        cellStyles,
+        description,
         mergedFromPages,
         mergedIntoPage,
         parseConcerns,
@@ -115,6 +125,24 @@ private constructor(
      *   server responded with an unexpected value).
      */
     fun bbox(): Optional<List<BBox>> = bbox.getOptional("bbox")
+
+    /**
+     * Spreadsheet tables with input_options.spreadsheet.extract_cell_styles: each styled cell by
+     * address, with its text and background colors
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun cellStyles(): Optional<List<CellStyle>> = cellStyles.getOptional("cell_styles")
+
+    /**
+     * Agentic Max: a short generated description of the table or of the chart it was transcribed
+     * from. Model-written, not printed on the page; absent when not generated
+     *
+     * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun description(): Optional<String> = description.getOptional("description")
 
     /**
      * List of page numbers with tables that were merged into this table (e.g., [1, 2, 3, 4])
@@ -183,6 +211,22 @@ private constructor(
      * Unlike [bbox], this method doesn't throw if the JSON field has an unexpected type.
      */
     @JsonProperty("bbox") @ExcludeMissing fun _bbox(): JsonField<List<BBox>> = bbox
+
+    /**
+     * Returns the raw JSON value of [cellStyles].
+     *
+     * Unlike [cellStyles], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("cell_styles")
+    @ExcludeMissing
+    fun _cellStyles(): JsonField<List<CellStyle>> = cellStyles
+
+    /**
+     * Returns the raw JSON value of [description].
+     *
+     * Unlike [description], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("description") @ExcludeMissing fun _description(): JsonField<String> = description
 
     /**
      * Returns the raw JSON value of [mergedFromPages].
@@ -254,6 +298,8 @@ private constructor(
         private var md: JsonField<String>? = null
         private var rows: JsonField<MutableList<List<Row?>>>? = null
         private var bbox: JsonField<MutableList<BBox>>? = null
+        private var cellStyles: JsonField<MutableList<CellStyle>>? = null
+        private var description: JsonField<String> = JsonMissing.of()
         private var mergedFromPages: JsonField<MutableList<Long>>? = null
         private var mergedIntoPage: JsonField<Long> = JsonMissing.of()
         private var parseConcerns: JsonField<MutableList<ParseConcern>>? = null
@@ -267,6 +313,8 @@ private constructor(
             md = tableItem.md
             rows = tableItem.rows.map { it.toMutableList() }
             bbox = tableItem.bbox.map { it.toMutableList() }
+            cellStyles = tableItem.cellStyles.map { it.toMutableList() }
+            description = tableItem.description
             mergedFromPages = tableItem.mergedFromPages.map { it.toMutableList() }
             mergedIntoPage = tableItem.mergedIntoPage
             parseConcerns = tableItem.parseConcerns.map { it.toMutableList() }
@@ -357,6 +405,56 @@ private constructor(
                     checkKnown("bbox", it).add(bbox)
                 }
         }
+
+        /**
+         * Spreadsheet tables with input_options.spreadsheet.extract_cell_styles: each styled cell
+         * by address, with its text and background colors
+         */
+        fun cellStyles(cellStyles: List<CellStyle>?) = cellStyles(JsonField.ofNullable(cellStyles))
+
+        /** Alias for calling [Builder.cellStyles] with `cellStyles.orElse(null)`. */
+        fun cellStyles(cellStyles: Optional<List<CellStyle>>) = cellStyles(cellStyles.getOrNull())
+
+        /**
+         * Sets [Builder.cellStyles] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.cellStyles] with a well-typed `List<CellStyle>` value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun cellStyles(cellStyles: JsonField<List<CellStyle>>) = apply {
+            this.cellStyles = cellStyles.map { it.toMutableList() }
+        }
+
+        /**
+         * Adds a single [CellStyle] to [cellStyles].
+         *
+         * @throws IllegalStateException if the field was previously set to a non-list.
+         */
+        fun addCellStyle(cellStyle: CellStyle) = apply {
+            cellStyles =
+                (cellStyles ?: JsonField.of(mutableListOf())).also {
+                    checkKnown("cellStyles", it).add(cellStyle)
+                }
+        }
+
+        /**
+         * Agentic Max: a short generated description of the table or of the chart it was
+         * transcribed from. Model-written, not printed on the page; absent when not generated
+         */
+        fun description(description: String?) = description(JsonField.ofNullable(description))
+
+        /** Alias for calling [Builder.description] with `description.orElse(null)`. */
+        fun description(description: Optional<String>) = description(description.getOrNull())
+
+        /**
+         * Sets [Builder.description] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.description] with a well-typed [String] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun description(description: JsonField<String>) = apply { this.description = description }
 
         /**
          * List of page numbers with tables that were merged into this table (e.g., [1, 2, 3, 4])
@@ -505,6 +603,8 @@ private constructor(
                 checkRequired("md", md),
                 checkRequired("rows", rows).map { it.toImmutable() },
                 (bbox ?: JsonMissing.of()).map { it.toImmutable() },
+                (cellStyles ?: JsonMissing.of()).map { it.toImmutable() },
+                description,
                 (mergedFromPages ?: JsonMissing.of()).map { it.toImmutable() },
                 mergedIntoPage,
                 (parseConcerns ?: JsonMissing.of()).map { it.toImmutable() },
@@ -533,6 +633,8 @@ private constructor(
         md()
         rows().forEach { it.forEach { it?.validate() } }
         bbox().ifPresent { it.forEach { it.validate() } }
+        cellStyles().ifPresent { it.forEach { it.validate() } }
+        description()
         mergedFromPages()
         mergedIntoPage()
         parseConcerns().ifPresent { it.forEach { it.validate() } }
@@ -562,6 +664,8 @@ private constructor(
                 it.sumOf { (it?.validity() ?: 0).toInt() }.toInt()
             } ?: 0) +
             (bbox.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+            (cellStyles.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+            (if (description.asKnown().isPresent) 1 else 0) +
             (mergedFromPages.asKnown().getOrNull()?.size ?: 0) +
             (if (mergedIntoPage.asKnown().isPresent) 1 else 0) +
             (parseConcerns.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
@@ -769,6 +873,945 @@ private constructor(
                 }
             }
         }
+    }
+
+    /** A styled spreadsheet cell: the facts that differ from Excel's default look. */
+    class CellStyle
+    @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+    private constructor(
+        private val cell: JsonField<String>,
+        private val backgroundColor: JsonField<String>,
+        private val bold: JsonField<Boolean>,
+        private val color: JsonField<String>,
+        private val italic: JsonField<Boolean>,
+        private val runs: JsonField<List<Run>>,
+        private val strikethrough: JsonField<Boolean>,
+        private val underline: JsonField<Boolean>,
+        private val additionalProperties: MutableMap<String, JsonValue>,
+    ) {
+
+        @JsonCreator
+        private constructor(
+            @JsonProperty("cell") @ExcludeMissing cell: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("background_color")
+            @ExcludeMissing
+            backgroundColor: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("bold") @ExcludeMissing bold: JsonField<Boolean> = JsonMissing.of(),
+            @JsonProperty("color") @ExcludeMissing color: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("italic") @ExcludeMissing italic: JsonField<Boolean> = JsonMissing.of(),
+            @JsonProperty("runs") @ExcludeMissing runs: JsonField<List<Run>> = JsonMissing.of(),
+            @JsonProperty("strikethrough")
+            @ExcludeMissing
+            strikethrough: JsonField<Boolean> = JsonMissing.of(),
+            @JsonProperty("underline")
+            @ExcludeMissing
+            underline: JsonField<Boolean> = JsonMissing.of(),
+        ) : this(
+            cell,
+            backgroundColor,
+            bold,
+            color,
+            italic,
+            runs,
+            strikethrough,
+            underline,
+            mutableMapOf(),
+        )
+
+        /**
+         * Cell address in the sheet, e.g. 'B3'
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type or is
+         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+         */
+        fun cell(): String = cell.getRequired("cell")
+
+        /**
+         * Cell fill color as lowercase #rrggbb, when the cell is filled
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun backgroundColor(): Optional<String> = backgroundColor.getOptional("background_color")
+
+        /**
+         * Bold text
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun bold(): Optional<Boolean> = bold.getOptional("bold")
+
+        /**
+         * Text color as lowercase #rrggbb, when not the default black
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun color(): Optional<String> = color.getOptional("color")
+
+        /**
+         * Italic text
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun italic(): Optional<Boolean> = italic.getOptional("italic")
+
+        /**
+         * A rich-text cell's runs, in order, when parts of its text differ in look
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun runs(): Optional<List<Run>> = runs.getOptional("runs")
+
+        /**
+         * Struck-through text
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun strikethrough(): Optional<Boolean> = strikethrough.getOptional("strikethrough")
+
+        /**
+         * Underlined text
+         *
+         * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun underline(): Optional<Boolean> = underline.getOptional("underline")
+
+        /**
+         * Returns the raw JSON value of [cell].
+         *
+         * Unlike [cell], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("cell") @ExcludeMissing fun _cell(): JsonField<String> = cell
+
+        /**
+         * Returns the raw JSON value of [backgroundColor].
+         *
+         * Unlike [backgroundColor], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("background_color")
+        @ExcludeMissing
+        fun _backgroundColor(): JsonField<String> = backgroundColor
+
+        /**
+         * Returns the raw JSON value of [bold].
+         *
+         * Unlike [bold], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("bold") @ExcludeMissing fun _bold(): JsonField<Boolean> = bold
+
+        /**
+         * Returns the raw JSON value of [color].
+         *
+         * Unlike [color], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("color") @ExcludeMissing fun _color(): JsonField<String> = color
+
+        /**
+         * Returns the raw JSON value of [italic].
+         *
+         * Unlike [italic], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("italic") @ExcludeMissing fun _italic(): JsonField<Boolean> = italic
+
+        /**
+         * Returns the raw JSON value of [runs].
+         *
+         * Unlike [runs], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("runs") @ExcludeMissing fun _runs(): JsonField<List<Run>> = runs
+
+        /**
+         * Returns the raw JSON value of [strikethrough].
+         *
+         * Unlike [strikethrough], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("strikethrough")
+        @ExcludeMissing
+        fun _strikethrough(): JsonField<Boolean> = strikethrough
+
+        /**
+         * Returns the raw JSON value of [underline].
+         *
+         * Unlike [underline], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("underline") @ExcludeMissing fun _underline(): JsonField<Boolean> = underline
+
+        @JsonAnySetter
+        private fun putAdditionalProperty(key: String, value: JsonValue) {
+            additionalProperties.put(key, value)
+        }
+
+        @JsonAnyGetter
+        @ExcludeMissing
+        fun _additionalProperties(): Map<String, JsonValue> =
+            Collections.unmodifiableMap(additionalProperties)
+
+        fun toBuilder() = Builder().from(this)
+
+        companion object {
+
+            /**
+             * Returns a mutable builder for constructing an instance of [CellStyle].
+             *
+             * The following fields are required:
+             * ```java
+             * .cell()
+             * ```
+             */
+            @JvmStatic fun builder() = Builder()
+        }
+
+        /** A builder for [CellStyle]. */
+        class Builder internal constructor() {
+
+            private var cell: JsonField<String>? = null
+            private var backgroundColor: JsonField<String> = JsonMissing.of()
+            private var bold: JsonField<Boolean> = JsonMissing.of()
+            private var color: JsonField<String> = JsonMissing.of()
+            private var italic: JsonField<Boolean> = JsonMissing.of()
+            private var runs: JsonField<MutableList<Run>>? = null
+            private var strikethrough: JsonField<Boolean> = JsonMissing.of()
+            private var underline: JsonField<Boolean> = JsonMissing.of()
+            private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+            @JvmSynthetic
+            internal fun from(cellStyle: CellStyle) = apply {
+                cell = cellStyle.cell
+                backgroundColor = cellStyle.backgroundColor
+                bold = cellStyle.bold
+                color = cellStyle.color
+                italic = cellStyle.italic
+                runs = cellStyle.runs.map { it.toMutableList() }
+                strikethrough = cellStyle.strikethrough
+                underline = cellStyle.underline
+                additionalProperties = cellStyle.additionalProperties.toMutableMap()
+            }
+
+            /** Cell address in the sheet, e.g. 'B3' */
+            fun cell(cell: String) = cell(JsonField.of(cell))
+
+            /**
+             * Sets [Builder.cell] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.cell] with a well-typed [String] value instead. This
+             * method is primarily for setting the field to an undocumented or not yet supported
+             * value.
+             */
+            fun cell(cell: JsonField<String>) = apply { this.cell = cell }
+
+            /** Cell fill color as lowercase #rrggbb, when the cell is filled */
+            fun backgroundColor(backgroundColor: String?) =
+                backgroundColor(JsonField.ofNullable(backgroundColor))
+
+            /** Alias for calling [Builder.backgroundColor] with `backgroundColor.orElse(null)`. */
+            fun backgroundColor(backgroundColor: Optional<String>) =
+                backgroundColor(backgroundColor.getOrNull())
+
+            /**
+             * Sets [Builder.backgroundColor] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.backgroundColor] with a well-typed [String] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun backgroundColor(backgroundColor: JsonField<String>) = apply {
+                this.backgroundColor = backgroundColor
+            }
+
+            /** Bold text */
+            fun bold(bold: Boolean?) = bold(JsonField.ofNullable(bold))
+
+            /**
+             * Alias for [Builder.bold].
+             *
+             * This unboxed primitive overload exists for backwards compatibility.
+             */
+            fun bold(bold: Boolean) = bold(bold as Boolean?)
+
+            /** Alias for calling [Builder.bold] with `bold.orElse(null)`. */
+            fun bold(bold: Optional<Boolean>) = bold(bold.getOrNull())
+
+            /**
+             * Sets [Builder.bold] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.bold] with a well-typed [Boolean] value instead.
+             * This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun bold(bold: JsonField<Boolean>) = apply { this.bold = bold }
+
+            /** Text color as lowercase #rrggbb, when not the default black */
+            fun color(color: String?) = color(JsonField.ofNullable(color))
+
+            /** Alias for calling [Builder.color] with `color.orElse(null)`. */
+            fun color(color: Optional<String>) = color(color.getOrNull())
+
+            /**
+             * Sets [Builder.color] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.color] with a well-typed [String] value instead.
+             * This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun color(color: JsonField<String>) = apply { this.color = color }
+
+            /** Italic text */
+            fun italic(italic: Boolean?) = italic(JsonField.ofNullable(italic))
+
+            /**
+             * Alias for [Builder.italic].
+             *
+             * This unboxed primitive overload exists for backwards compatibility.
+             */
+            fun italic(italic: Boolean) = italic(italic as Boolean?)
+
+            /** Alias for calling [Builder.italic] with `italic.orElse(null)`. */
+            fun italic(italic: Optional<Boolean>) = italic(italic.getOrNull())
+
+            /**
+             * Sets [Builder.italic] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.italic] with a well-typed [Boolean] value instead.
+             * This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun italic(italic: JsonField<Boolean>) = apply { this.italic = italic }
+
+            /** A rich-text cell's runs, in order, when parts of its text differ in look */
+            fun runs(runs: List<Run>?) = runs(JsonField.ofNullable(runs))
+
+            /** Alias for calling [Builder.runs] with `runs.orElse(null)`. */
+            fun runs(runs: Optional<List<Run>>) = runs(runs.getOrNull())
+
+            /**
+             * Sets [Builder.runs] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.runs] with a well-typed `List<Run>` value instead.
+             * This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun runs(runs: JsonField<List<Run>>) = apply {
+                this.runs = runs.map { it.toMutableList() }
+            }
+
+            /**
+             * Adds a single [Run] to [runs].
+             *
+             * @throws IllegalStateException if the field was previously set to a non-list.
+             */
+            fun addRun(run: Run) = apply {
+                runs =
+                    (runs ?: JsonField.of(mutableListOf())).also { checkKnown("runs", it).add(run) }
+            }
+
+            /** Struck-through text */
+            fun strikethrough(strikethrough: Boolean?) =
+                strikethrough(JsonField.ofNullable(strikethrough))
+
+            /**
+             * Alias for [Builder.strikethrough].
+             *
+             * This unboxed primitive overload exists for backwards compatibility.
+             */
+            fun strikethrough(strikethrough: Boolean) = strikethrough(strikethrough as Boolean?)
+
+            /** Alias for calling [Builder.strikethrough] with `strikethrough.orElse(null)`. */
+            fun strikethrough(strikethrough: Optional<Boolean>) =
+                strikethrough(strikethrough.getOrNull())
+
+            /**
+             * Sets [Builder.strikethrough] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.strikethrough] with a well-typed [Boolean] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun strikethrough(strikethrough: JsonField<Boolean>) = apply {
+                this.strikethrough = strikethrough
+            }
+
+            /** Underlined text */
+            fun underline(underline: Boolean?) = underline(JsonField.ofNullable(underline))
+
+            /**
+             * Alias for [Builder.underline].
+             *
+             * This unboxed primitive overload exists for backwards compatibility.
+             */
+            fun underline(underline: Boolean) = underline(underline as Boolean?)
+
+            /** Alias for calling [Builder.underline] with `underline.orElse(null)`. */
+            fun underline(underline: Optional<Boolean>) = underline(underline.getOrNull())
+
+            /**
+             * Sets [Builder.underline] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.underline] with a well-typed [Boolean] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun underline(underline: JsonField<Boolean>) = apply { this.underline = underline }
+
+            fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.clear()
+                putAllAdditionalProperties(additionalProperties)
+            }
+
+            fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                additionalProperties.put(key, value)
+            }
+
+            fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                this.additionalProperties.putAll(additionalProperties)
+            }
+
+            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+
+            fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                keys.forEach(::removeAdditionalProperty)
+            }
+
+            /**
+             * Returns an immutable instance of [CellStyle].
+             *
+             * Further updates to this [Builder] will not mutate the returned instance.
+             *
+             * The following fields are required:
+             * ```java
+             * .cell()
+             * ```
+             *
+             * @throws IllegalStateException if any required field is unset.
+             */
+            fun build(): CellStyle =
+                CellStyle(
+                    checkRequired("cell", cell),
+                    backgroundColor,
+                    bold,
+                    color,
+                    italic,
+                    (runs ?: JsonMissing.of()).map { it.toImmutable() },
+                    strikethrough,
+                    underline,
+                    additionalProperties.toMutableMap(),
+                )
+        }
+
+        private var validated: Boolean = false
+
+        /**
+         * Validates that the types of all values in this object match their expected types
+         * recursively.
+         *
+         * This method is _not_ forwards compatible with new types from the API for existing fields.
+         *
+         * @throws LlamaCloudInvalidDataException if any value type in this object doesn't match its
+         *   expected type.
+         */
+        fun validate(): CellStyle = apply {
+            if (validated) {
+                return@apply
+            }
+
+            cell()
+            backgroundColor()
+            bold()
+            color()
+            italic()
+            runs().ifPresent { it.forEach { it.validate() } }
+            strikethrough()
+            underline()
+            validated = true
+        }
+
+        fun isValid(): Boolean =
+            try {
+                validate()
+                true
+            } catch (e: LlamaCloudInvalidDataException) {
+                false
+            }
+
+        /**
+         * Returns a score indicating how many valid values are contained in this object
+         * recursively.
+         *
+         * Used for best match union deserialization.
+         */
+        @JvmSynthetic
+        internal fun validity(): Int =
+            (if (cell.asKnown().isPresent) 1 else 0) +
+                (if (backgroundColor.asKnown().isPresent) 1 else 0) +
+                (if (bold.asKnown().isPresent) 1 else 0) +
+                (if (color.asKnown().isPresent) 1 else 0) +
+                (if (italic.asKnown().isPresent) 1 else 0) +
+                (runs.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+                (if (strikethrough.asKnown().isPresent) 1 else 0) +
+                (if (underline.asKnown().isPresent) 1 else 0)
+
+        /** One run of a rich-text spreadsheet cell: its text and the font it shows. */
+        class Run
+        @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+        private constructor(
+            private val text: JsonField<String>,
+            private val bold: JsonField<Boolean>,
+            private val color: JsonField<String>,
+            private val italic: JsonField<Boolean>,
+            private val strikethrough: JsonField<Boolean>,
+            private val underline: JsonField<Boolean>,
+            private val additionalProperties: MutableMap<String, JsonValue>,
+        ) {
+
+            @JsonCreator
+            private constructor(
+                @JsonProperty("text") @ExcludeMissing text: JsonField<String> = JsonMissing.of(),
+                @JsonProperty("bold") @ExcludeMissing bold: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("color") @ExcludeMissing color: JsonField<String> = JsonMissing.of(),
+                @JsonProperty("italic")
+                @ExcludeMissing
+                italic: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("strikethrough")
+                @ExcludeMissing
+                strikethrough: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("underline")
+                @ExcludeMissing
+                underline: JsonField<Boolean> = JsonMissing.of(),
+            ) : this(text, bold, color, italic, strikethrough, underline, mutableMapOf())
+
+            /**
+             * The run's text
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type or is
+             *   unexpectedly missing or null (e.g. if the server responded with an unexpected
+             *   value).
+             */
+            fun text(): String = text.getRequired("text")
+
+            /**
+             * Bold text
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun bold(): Optional<Boolean> = bold.getOptional("bold")
+
+            /**
+             * Text color as lowercase #rrggbb, when not the default black
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun color(): Optional<String> = color.getOptional("color")
+
+            /**
+             * Italic text
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun italic(): Optional<Boolean> = italic.getOptional("italic")
+
+            /**
+             * Struck-through text
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun strikethrough(): Optional<Boolean> = strikethrough.getOptional("strikethrough")
+
+            /**
+             * Underlined text
+             *
+             * @throws LlamaCloudInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun underline(): Optional<Boolean> = underline.getOptional("underline")
+
+            /**
+             * Returns the raw JSON value of [text].
+             *
+             * Unlike [text], this method doesn't throw if the JSON field has an unexpected type.
+             */
+            @JsonProperty("text") @ExcludeMissing fun _text(): JsonField<String> = text
+
+            /**
+             * Returns the raw JSON value of [bold].
+             *
+             * Unlike [bold], this method doesn't throw if the JSON field has an unexpected type.
+             */
+            @JsonProperty("bold") @ExcludeMissing fun _bold(): JsonField<Boolean> = bold
+
+            /**
+             * Returns the raw JSON value of [color].
+             *
+             * Unlike [color], this method doesn't throw if the JSON field has an unexpected type.
+             */
+            @JsonProperty("color") @ExcludeMissing fun _color(): JsonField<String> = color
+
+            /**
+             * Returns the raw JSON value of [italic].
+             *
+             * Unlike [italic], this method doesn't throw if the JSON field has an unexpected type.
+             */
+            @JsonProperty("italic") @ExcludeMissing fun _italic(): JsonField<Boolean> = italic
+
+            /**
+             * Returns the raw JSON value of [strikethrough].
+             *
+             * Unlike [strikethrough], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("strikethrough")
+            @ExcludeMissing
+            fun _strikethrough(): JsonField<Boolean> = strikethrough
+
+            /**
+             * Returns the raw JSON value of [underline].
+             *
+             * Unlike [underline], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("underline")
+            @ExcludeMissing
+            fun _underline(): JsonField<Boolean> = underline
+
+            @JsonAnySetter
+            private fun putAdditionalProperty(key: String, value: JsonValue) {
+                additionalProperties.put(key, value)
+            }
+
+            @JsonAnyGetter
+            @ExcludeMissing
+            fun _additionalProperties(): Map<String, JsonValue> =
+                Collections.unmodifiableMap(additionalProperties)
+
+            fun toBuilder() = Builder().from(this)
+
+            companion object {
+
+                /**
+                 * Returns a mutable builder for constructing an instance of [Run].
+                 *
+                 * The following fields are required:
+                 * ```java
+                 * .text()
+                 * ```
+                 */
+                @JvmStatic fun builder() = Builder()
+            }
+
+            /** A builder for [Run]. */
+            class Builder internal constructor() {
+
+                private var text: JsonField<String>? = null
+                private var bold: JsonField<Boolean> = JsonMissing.of()
+                private var color: JsonField<String> = JsonMissing.of()
+                private var italic: JsonField<Boolean> = JsonMissing.of()
+                private var strikethrough: JsonField<Boolean> = JsonMissing.of()
+                private var underline: JsonField<Boolean> = JsonMissing.of()
+                private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                @JvmSynthetic
+                internal fun from(run: Run) = apply {
+                    text = run.text
+                    bold = run.bold
+                    color = run.color
+                    italic = run.italic
+                    strikethrough = run.strikethrough
+                    underline = run.underline
+                    additionalProperties = run.additionalProperties.toMutableMap()
+                }
+
+                /** The run's text */
+                fun text(text: String) = text(JsonField.of(text))
+
+                /**
+                 * Sets [Builder.text] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.text] with a well-typed [String] value instead.
+                 * This method is primarily for setting the field to an undocumented or not yet
+                 * supported value.
+                 */
+                fun text(text: JsonField<String>) = apply { this.text = text }
+
+                /** Bold text */
+                fun bold(bold: Boolean?) = bold(JsonField.ofNullable(bold))
+
+                /**
+                 * Alias for [Builder.bold].
+                 *
+                 * This unboxed primitive overload exists for backwards compatibility.
+                 */
+                fun bold(bold: Boolean) = bold(bold as Boolean?)
+
+                /** Alias for calling [Builder.bold] with `bold.orElse(null)`. */
+                fun bold(bold: Optional<Boolean>) = bold(bold.getOrNull())
+
+                /**
+                 * Sets [Builder.bold] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.bold] with a well-typed [Boolean] value instead.
+                 * This method is primarily for setting the field to an undocumented or not yet
+                 * supported value.
+                 */
+                fun bold(bold: JsonField<Boolean>) = apply { this.bold = bold }
+
+                /** Text color as lowercase #rrggbb, when not the default black */
+                fun color(color: String?) = color(JsonField.ofNullable(color))
+
+                /** Alias for calling [Builder.color] with `color.orElse(null)`. */
+                fun color(color: Optional<String>) = color(color.getOrNull())
+
+                /**
+                 * Sets [Builder.color] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.color] with a well-typed [String] value instead.
+                 * This method is primarily for setting the field to an undocumented or not yet
+                 * supported value.
+                 */
+                fun color(color: JsonField<String>) = apply { this.color = color }
+
+                /** Italic text */
+                fun italic(italic: Boolean?) = italic(JsonField.ofNullable(italic))
+
+                /**
+                 * Alias for [Builder.italic].
+                 *
+                 * This unboxed primitive overload exists for backwards compatibility.
+                 */
+                fun italic(italic: Boolean) = italic(italic as Boolean?)
+
+                /** Alias for calling [Builder.italic] with `italic.orElse(null)`. */
+                fun italic(italic: Optional<Boolean>) = italic(italic.getOrNull())
+
+                /**
+                 * Sets [Builder.italic] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.italic] with a well-typed [Boolean] value
+                 * instead. This method is primarily for setting the field to an undocumented or not
+                 * yet supported value.
+                 */
+                fun italic(italic: JsonField<Boolean>) = apply { this.italic = italic }
+
+                /** Struck-through text */
+                fun strikethrough(strikethrough: Boolean?) =
+                    strikethrough(JsonField.ofNullable(strikethrough))
+
+                /**
+                 * Alias for [Builder.strikethrough].
+                 *
+                 * This unboxed primitive overload exists for backwards compatibility.
+                 */
+                fun strikethrough(strikethrough: Boolean) = strikethrough(strikethrough as Boolean?)
+
+                /** Alias for calling [Builder.strikethrough] with `strikethrough.orElse(null)`. */
+                fun strikethrough(strikethrough: Optional<Boolean>) =
+                    strikethrough(strikethrough.getOrNull())
+
+                /**
+                 * Sets [Builder.strikethrough] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.strikethrough] with a well-typed [Boolean] value
+                 * instead. This method is primarily for setting the field to an undocumented or not
+                 * yet supported value.
+                 */
+                fun strikethrough(strikethrough: JsonField<Boolean>) = apply {
+                    this.strikethrough = strikethrough
+                }
+
+                /** Underlined text */
+                fun underline(underline: Boolean?) = underline(JsonField.ofNullable(underline))
+
+                /**
+                 * Alias for [Builder.underline].
+                 *
+                 * This unboxed primitive overload exists for backwards compatibility.
+                 */
+                fun underline(underline: Boolean) = underline(underline as Boolean?)
+
+                /** Alias for calling [Builder.underline] with `underline.orElse(null)`. */
+                fun underline(underline: Optional<Boolean>) = underline(underline.getOrNull())
+
+                /**
+                 * Sets [Builder.underline] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.underline] with a well-typed [Boolean] value
+                 * instead. This method is primarily for setting the field to an undocumented or not
+                 * yet supported value.
+                 */
+                fun underline(underline: JsonField<Boolean>) = apply { this.underline = underline }
+
+                fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                    this.additionalProperties.clear()
+                    putAllAdditionalProperties(additionalProperties)
+                }
+
+                fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                    additionalProperties.put(key, value)
+                }
+
+                fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                    apply {
+                        this.additionalProperties.putAll(additionalProperties)
+                    }
+
+                fun removeAdditionalProperty(key: String) = apply {
+                    additionalProperties.remove(key)
+                }
+
+                fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                    keys.forEach(::removeAdditionalProperty)
+                }
+
+                /**
+                 * Returns an immutable instance of [Run].
+                 *
+                 * Further updates to this [Builder] will not mutate the returned instance.
+                 *
+                 * The following fields are required:
+                 * ```java
+                 * .text()
+                 * ```
+                 *
+                 * @throws IllegalStateException if any required field is unset.
+                 */
+                fun build(): Run =
+                    Run(
+                        checkRequired("text", text),
+                        bold,
+                        color,
+                        italic,
+                        strikethrough,
+                        underline,
+                        additionalProperties.toMutableMap(),
+                    )
+            }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws LlamaCloudInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): Run = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                text()
+                bold()
+                color()
+                italic()
+                strikethrough()
+                underline()
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: LlamaCloudInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            @JvmSynthetic
+            internal fun validity(): Int =
+                (if (text.asKnown().isPresent) 1 else 0) +
+                    (if (bold.asKnown().isPresent) 1 else 0) +
+                    (if (color.asKnown().isPresent) 1 else 0) +
+                    (if (italic.asKnown().isPresent) 1 else 0) +
+                    (if (strikethrough.asKnown().isPresent) 1 else 0) +
+                    (if (underline.asKnown().isPresent) 1 else 0)
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is Run &&
+                    text == other.text &&
+                    bold == other.bold &&
+                    color == other.color &&
+                    italic == other.italic &&
+                    strikethrough == other.strikethrough &&
+                    underline == other.underline &&
+                    additionalProperties == other.additionalProperties
+            }
+
+            private val hashCode: Int by lazy {
+                Objects.hash(
+                    text,
+                    bold,
+                    color,
+                    italic,
+                    strikethrough,
+                    underline,
+                    additionalProperties,
+                )
+            }
+
+            override fun hashCode(): Int = hashCode
+
+            override fun toString() =
+                "Run{text=$text, bold=$bold, color=$color, italic=$italic, strikethrough=$strikethrough, underline=$underline, additionalProperties=$additionalProperties}"
+        }
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) {
+                return true
+            }
+
+            return other is CellStyle &&
+                cell == other.cell &&
+                backgroundColor == other.backgroundColor &&
+                bold == other.bold &&
+                color == other.color &&
+                italic == other.italic &&
+                runs == other.runs &&
+                strikethrough == other.strikethrough &&
+                underline == other.underline &&
+                additionalProperties == other.additionalProperties
+        }
+
+        private val hashCode: Int by lazy {
+            Objects.hash(
+                cell,
+                backgroundColor,
+                bold,
+                color,
+                italic,
+                runs,
+                strikethrough,
+                underline,
+                additionalProperties,
+            )
+        }
+
+        override fun hashCode(): Int = hashCode
+
+        override fun toString() =
+            "CellStyle{cell=$cell, backgroundColor=$backgroundColor, bold=$bold, color=$color, italic=$italic, runs=$runs, strikethrough=$strikethrough, underline=$underline, additionalProperties=$additionalProperties}"
     }
 
     class ParseConcern
@@ -1121,6 +2164,8 @@ private constructor(
             md == other.md &&
             rows == other.rows &&
             bbox == other.bbox &&
+            cellStyles == other.cellStyles &&
+            description == other.description &&
             mergedFromPages == other.mergedFromPages &&
             mergedIntoPage == other.mergedIntoPage &&
             parseConcerns == other.parseConcerns &&
@@ -1135,6 +2180,8 @@ private constructor(
             md,
             rows,
             bbox,
+            cellStyles,
+            description,
             mergedFromPages,
             mergedIntoPage,
             parseConcerns,
@@ -1146,5 +2193,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "TableItem{csv=$csv, html=$html, md=$md, rows=$rows, bbox=$bbox, mergedFromPages=$mergedFromPages, mergedIntoPage=$mergedIntoPage, parseConcerns=$parseConcerns, type=$type, additionalProperties=$additionalProperties}"
+        "TableItem{csv=$csv, html=$html, md=$md, rows=$rows, bbox=$bbox, cellStyles=$cellStyles, description=$description, mergedFromPages=$mergedFromPages, mergedIntoPage=$mergedIntoPage, parseConcerns=$parseConcerns, type=$type, additionalProperties=$additionalProperties}"
 }
